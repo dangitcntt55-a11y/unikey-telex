@@ -172,6 +172,8 @@ Người dùng chọn ngày 24/12/2026: cửa sổ một trang hai cột, và c�
 
 Có test đo mọi dòng chữ ở cỡ 100, 125, 150, 200% để không bị cắt, và test độ tương phản màu chữ.
 
+Bản 4.6.0: danh sách chương trình đã nhớ chế độ Việt / Anh, xem và sửa ngay trong cửa sổ đó (thay chỗ hai cột, có nút quay lại). Đổi được bằng chuột và bằng bàn phím. Đổi chương trình vừa dùng thì có hiệu lực ngay, các chương trình khác thì khi quay lại chúng.
+
 Chưa làm: mỗi màn hình một tỉ lệ (kéo cửa sổ sang màn hình khác cỡ thì hơi mờ), màu tối cho menu chuột phải (Windows không có cách chính thức).
 
 ## Không nên làm

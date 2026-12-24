@@ -1,6 +1,6 @@
 [package]
 name = "unikey"
-version = "4.5.0"
+version = "4.6.0"
 edition = "2021"
 license = "GPL-2.0-or-later"
 description = "UniKey - Vietnamese keyboard for Windows: Telex and Unicode only"

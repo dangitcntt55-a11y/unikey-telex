@@ -1,4 +1,4 @@
-﻿UNIKEY TELEX 4.5 - HƯỚNG DẪN SỬ DỤNG
+﻿UNIKEY TELEX 4.6 - HƯỚNG DẪN SỬ DỤNG
 
 Bộ gõ tiếng Việt chỉ dùng kiểu gõ Telex và bảng mã Unicode.
 Đây là bản viết lại (năm 2026) từ mã nguồn mở UniKey 3.62 của tác giả Phạm Kim Long,
@@ -24,6 +24,9 @@ giấy phép GNU GPL. Đây không phải bản phát hành chính thức của 
   vào VS Code vẫn là tiếng Anh, còn trình duyệt vẫn là tiếng Việt. Chương trình bạn chưa đổi
   bao giờ thì dùng tiếng Việt. Không thích thì tắt "Nhớ chế độ từng chương trình" trong
   bảng cài đặt. Nút "Mặc định" xoá những gì đã nhớ.
+- Xem và sửa các chương trình đã nhớ: trong bảng cài đặt, bấm "Chương trình đã nhớ…". Mỗi
+  dòng một chương trình: chọn "Tiếng Việt" hay "Tiếng Anh", hoặc "Quên" để nó lại giống các
+  chương trình khác.
 
 
 2. TSF: GÕ KHÔNG BỊ DOUBLE CHỮ

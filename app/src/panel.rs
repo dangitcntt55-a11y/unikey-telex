@@ -18,7 +18,10 @@ use windows::Win32::System::SystemServices::{SS_NOPREFIX, SS_OWNERDRAW};
 use windows::Win32::UI::Controls::RichEdit::*;
 use windows::Win32::UI::Controls::*;
 use windows::Win32::UI::HiDpi::GetDpiForSystem;
-use windows::Win32::UI::Input::KeyboardAndMouse::{GetFocus, SetFocus};
+use windows::Win32::UI::Input::KeyboardAndMouse::{
+    GetFocus, SetFocus, TrackMouseEvent, TME_LEAVE, TRACKMOUSEEVENT, VK_DELETE, VK_SPACE,
+};
+use windows::Win32::UI::Shell::{DefSubclassProc, SetWindowSubclass};
 use windows::Win32::UI::WindowsAndMessaging::*;
 
 pub const CLOSE: usize = 2; // IDCANCEL, also the Esc key
@@ -36,8 +39,15 @@ const TRY: usize = 111;
 const STATUS: usize = 112;
 const TELEX: usize = 113;
 const TITLES: usize = 114;
+/// Opens the list of the programs, in place of the settings and the shortcuts
+const PROGRAMS: usize = 115;
+const BACK: usize = 116;
+const LIST: usize = 117;
+const HINT: usize = 118;
 /// The first of the rows with the shortcuts
 const SHORTCUT: usize = 120;
+/// Sent to the main window, which then calls `take_change`
+pub const PROGRAM_CHANGED: usize = 130;
 
 const CLASS: PCWSTR = w!("UniKeyGame Panel");
 const TITLE: PCWSTR = w!("UniKey Telex");
@@ -48,6 +58,9 @@ const HEIGHT: i32 = 609;
 const CARD_STATUS: [i32; 4] = [16, 12, 688, 88];
 const CARD_SETTINGS: [i32; 4] = [16, 112, 336, 343];
 const CARD_SHORTCUTS: [i32; 4] = [364, 112, 340, 343];
+const CARD_LIST: [i32; 4] = [16, 112, 688, 343];
+const PLACE_LIST: [i32; 4] = [24, 172, 672, 252];
+const LIST_ROW: i32 = 36;
 const CARD_TRY: [i32; 4] = [16, 467, 688, 88];
 const BOX_TRY: [i32; 4] = [30, 504, 228, 34];
 const PLACE_STATUS: [i32; 4] = [30, 14, 456, 84];
@@ -81,6 +94,16 @@ const TELEX_MARKS: [(&str, &str); 6] =
     [("s", "sắc"), ("f", "huyền"), ("r", "hỏi"), ("x", "ngã"), ("j", "nặng"), ("z", "xoá dấu")];
 const TELEX_LETTERS: [(&str, &str); 7] =
     [("aa", "â"), ("ee", "ê"), ("oo", "ô"), ("aw", "ă"), ("ow", "ơ"), ("uw", "ư"), ("dd", "đ")];
+
+/// Name, id, left, width
+const FOOTER: [(&str, usize, i32, i32); 6] = [
+    ("Mặc định", DEFAULTS, 16, 84),
+    ("Chương trình đã nhớ…", PROGRAMS, 107, 160),
+    ("Danh sách game…", GAME_LIST, 274, 130),
+    ("Từ tiếng Anh…", MENU_WORDS, 411, 112),
+    ("Hướng dẫn", MENU_HELP, 530, 90),
+    ("Đóng", CLOSE, 628, 76),
+];
 
 fn keys_of(row: usize, alt_z: bool) -> &'static [&'static str] {
     match row {
@@ -232,6 +255,60 @@ fn draw_telex(l: &Look, c: &Canvas, r: RECT) {
     row(r.bottom - s.px(14), MARKS_GAP, &TELEX_LETTERS);
 }
 
+/// What can be clicked in a row of the list of programs.
+#[derive(Clone, Copy, Debug, PartialEq)]
+enum Part {
+    Vietnamese,
+    English,
+    Forget,
+}
+
+const PARTS: [(Part, &str, i32, i32); 3] =
+    [(Part::Vietnamese, "Tiếng Việt", 276, 92), (Part::English, "Tiếng Anh", 180, 92), (Part::Forget, "Quên", 76, 68)];
+
+/// `row`: the whole row, in pixels.
+fn place_of(s: Scale, row: RECT, right: i32, width: i32) -> RECT {
+    let (left, middle) = (row.right - s.px(right), (row.top + row.bottom) / 2);
+    RECT { left, top: middle - s.px(14), right: left + s.px(width), bottom: middle + s.px(14) }
+}
+
+fn part_at(s: Scale, row: RECT, x: i32, y: i32) -> Option<Part> {
+    let inside = |r: RECT| x >= r.left && x < r.right && y >= r.top && y < r.bottom;
+    PARTS.iter().find(|p| inside(place_of(s, row, p.2, p.3))).map(|p| p.0)
+}
+
+fn draw_program(l: &Look, c: &Canvas, r: RECT, (exe, vietnamese): &(String, bool), hot: Option<Part>, chosen: bool, focus: bool) {
+    let s = l.scale;
+    if chosen {
+        c.round(r, s.px(5), Some(l.palette.hot), None);
+    }
+    let name = RECT { left: r.left + s.px(8), right: r.right - s.px(284), ..r };
+    c.text(l.fonts.normal, exe, name, l.palette.text, DT_SINGLELINE | DT_VCENTER);
+    for (part, text, right, width) in PARTS {
+        let on = part == if *vietnamese { Part::Vietnamese } else { Part::English };
+        let b = ButtonState { on, hot: hot == Some(part), pressed: false, focus: false };
+        draw_button(l, c, place_of(s, r, right, width), text, b);
+    }
+    if focus {
+        l.focus(c, r);
+    }
+}
+
+/// Above the list.
+fn list_hint(count: usize, enabled: bool, general: bool, alt_z: bool) -> String {
+    if !enabled {
+        return "Đang tắt “Nhớ chế độ từng chương trình” nên danh sách này chưa có tác dụng.".into();
+    }
+    let keys = keys_of(0, alt_z).join("+");
+    if count == 0 {
+        return format!("Chưa có chương trình nào. Vào một chương trình, bấm {keys} để chuyển Việt – Anh là nó hiện ở đây.");
+    }
+    let others = if general { "tiếng Việt" } else { "tiếng Anh" };
+    format!("Bấm {keys} trong chương trình nào thì nó được thêm vào đây. Các chương trình khác dùng {others}.")
+}
+
+const LIST_KEYS: &str = "Bằng bàn phím: ↑ ↓ để chọn, phím cách để đổi Việt – Anh, Delete để quên.";
+
 pub fn mode_text(vietnamese: bool) -> &'static str {
     if vietnamese { "Đang gõ tiếng Việt" } else { "Đang gõ tiếng Anh" }
 }
@@ -251,6 +328,14 @@ pub struct Panel {
     status: RefCell<Status>,
     /// The control that had the focus when the user left the window
     focus: Cell<HWND>,
+    /// The controls of the settings with the shortcuts, and those of the list of programs
+    pages: RefCell<[Vec<HWND>; 2]>,
+    list_shown: Cell<bool>,
+    programs: RefCell<Vec<(String, bool)>>,
+    /// The button of the list under the mouse, and the one that was pressed
+    hot: Cell<Option<(usize, Part)>>,
+    pressed: Cell<Option<(usize, Part)>>,
+    change: RefCell<Option<(String, Option<bool>)>>,
 }
 
 thread_local! {
@@ -260,6 +345,14 @@ thread_local! {
 /// `None` while the thread ends.
 pub fn with<T>(f: impl FnOnce(&Panel) -> T) -> Option<T> {
     PANEL.try_with(f).ok()
+}
+
+/// The list: Windows chooses the rows, we the buttons in them.
+unsafe extern "system" fn list_procedure(list: HWND, msg: u32, w: WPARAM, l: LPARAM, _: usize, _: usize) -> LRESULT {
+    use std::panic::{catch_unwind, AssertUnwindSafe};
+    let result = DefSubclassProc(list, msg, w, l);
+    let _ = catch_unwind(AssertUnwindSafe(|| with(|p| p.list_message(list, msg, w, l))));
+    result
 }
 
 unsafe extern "system" fn procedure(window: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LRESULT {
@@ -312,6 +405,11 @@ impl Panel {
     }
 
     fn color_box(&self, p: &Palette) {
+        // The scroll bar. Older versions of Windows do not know this name, and keep a light one
+        if let Some(list) = self.item(LIST) {
+            let theme = if p.dark { w!("DarkMode_Explorer") } else { w!("Explorer") };
+            let _ = unsafe { SetWindowTheme(list, theme, None) };
+        }
         let Some(b) = self.item(TRY) else { return };
         let mut format = CHARFORMATW { cbSize: size_of::<CHARFORMATW>() as u32, dwMask: CFM_COLOR, ..Default::default() };
         format.crTextColor = draw::colorref(p.text);
@@ -330,7 +428,14 @@ impl Panel {
         unsafe {
             match msg {
                 WM_COMMAND => {
-                    if w.0 & 0xFFFF == TRY {
+                    let id = w.0 & 0xFFFF;
+                    if id == PROGRAMS || id == BACK {
+                        self.show_list(id == PROGRAMS);
+                    } else if id == LIST {
+                        if matches!((w.0 >> 16) as u32, LBN_SETFOCUS | LBN_KILLFOCUS) {
+                            let _ = InvalidateRect(self.item(LIST), None, false);
+                        }
+                    } else if id == TRY {
                         if matches!((w.0 >> 16) as u32, EN_SETFOCUS | EN_KILLFOCUS) {
                             let _ = InvalidateRect(Some(window), Some(&look.rect(BOX_TRY)), false);
                         }
@@ -351,14 +456,19 @@ impl Panel {
                 }
                 // The parts of the controls that are not painted by us
                 WM_PRINTCLIENT => self.paint(&look, dc),
-                WM_CTLCOLORSTATIC | WM_CTLCOLORBTN => {
+                WM_CTLCOLORSTATIC | WM_CTLCOLORBTN | WM_CTLCOLORLISTBOX => {
+                    let weak = GetDlgCtrlID(HWND(l.0 as *mut _)) == HINT as i32;
                     SetBkMode(dc, TRANSPARENT);
-                    SetTextColor(dc, draw::colorref(look.palette.text));
+                    SetTextColor(dc, draw::colorref(if weak { look.palette.weak } else { look.palette.text }));
                     return Some(LRESULT(look.card.0 as isize));
                 }
                 WM_DRAWITEM => {
                     let d = &*(l.0 as *const DRAWITEMSTRUCT);
-                    self.draw_static(&look, d.CtlID as usize, d.hDC, d.rcItem);
+                    if d.CtlID as usize == LIST {
+                        self.draw_row(&look, d);
+                    } else {
+                        self.draw_static(&look, d.CtlID as usize, d.hDC, d.rcItem);
+                    }
                     return Some(LRESULT(1));
                 }
                 WM_NOTIFY => {
@@ -404,7 +514,12 @@ impl Panel {
         let (s, p) = (l.scale, &l.palette);
         let Some(c) = Canvas::new(s.px(WIDTH), s.px(HEIGHT)) else { return };
         c.clear(p.window);
-        for card in [CARD_STATUS, CARD_SETTINGS, CARD_SHORTCUTS, CARD_TRY] {
+        let cards: &[[i32; 4]] = if self.list_shown.get() {
+            &[CARD_STATUS, CARD_LIST, CARD_TRY]
+        } else {
+            &[CARD_STATUS, CARD_SETTINGS, CARD_SHORTCUTS, CARD_TRY]
+        };
+        for &card in cards {
             c.round(l.rect(card), s.px(8), Some(p.card), Some((p.border, s.0)));
         }
         let typing = self.item(TRY).is_some_and(|t| unsafe { GetFocus() } == t);
@@ -428,6 +543,20 @@ impl Panel {
         c.copy_to(dc, 0, 0);
     }
 
+    fn draw_row(&self, l: &Look, d: &DRAWITEMSTRUCT) {
+        let r = d.rcItem;
+        let row = RECT { left: 0, top: 0, right: r.right - r.left, bottom: r.bottom - r.top };
+        let (programs, i) = (self.programs.borrow(), d.itemID as usize);
+        let (Some(program), Some(c)) = (programs.get(i), Canvas::new(row.right, row.bottom)) else { return };
+        c.clear(l.palette.card);
+        let hot = self.hot.get().filter(|h| h.0 == i).map(|h| h.1);
+        let focused = unsafe { GetFocus() } == d.hwndItem;
+        let chosen = focused && d.itemState.0 & ODS_SELECTED.0 != 0;
+        let hidden = unsafe { SendMessageW(d.hwndItem, WM_QUERYUISTATE, None, None).0 as u32 } & UISF_HIDEFOCUS != 0;
+        draw_program(l, &c, row, program, hot, chosen, chosen && !hidden);
+        c.copy_to(d.hDC, r.left, r.top);
+    }
+
     fn draw_control(&self, l: &Look, d: &NMCUSTOMDRAW) -> bool {
         let id = d.hdr.idFrom;
         let (width, height) = (d.rc.right - d.rc.left, d.rc.bottom - d.rc.top);
@@ -442,7 +571,7 @@ impl Panel {
             focus: has(CDIS_FOCUS) && !hidden,
         };
         // The buttons at the bottom are not on a card
-        c.clear(if [DEFAULTS, GAME_LIST, MENU_WORDS, MENU_HELP, CLOSE].contains(&id) { l.palette.window } else { l.palette.card });
+        c.clear(if FOOTER.iter().any(|f| f.1 == id) { l.palette.window } else { l.palette.card });
         let all = RECT { left: 0, top: 0, right: width, bottom: height };
         match SETTINGS.iter().position(|s| s.0 == id) {
             Some(i) => draw_setting(l, &c, all, i, b),
@@ -454,6 +583,134 @@ impl Panel {
         }
         c.copy_to(d.hdc, d.rc.left, d.rc.top);
         true
+    }
+
+    //--------------------------------------------------------------------------
+    // The list of the programs
+
+    fn list_message(&self, list: HWND, msg: u32, w: WPARAM, l: LPARAM) {
+        let Some(look) = self.look.get() else { return };
+        let send = |msg: u32, w: usize, l: isize| unsafe { SendMessageW(list, msg, Some(WPARAM(w)), Some(LPARAM(l))) }.0;
+        let row = |i: usize| {
+            let mut r = RECT::default();
+            send(LB_GETITEMRECT, i, &mut r as *mut RECT as isize);
+            r
+        };
+        let under_mouse = || {
+            let (x, y) = (l.0 as i16 as i32, (l.0 >> 16) as i16 as i32);
+            let found = send(LB_ITEMFROMPOINT, 0, l.0);
+            let i = (found & 0xFFFF) as usize;
+            // The upper half: the mouse is below the last row
+            (found >> 16 == 0 && i < self.programs.borrow().len()).then(|| part_at(look.scale, row(i), x, y).map(|p| (i, p))).flatten()
+        };
+        match msg {
+            WM_MOUSEMOVE | WM_MOUSELEAVE => {
+                let now = if msg == WM_MOUSEMOVE { under_mouse() } else { None };
+                let before = self.hot.replace(now);
+                if before != now {
+                    for (i, _) in before.into_iter().chain(now) {
+                        let _ = unsafe { InvalidateRect(Some(list), Some(&row(i)), false) };
+                    }
+                    let mut track = TRACKMOUSEEVENT {
+                        cbSize: size_of::<TRACKMOUSEEVENT>() as u32,
+                        dwFlags: TME_LEAVE,
+                        hwndTrack: list,
+                        dwHoverTime: 0,
+                    };
+                    let _ = unsafe { TrackMouseEvent(&mut track) };
+                }
+            }
+            WM_LBUTTONDOWN | WM_LBUTTONDBLCLK => self.pressed.set(under_mouse()),
+            WM_LBUTTONUP => {
+                let pressed = self.pressed.take();
+                if let Some((i, part)) = pressed.filter(|_| pressed == under_mouse()) {
+                    self.changed(i, part);
+                }
+            }
+            WM_KEYDOWN => {
+                let i = send(LB_GETCURSEL, 0, 0);
+                let vietnamese = usize::try_from(i).ok().and_then(|i| self.programs.borrow().get(i).map(|p| p.1));
+                match (vietnamese, w.0 as u16) {
+                    (Some(v), k) if k == VK_SPACE.0 => self.changed(i as usize, if v { Part::English } else { Part::Vietnamese }),
+                    (Some(_), k) if k == VK_DELETE.0 => self.changed(i as usize, Part::Forget),
+                    _ => {}
+                }
+            }
+            _ => {}
+        }
+    }
+
+    fn changed(&self, i: usize, part: Part) {
+        let Some((exe, old)) = self.programs.borrow().get(i).cloned() else { return };
+        let new = match part {
+            Part::Vietnamese => Some(true),
+            Part::English => Some(false),
+            Part::Forget => None,
+        };
+        if new != Some(old) {
+            self.change.replace(Some((exe, new)));
+            unsafe { SendMessageW(self.owner.get(), WM_COMMAND, Some(WPARAM(PROGRAM_CHANGED)), None) };
+        }
+    }
+
+    /// None: forget the program.
+    pub fn take_change(&self) -> Option<(String, Option<bool>)> {
+        self.change.take()
+    }
+
+    /// Only what has changed is written again: the user may be scrolling.
+    pub fn set_programs(&self, new: Vec<(String, bool)>, enabled: bool, general: bool) {
+        let (Some(list), Some(hint)) = (self.item(LIST), self.item(HINT)) else { return };
+        let text = list_hint(new.len(), enabled, general, self.alt_z.get());
+        let mut old_text = [0u16; 200];
+        let n = unsafe { GetWindowTextW(hint, &mut old_text) };
+        if String::from_utf16_lossy(&old_text[..n.max(0) as usize]) != text {
+            draw::set_text(hint, &text);
+        }
+        if *self.programs.borrow() == new {
+            return;
+        }
+        let send = |msg: u32, w: usize, l: isize| unsafe { SendMessageW(list, msg, Some(WPARAM(w)), Some(LPARAM(l))) }.0;
+        let (chosen, top) = (send(LB_GETCURSEL, 0, 0), send(LB_GETTOPINDEX, 0, 0));
+        let exe = usize::try_from(chosen).ok().and_then(|i| self.programs.borrow().get(i).map(|p| p.0.clone()));
+        // The same program again, or the one that has taken its place
+        let next = new.iter().position(|p| Some(&p.0) == exe.as_ref()).map_or(chosen.min(new.len() as isize - 1), |i| i as isize);
+        send(WM_SETREDRAW, 0, 0);
+        send(LB_RESETCONTENT, 0, 0);
+        for (exe, vietnamese) in &new {
+            let text = HSTRING::from(format!("{exe}: {}", if *vietnamese { "tiếng Việt" } else { "tiếng Anh" }));
+            send(LB_ADDSTRING, 0, text.as_ptr() as isize);
+        }
+        self.hot.set(None);
+        self.programs.replace(new);
+        send(LB_SETTOPINDEX, top.max(0) as usize, 0);
+        if next >= 0 {
+            send(LB_SETCURSEL, next as usize, 0);
+        }
+        send(WM_SETREDRAW, 1, 0);
+        let _ = unsafe { InvalidateRect(Some(list), None, true) };
+    }
+
+    fn show_list(&self, list: bool) {
+        self.list_shown.set(list);
+        let show = |controls: &[HWND], on: bool| {
+            for &c in controls {
+                let _ = unsafe { ShowWindow(c, if on { SW_SHOWNA } else { SW_HIDE }) };
+            }
+        };
+        let pages = self.pages.borrow().clone();
+        show(&pages[list as usize], true);
+        // The focus must not stay in a control that disappears
+        if let Some(c) = self.item(if list { LIST } else { PROGRAMS }) {
+            unsafe {
+                if list && SendMessageW(c, LB_GETCURSEL, None, None).0 < 0 {
+                    SendMessageW(c, LB_SETCURSEL, Some(WPARAM(0)), None);
+                }
+                let _ = SetFocus(Some(c));
+            }
+        }
+        show(&pages[!list as usize], false);
+        let _ = unsafe { InvalidateRect(Some(self.window()), None, false) };
     }
 
     //--------------------------------------------------------------------------
@@ -497,6 +754,7 @@ impl Panel {
     }
 
     fn add_controls(&self, look: &Look, module: HINSTANCE) {
+        let page = Cell::new(None::<usize>);
         let add = |class: PCWSTR, text: &str, style: i32, id: usize, font: HFONT, place: [i32; 4]| {
             let r = look.rect(place);
             let style = WS_CHILD | WS_VISIBLE | WINDOW_STYLE(style as u32);
@@ -508,18 +766,22 @@ impl Panel {
                 );
                 if let Ok(c) = c {
                     SendMessageW(c, WM_SETFONT, Some(WPARAM(font.0 as usize)), Some(LPARAM(0)));
+                    if let Some(p) = page.get() {
+                        self.pages.borrow_mut()[p].push(c);
+                    }
                 }
             }
         };
         let (button, text) = (w!("BUTTON"), w!("STATIC"));
         let (tab, group) = (WS_TABSTOP.0 as i32, WS_GROUP.0 as i32);
         let drawn = (SS_OWNERDRAW.0 | SS_NOPREFIX.0) as i32;
-        let (normal, heading) = (look.fonts.normal, look.fonts.heading);
+        let Fonts { normal, heading, small, .. } = look.fonts;
 
         add(text, "", drawn, STATUS, normal, PLACE_STATUS);
         add(button, "", tab | group, MENU_SWITCH, normal, [504, 0, 186, 30]);
         add(button, "Cài TSF…", tab, MENU_INSTALL, normal, [504, 0, 186, 30]);
 
+        page.set(Some(0));
         add(text, "Cài đặt", 0, TITLES, heading, [32, 122, 200, 22]);
         for (i, (id, name, _)) in SETTINGS.iter().enumerate() {
             let style = BS_AUTOCHECKBOX | tab | if i == 0 { group } else { 0 };
@@ -535,6 +797,24 @@ impl Panel {
             add(text, "", drawn, SHORTCUT + row, normal, [380, FIRST_ROW + row as i32 * ROW, 308, ROW - 1]);
         }
 
+        page.set(Some(1));
+        add(text, "Chương trình đã nhớ chế độ Việt – Anh", 0, TITLES, heading, [32, 122, 400, 22]);
+        add(button, "Quay lại", tab | group, BACK, normal, [600, 119, 90, 28]);
+        add(text, "", SS_NOPREFIX.0 as i32, HINT, small, [32, 148, 656, 18]);
+        let rows = LBS_OWNERDRAWFIXED | LBS_HASSTRINGS | LBS_NOTIFY | LBS_NOINTEGRALHEIGHT | WS_VSCROLL.0 as i32;
+        add(w!("LISTBOX"), "Chương trình đã nhớ", rows | tab | group, LIST, normal, PLACE_LIST);
+        add(text, LIST_KEYS, group, HINT, small, [32, 430, 656, 18]);
+        page.set(None);
+        if let Some(list) = self.item(LIST) {
+            unsafe {
+                SendMessageW(list, LB_SETITEMHEIGHT, None, Some(LPARAM(look.scale.px(LIST_ROW) as isize)));
+                let _ = SetWindowSubclass(list, Some(list_procedure), 1, 0);
+            }
+        }
+        for c in &self.pages.borrow()[1] {
+            let _ = unsafe { ShowWindow(*c, SW_HIDE) };
+        }
+
         add(text, "Gõ thử: tieengs vieetj", 0, TITLES, heading, [32, 476, 200, 22]);
         let [x, y, w, h] = BOX_TRY;
         // The kind of box where all the functions of the text service work
@@ -544,13 +824,7 @@ impl Panel {
         let spoken: Vec<_> = TELEX_MARKS.iter().chain(&TELEX_LETTERS).map(|(k, t)| format!("{k}: {t}")).collect();
         add(text, &spoken.join(", "), drawn, TELEX, normal, PLACE_TELEX);
 
-        for (name, id, x, width) in [
-            ("Mặc định", DEFAULTS, 16, 86),
-            ("Danh sách game…", GAME_LIST, 110, 132),
-            ("Từ tiếng Anh đã nhớ…", MENU_WORDS, 250, 164),
-            ("Hướng dẫn", MENU_HELP, 422, 94),
-            ("Đóng", CLOSE, 614, 90),
-        ] {
+        for (name, id, x, width) in FOOTER {
             add(button, name, tab | group, id, normal, [x, 567, width, 30]);
         }
         unsafe {
@@ -574,6 +848,9 @@ impl Panel {
         }
         self.set(p, auto_start);
         self.set_status(vietnamese, status);
+        if !self.is_visible() && self.list_shown.get() {
+            self.show_list(false);
+        }
         show_in_front(self.window());
         true
     }
@@ -715,6 +992,16 @@ mod tests {
                 };
                 marks.iter().map(one).sum::<i32>() - gap
             };
+            for (name, _, _, width) in FOOTER {
+                fits(f.normal, name, width - 12);
+            }
+            for (_, name, _, width) in PARTS {
+                fits(f.normal, name, width - 12);
+            }
+            for (count, enabled, general, alt_z) in [(0, true, true, false), (3, true, true, false), (3, true, false, true), (3, false, true, false)] {
+                fits(f.small, &list_hint(count, enabled, general, alt_z), 656);
+            }
+            fits(f.small, LIST_KEYS, 656);
             assert!(list(&TELEX_MARKS, MARKS_GAP).max(list(&TELEX_LETTERS, MARKS_GAP)) <= PLACE_TELEX[2]);
 
             // The longest names are about 30 letters
@@ -742,6 +1029,19 @@ mod tests {
                 }
                 assert!(r.bottom <= look.scale.px(PLACE_STATUS[3] - TITLE_LINE - 3), "{text}: {} at {size}", r.bottom);
             }
+        }
+    }
+
+    #[test]
+    fn the_buttons_of_a_row() {
+        let row = RECT { left: 0, top: 36, right: 672, bottom: 72 };
+        let at = |x, y| part_at(Scale(1.0), row, x, y);
+        assert_eq!((at(20, 54), at(395, 54)), (None, None), "the name");
+        assert_eq!((at(396, 54), at(487, 54), at(488, 54)), (Some(Part::Vietnamese), Some(Part::Vietnamese), None));
+        assert_eq!((at(492, 54), at(596, 54), at(663, 54), at(664, 54)), (Some(Part::English), Some(Part::Forget), Some(Part::Forget), None));
+        assert_eq!((at(450, 39), at(450, 40), at(450, 67), at(450, 68)), (None, Some(Part::Vietnamese), Some(Part::Vietnamese), None));
+        for (_, name, right, width) in PARTS {
+            assert!(right - width >= 8 && right < 300, "{name} is inside");
         }
     }
 }

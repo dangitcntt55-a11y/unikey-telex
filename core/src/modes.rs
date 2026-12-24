@@ -31,6 +31,21 @@ impl Modes {
         true
     }
 
+    /// Everything that is remembered, in the order of the names.
+    pub fn list(&self) -> Vec<(String, bool)> {
+        let mut all: Vec<_> = self.programs.iter().map(|(exe, v)| (exe.clone(), *v)).collect();
+        all.sort();
+        all
+    }
+
+    /// The user has changed the list. None: this program is like all the others again.
+    pub fn set(&mut self, exe: &str, vietnamese: Option<bool>) {
+        match vietnamese {
+            Some(v) => self.programs.insert(exe.to_string(), v),
+            None => self.programs.remove(exe),
+        };
+    }
+
     pub fn clear(&mut self) {
         self.programs.clear();
     }
@@ -50,6 +65,18 @@ mod tests {
         assert_eq!((m.wanted("discord.exe"), m.wanted("brave.exe")), (Some(false), Some(false)));
         assert!(m.switched("brave.exe", true));
         assert_eq!(m.wanted("brave.exe"), Some(true));
+
+        let names = |m: &Modes| m.list().into_iter().map(|p| format!("{} {}", p.0, p.1)).collect::<Vec<_>>();
+        assert_eq!(names(&m), ["brave.exe true", "code.exe false"]);
+        m.set("code.exe", Some(true));
+        m.set("brave.exe", None);
+        assert_eq!(names(&m), ["code.exe true"]);
+        assert_eq!((m.wanted("code.exe"), m.wanted("brave.exe")), (Some(true), Some(false)), "like the others");
+        for name in "hgfedcba".chars() {
+            m.set(&name.to_string(), Some(true));
+        }
+        let order: String = m.list().iter().map(|p| p.0.chars().next().unwrap()).collect();
+        assert_eq!(order, "abccdefgh", "in the order of the names");
         m.clear();
         assert_eq!(m.wanted("brave.exe"), Some(false));
         m.enabled = false;

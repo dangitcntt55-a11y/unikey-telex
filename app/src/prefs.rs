@@ -75,6 +75,10 @@ pub fn save_mode(exe: &str, vietnamese: bool) {
     let _ = unsafe { RegSetKeyValueW(HKEY_CURRENT_USER, &modes_key(), &HSTRING::from(exe), REG_DWORD.0, data, 4) };
 }
 
+pub fn forget_mode(exe: &str) {
+    let _ = unsafe { RegDeleteKeyValueW(HKEY_CURRENT_USER, &modes_key(), &HSTRING::from(exe)) };
+}
+
 pub fn forget_modes() {
     let _ = unsafe { RegDeleteTreeW(HKEY_CURRENT_USER, &modes_key()) };
 }

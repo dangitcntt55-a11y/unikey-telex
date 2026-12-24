@@ -239,7 +239,30 @@ impl Gui {
         if panel::with(|p| p.is_visible()) == Some(true) {
             let status = self.status();
             panel::with(|p| p.set_status(keyboard::vietnamese(), status));
+            self.update_list();
         }
+    }
+
+    fn update_list(&self) {
+        let modes = self.modes.borrow();
+        let (list, enabled, general) = (modes.list(), modes.enabled, modes.general);
+        drop(modes);
+        panel::with(|p| p.set_programs(list, enabled, general));
+    }
+
+    /// The user has changed the list of the programs. None: forget this one.
+    fn change_mode(&self, exe: &str, vietnamese: Option<bool>) {
+        self.modes.borrow_mut().set(exe, vietnamese);
+        match vietnamese {
+            Some(v) => prefs::save_mode(exe, v),
+            None => prefs::forget_mode(exe),
+        }
+        // The window tells the mode of the program used last
+        let last = self.last_used.borrow().exe == exe;
+        if let Some(v) = self.modes.borrow().wanted(exe).filter(|_| last) {
+            self.tell(Command::Mode(prefs::foreground().0 as isize, v));
+        }
+        self.update_list();
     }
 
     fn show_mark(&self, window: isize) {
@@ -486,6 +509,7 @@ impl Gui {
     fn show_panel(&self) {
         self.warned.borrow_mut().1 = programs::other_keyboard().unwrap_or_default();
         let (prefs, status) = (self.prefs.get(), self.status());
+        self.update_list();
         panel::with(|p| p.show(self.window.get(), &prefs, prefs::auto_start(), keyboard::vietnamese(), status));
     }
 
@@ -641,6 +665,7 @@ impl Gui {
                 self.modes.borrow_mut().general = true;
                 self.save();
                 panel::with(|p| p.set(&self.prefs.get(), prefs::auto_start()));
+                self.update_list();
                 self.offer_service(true);
             }
             panel::CTRL_SHIFT | panel::ALT_Z | panel::SPELL | panel::GAME | panel::SERVICE | panel::PER_PROGRAM
@@ -648,9 +673,15 @@ impl Gui {
                 let Some((prefs, auto_start)) = panel::with(|p| p.get(keyboard::vietnamese())) else { return };
                 self.apply(prefs);
                 panel::with(|p| p.set(&prefs, auto_start)); // the list of the shortcuts
+                self.update_list();
                 if id == panel::SERVICE {
                     self.offer_service(true);
                     self.check_active(true);
+                }
+            }
+            panel::PROGRAM_CHANGED => {
+                if let Some((exe, vietnamese)) = panel::with(|p| p.take_change()).flatten() {
+                    self.change_mode(&exe, vietnamese);
                 }
             }
             panel::AUTO_START => prefs::set_auto_start(panel::with(|p| p.get(false).1) == Some(true)),
