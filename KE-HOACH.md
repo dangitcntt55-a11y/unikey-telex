@@ -37,6 +37,7 @@ DLL Rust có mã định danh (GUID) khác DLL C++, vì DLL cũ có thể còn n
 | Nhớ từ tiếng Anh, file danh sách | cuối `core/src/learned.rs` và `app/src/words.rs` |
 | Sửa từ đã gõ, đổi đoạn gõ quên bật tiếng Việt | `core/src/around.rs`, cuối `core/src/hook.rs`, và `dll/tests/richedit.rs` với TSF thật |
 | Nhớ chế độ theo chương trình | cuối `core/src/modes.rs` |
+| Thay file đang được dùng, lối tắt trong menu Start | cuối `install/src/admin.rs` |
 
 Chạy tất cả: `build.bat test`.
 
@@ -48,13 +49,14 @@ Chạy tất cả: `build.bat test`.
 ## Việc còn lại
 
 1. Sửa lỗi phát hiện được khi dùng hằng ngày.
-2. Nếu cần: DLL 32-bit cho chương trình 32-bit, chữ ký số.
+2. Thử bộ cài đặt trên máy thật: cài, cập nhật, gỡ.
+3. Nếu cần: DLL 32-bit cho chương trình 32-bit, chữ ký số.
 
 ---
 
 # Kế hoạch phát triển (24/12/2026)
 
-Giai đoạn 1, 2 và 3 đã được duyệt và làm xong phần mã. Giai đoạn 4 chờ duyệt.
+Cả bốn giai đoạn đã được duyệt. Giai đoạn 4 chỉ làm bộ cài đặt, theo lựa chọn của người dùng.
 
 Hướng đi: **bộ gõ Telex nhẹ, không bao giờ gõ sai, không cần chỉnh gì.** Mỗi việc mới phải giảm lỗi hoặc giảm thao tác. Không thêm nút nếu chương trình tự làm được.
 
@@ -132,20 +134,28 @@ Chương trình không cho đọc chữ quanh con trỏ thì mục 1 và 2 khôn
 
 Chỗ dễ sai nhất: chữ mà chương trình đưa cho TSF có thể đến trễ, hoặc không phải chữ trên màn hình (cửa sổ dòng lệnh trong VS Code). Vì vậy DLL so chữ đọc được với phím vừa bấm: vừa gõ dấu cách mà trước con trỏ vẫn là chữ, hoặc vừa xoá mà chữ không đổi, thì không sửa từ cũ.
 
-Đã thử tự động với TSF thật trong ô RichEdit. **Chưa gõ thử ở chương trình thật nào**, còn phải thử:
-
-| Chương trình | Sửa dấu | Ctrl+Shift+F6 |
-|---|---|---|
-| Brave: ô nhập, thanh địa chỉ | chưa | chưa |
-| Discord | chưa | chưa |
-| VS Code: file, cửa sổ dòng lệnh (không được mất chữ) | chưa | chưa |
-| ONLYOFFICE, Google Docs | chưa | chưa |
-| Notepad, Word | chưa | chưa |
+Đã thử tự động với TSF thật trong ô RichEdit. Người dùng gõ thử và báo ổn (24/12/2026), không ghi lại từng chương trình đã thử.
 
 ## Giai đoạn 4: chỉ làm khi cần
 
-- Khung soạn chat riêng cho game chặn chữ do bộ gõ gửi vào. Có rủi ro với hệ thống chống gian lận, phải tìm hiểu quy định từng game trước.
-- DLL 32-bit, chữ ký số, bộ cài đặt: khi chia sẻ cho người khác dùng.
+Người dùng chọn ngày 24/12/2026:
+
+| Việc | Quyết định |
+|---|---|
+| Bộ cài đặt | Làm, vì sẽ chia sẻ cho người khác |
+| Chữ ký số | Không. Người tải về sẽ thấy cảnh báo SmartScreen. Dịch vụ ký của Microsoft chỉ nhận cá nhân ở Mỹ và Canada; chứng thư thường khoảng 300–500 USD một năm |
+| Khung soạn chat riêng cho game | Không. Không game nào của người dùng cần. Không tìm thấy quy định rõ ràng của Valve và nhà phát hành Truy Kích về loại cửa sổ này |
+| DLL 32-bit | Chưa. Lúc kiểm tra, mọi cửa sổ đang mở trên máy đều là 64-bit |
+
+Kết quả ở bản 4.4.0: `build.bat dist` tạo `dist\UniKeyTelex-Setup.exe`, một file khoảng 2 MB.
+
+- Hỏi một lần, xin quyền Administrator một lần, cài vào `Program Files\UniKey Telex`, thêm vào menu Start và danh sách Installed apps.
+- Cập nhật được khi bản cũ đang chạy. File đang bị chương trình khác dùng thì đổi tên, xoá sau.
+- Gỡ trong Settings. Có ô chọn xoá luôn cài đặt và các từ đã nhớ.
+- Mã nguồn nằm sẵn bên trong, vì giấy phép GPL yêu cầu. File kế hoạch này không nằm trong đó.
+- `install\` chứa phần dùng chung cho bộ cài và UniKeyGame.
+
+Đã thử tự động trọn vòng cài, cập nhật, gỡ bằng bản thử có thư mục và registry riêng. Bản thử không xin quyền Administrator và không đăng ký DLL với Windows, nên hai bước đó của bộ cài phải thử trên máy thật.
 
 ## Không nên làm
 

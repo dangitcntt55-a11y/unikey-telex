@@ -37,7 +37,7 @@ Pham Kim Long
 unikey@gmail.com
 
 --------------------------------------------------------------------------------
-UNIKEY TELEX 4.3 (rewritten in Rust in 2026, not an official release)
+UNIKEY TELEX 4.4 (rewritten in Rust in 2026, not an official release)
 
 The text above is about the original version, whose sources in C++ are no longer here.
 Only the Telex input method and Unicode are left.
@@ -47,7 +47,9 @@ Only the Telex input method and Unicode are left.
            text service share the keys. No calls to the keyboard functions of Windows
 - app\     bin\UniKeyGame.exe: keyboard hook, icon in the taskbar, settings, installer of the DLL
 - dll\     bin\UniKeyTSF.dll: the text service (TSF), used everywhere except in games
-- Build with MinGW-w64 and Rust: build.bat. Tests: build.bat test
+- install\ puts the program into Windows and takes it out again. Used by app and setup
+- setup\   dist\UniKeyTelex-Setup.exe: one file with everything, also these sources
+- Build with MinGW-w64 and Rust: build.bat. Tests: build.bat test. Setup: build.bat dist
 - core\tests\recordings contains what the version in C++ did, and core\tests\replay.rs checks that
   this version does the same. If a behaviour is changed on purpose, change the recording too
 - User guide (Vietnamese): bin\HuongDan.txt, must be in the same folder as the program

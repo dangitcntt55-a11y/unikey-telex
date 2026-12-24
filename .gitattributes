@@ -1,2 +1,4 @@
 # Every file is kept as it is: the recordings and the .bat files depend on their line ends
 * -text
+# Notes about one computer, not part of the sources that are given to others
+KE-HOACH.md export-ignore

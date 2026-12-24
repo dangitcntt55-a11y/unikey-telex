@@ -1,4 +1,4 @@
-﻿UNIKEY TELEX 4.3 - HƯỚNG DẪN SỬ DỤNG
+﻿UNIKEY TELEX 4.4 - HƯỚNG DẪN SỬ DỤNG
 
 Bộ gõ tiếng Việt chỉ dùng kiểu gõ Telex và bảng mã Unicode.
 Đây là bản viết lại (năm 2026) từ mã nguồn mở UniKey 3.62 của tác giả Phạm Kim Long,
@@ -9,12 +9,14 @@ giấy phép GNU GPL. Đây không phải bản phát hành chính thức của 
 
 - Thoát bộ gõ cũ trước (UniKey, EVKey, OpenKey, cả bản UniKeyGame cũ): chuột phải vào
   biểu tượng của nó ở góc màn hình, chọn thoát. Hai bộ gõ chạy cùng lúc sẽ gõ sai chữ.
-- Chạy UniKeyGame.exe. File UniKeyTSF.dll phải nằm cùng thư mục.
-- UniKey hỏi có cài TSF không: chọn Yes, rồi đồng ý khi Windows hỏi quyền Administrator.
-  Đây là phần giúp hết double chữ, xem mục 2.
+- Chạy UniKeyTelex-Setup.exe, bấm "Cài đặt", rồi đồng ý khi Windows hỏi quyền Administrator.
+  Cần Windows 10 hoặc 11 bản 64-bit.
+- File này chưa có chữ ký số nên Windows có thể hiện "Windows protected your PC". Chỉ bấm
+  "More info" rồi "Run anyway" khi bạn nhận file từ người mình tin.
 - Đóng rồi mở lại các chương trình đang mở (trình duyệt, Discord, ONLYOFFICE...).
 - Chuyển Việt/Anh: Ctrl+Shift (hoặc Alt+Z), hay bấm vào biểu tượng ở góc màn hình.
-- Mở bảng cài đặt: bấm đúp vào biểu tượng, hoặc chạy UniKeyGame.exe lần nữa.
+- Mở bảng cài đặt: bấm đúp vào biểu tượng, hoặc mở UniKey Telex trong menu
+  Start lần nữa.
 - UniKey nhớ chế độ Việt/Anh của từng chương trình: tắt tiếng Việt trong VS Code thì lần sau
   vào VS Code vẫn là tiếng Anh, còn trình duyệt vẫn là tiếng Việt. Chương trình bạn chưa đổi
   bao giờ thì dùng tiếng Việt. Không thích thì bỏ chọn ô "Nhớ chế độ Việt – Anh theo từng
@@ -38,6 +40,8 @@ chương trình, không có phím xoá nên không double.
   UniKey, bỏ chọn "Dùng TSF trong ...". Các chương trình khác không bị ảnh hưởng.
 - Gỡ hẳn TSF: bỏ chọn "Dùng TSF" trong bảng cài đặt, rồi chuột phải biểu tượng, chọn
   "Gỡ TSF khỏi Windows...".
+- Không cài đặt cũng dùng được: chép UniKeyGame.exe và UniKeyTSF.dll vào cùng một thư mục rồi
+  chạy UniKeyGame.exe. UniKey sẽ hỏi để cài riêng phần TSF.
 
 
 3. CHẾ ĐỘ GAME
@@ -120,7 +124,7 @@ Gõ lẫn tiếng Anh, khi "Kiểm tra chính tả" đang bật:
   gõ và chỉ nằm trên máy này. Sau đó thử đóng hẳn rồi mở lại chương trình.
 - Khung chat của game bị double chữ: thêm chữ "cham" cho game đó, xem mục 3.
 - Không gõ được dấu trong một chương trình hay game: có thể nó chạy bằng quyền
-  Administrator. Hãy chạy UniKeyGame.exe bằng quyền Administrator.
+  Administrator. Hãy chạy UniKey bằng quyền Administrator.
 - Game bị thêm dấu khi đang chơi: vào game, bấm Ctrl+Shift+F8.
 - Chương trình thường bị nhận nhầm là game: bấm Ctrl+Shift+F8 trong chương trình đó.
 - Mở chat mà không có dấu: game dùng phím khác để mở chat. Bấm Ctrl+Shift+F7, rồi sửa
@@ -129,3 +133,12 @@ Gõ lẫn tiếng Anh, khi "Kiểm tra chính tả" đang bật:
 - Game có hệ thống chống gian lận: UniKey không chèn mã vào game và không đọc bộ nhớ của
   game. Nó theo dõi bàn phím và gửi chữ có dấu bằng chức năng chuẩn của Windows. Tuy vậy,
   từng game có thể có quy định riêng và có thể chặn các phím được gửi như thế.
+
+
+7. CẬP NHẬT, GỠ, VÀ ĐƯA CHO NGƯỜI KHÁC
+
+- Cập nhật: chạy file cài đặt của bản mới. Cài đặt và các từ đã nhớ được giữ nguyên.
+- Gỡ: mở Settings của Windows, mục Apps, Installed apps, chọn "UniKey Telex", Uninstall. Muốn
+  sạch hẳn thì chọn thêm ô xoá cài đặt, danh sách game và các từ đã nhớ.
+- Đưa cho người khác: chỉ cần gửi file UniKeyTelex-Setup.exe. Mã nguồn đã nằm sẵn bên trong
+  (MaNguon.zip trong thư mục cài đặt), đúng yêu cầu của giấy phép GNU GPL. Xem GiayPhep.txt.

@@ -1,0 +1,27 @@
+#pragma code_page(65001)
+LANGUAGE 9, 1
+1 ICON "unikey.ico"
+
+1 VERSIONINFO
+FILEVERSION 4,4,0,0
+PRODUCTVERSION 4,4,0,0
+FILEOS 0x4
+FILETYPE 1
+{
+  BLOCK "StringFileInfo"
+  {
+    BLOCK "040904B0"
+    {
+      VALUE "FileDescription", "Cài đặt UniKey Telex"
+      VALUE "FileVersion", "4.4.0"
+      VALUE "ProductName", "UniKey"
+      VALUE "ProductVersion", "4.4.0"
+      VALUE "OriginalFilename", "UniKeyTelex-Setup.exe"
+      VALUE "LegalCopyright", "Copyright (C) 1998-2002 Pham Kim Long. GNU GPL v2"
+    }
+  }
+  BLOCK "VarFileInfo"
+  {
+    VALUE "Translation", 0x409, 1200
+  }
+}

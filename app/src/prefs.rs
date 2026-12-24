@@ -1,28 +1,21 @@
 //! The settings, in the registry.
 
-use std::path::PathBuf;
 use ukcore::hook::{Settings, SwitchKey};
 use windows::core::{w, HSTRING, PCWSTR, PWSTR};
 use windows::Win32::Foundation::{ERROR_MORE_DATA, ERROR_SUCCESS, HWND};
 use windows::Win32::System::Registry::*;
 use windows::Win32::UI::WindowsAndMessaging::GetForegroundWindow;
 
-/// Another name, for tests that must not touch the settings of the user.
-pub const NAME: &str = match option_env!("UNIKEY_NAME") {
-    Some(name) => name,
-    None => "UniKeyGame",
-};
+pub use ukinstall::NAME;
 
 /// The active window. A program that is tested runs on a desktop that is not shown, where no
 /// window is ever active: the test says which one it is.
 pub fn foreground() -> HWND {
-    if option_env!("UNIKEY_NAME").is_some() {
+    if ukinstall::TEST {
         return HWND(read(w!("Foreground")).unwrap_or(0) as usize as *mut _);
     }
     unsafe { GetForegroundWindow() }
 }
-
-const RUN: PCWSTR = w!("Software\\Microsoft\\Windows\\CurrentVersion\\Run");
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Prefs {
@@ -40,7 +33,7 @@ impl Default for Prefs {
 }
 
 fn key() -> HSTRING {
-    HSTRING::from(format!("Software\\PkLong\\{NAME}"))
+    HSTRING::from(ukinstall::settings_key())
 }
 
 fn read(name: PCWSTR) -> Option<u32> {
@@ -120,25 +113,10 @@ impl Prefs {
     }
 }
 
-pub fn exe_path() -> PathBuf {
-    std::env::current_exe().unwrap_or_default()
-}
-
 pub fn auto_start() -> bool {
-    let name = HSTRING::from(NAME);
-    unsafe { RegGetValueW(HKEY_CURRENT_USER, RUN, &name, RRF_RT_REG_SZ, None, None, None) == ERROR_SUCCESS }
+    ukinstall::user::auto_start().is_some()
 }
 
 pub fn set_auto_start(on: bool) {
-    let name = HSTRING::from(NAME);
-    // quoted: otherwise Windows may start C:\Program.exe instead of C:\Program Files\...
-    let command = HSTRING::from(format!("\"{}\"", exe_path().display()));
-    unsafe {
-        let _ = if on {
-            let size = 2 * (command.len() as u32 + 1);
-            RegSetKeyValueW(HKEY_CURRENT_USER, RUN, &name, REG_SZ.0, Some(command.as_ptr().cast()), size)
-        } else {
-            RegDeleteKeyValueW(HKEY_CURRENT_USER, RUN, &name)
-        };
-    }
+    ukinstall::user::set_auto_start(on.then(ukinstall::exe_path).as_deref());
 }

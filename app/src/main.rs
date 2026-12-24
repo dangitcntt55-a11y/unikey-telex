@@ -34,7 +34,7 @@ use ukcore::modes::Modes;
 use words::WordFile;
 use windows::core::{w, HSTRING, PCWSTR};
 use windows::Win32::Foundation::*;
-use windows::Win32::System::Com::{CoInitializeEx, CoTaskMemFree, COINIT_APARTMENTTHREADED};
+use windows::Win32::System::Com::{CoInitializeEx, COINIT_APARTMENTTHREADED};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
 use windows::Win32::System::RemoteDesktop::{WTSRegisterSessionNotification, NOTIFY_FOR_THIS_SESSION};
 use windows::Win32::UI::Accessibility::{SetWinEventHook, UnhookWinEvent, HWINEVENTHOOK};
@@ -566,7 +566,7 @@ impl Gui {
                 }
                 self.check_active(true);
             }
-            MENU_HELP => open(&prefs::exe_path().with_file_name("HuongDan.txt"), None),
+            MENU_HELP => open(&ukinstall::exe_path().with_file_name(ukinstall::GUIDE), None),
             MENU_REMOVE => self.start_install(false),
             MENU_INSTALL => self.offer_service(true),
             MENU_EXIT => {
@@ -746,12 +746,7 @@ unsafe extern "system" fn caret_event(_: HWINEVENTHOOK, _: u32, window: HWND, ob
 
 //------------------------------------------------------------------------------
 fn local_data() -> Option<std::path::PathBuf> {
-    unsafe {
-        let path = SHGetKnownFolderPath(&FOLDERID_LocalAppData, KF_FLAG_DEFAULT, None).ok()?;
-        let text = path.to_string().ok();
-        CoTaskMemFree(Some(path.0.cast()));
-        text.map(Into::into)
-    }
+    ukinstall::known_folder(&FOLDERID_LocalAppData)
 }
 
 fn start(gui: &Gui, class: &HSTRING) -> windows::core::Result<()> {
@@ -773,8 +768,12 @@ fn start(gui: &Gui, class: &HSTRING) -> windows::core::Result<()> {
         let (prefs, first_time) = Prefs::load();
         gui.prefs.set(prefs);
         *gui.modes.borrow_mut() = Modes::new(prefs.per_program, prefs.hook.vietnamese, prefs::modes());
-        let exe = prefs::exe_path();
-        *gui.programs.borrow_mut() = Programs::new(exe.parent().unwrap_or(&exe), local_data());
+        let exe = ukinstall::exe_path();
+        // The folder of the installed program is not for files of the user, even if this
+        // program has the rights to write there
+        let folder = local_data().filter(|_| ukinstall::is_installed_program()).map(|d| d.join(prefs::NAME));
+        let folder = folder.filter(|f| std::fs::create_dir_all(f).is_ok());
+        *gui.programs.borrow_mut() = Programs::new(folder.as_deref().unwrap_or(exe.parent().unwrap_or(&exe)), local_data());
         let keyboard = Keyboard::start(window, prefs.hook, prefs.service).ok_or(E_FAIL)?;
         if let (Some(folder), Some(words)) = (local_data(), keyboard.words()) {
             *gui.words.borrow_mut() = WordFile::new(&folder.join(prefs::NAME), words);
@@ -802,13 +801,20 @@ fn start(gui: &Gui, class: &HSTRING) -> windows::core::Result<()> {
     Ok(())
 }
 
+fn removed() -> bool {
+    use ukinstall::admin::{remove_program, Place};
+    Place::get().is_some_and(|p| remove_program(&p).is_ok())
+}
+
 fn main() {
     match std::env::args().nth(1).as_deref() {
         Some(service::INSTALL) => std::process::exit(!service::install_as_admin() as i32),
         Some(service::REMOVE) => std::process::exit(!service::remove_as_admin() as i32),
+        Some(ukinstall::UNINSTALL) => std::process::exit(!ukinstall::user::uninstall() as i32),
+        Some(ukinstall::REMOVE_PROGRAM) => std::process::exit(!removed() as i32),
         _ => {}
     }
-    let class = HSTRING::from(format!("{} 4", prefs::NAME));
+    let class = ukinstall::window_class();
     unsafe {
         if let Ok(other) = FindWindowW(&class, None) {
             // It is running already: show its settings

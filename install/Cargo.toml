@@ -1,0 +1,25 @@
+[package]
+name = "ukinstall"
+version = "4.4.0"
+edition = "2021"
+license = "GPL-2.0-or-later"
+description = "Puts UniKey into Windows and takes it out again"
+
+[dependencies]
+ukcore = { path = "../core" }
+
+[dependencies.windows]
+version = "0.62.2"
+features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_Controls",
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    "Win32_UI_WindowsAndMessaging",
+]

@@ -1,5 +1,7 @@
 [workspace]
-members = ["engine", "core", "dll", "app"]
+members = ["engine", "core", "dll", "install", "app", "setup"]
+# The setup program contains the others, so it is built after them: build.bat dist
+default-members = ["engine", "core", "dll", "install", "app"]
 resolver = "2"
 
 [profile.release]
