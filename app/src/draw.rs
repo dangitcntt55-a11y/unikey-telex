@@ -8,6 +8,7 @@ use windows::Win32::Foundation::*;
 use windows::Win32::Graphics::Gdi::*;
 use windows::Win32::Graphics::GdiPlus::*;
 use windows::Win32::UI::Accessibility::{HCF_HIGHCONTRASTON, HIGHCONTRASTW};
+use windows::Win32::UI::HiDpi::{GetDpiForMonitor, GetDpiForWindow, GetSystemMetricsForDpi, MDT_EFFECTIVE_DPI};
 use windows::Win32::UI::WindowsAndMessaging::*;
 
 /// PixelFormat32bppPARGB of GDI+: 32 bits, the colours already multiplied by the opacity.
@@ -116,8 +117,28 @@ fn high_contrast() -> bool {
         && h.dwFlags.contains(HCF_HIGHCONTRASTON)
 }
 
+//------------------------------------------------------------------------------
+// Each screen may have its own size of letters
+
+pub fn dpi_of(window: HWND) -> u32 {
+    prefs::dpi(unsafe { GetDpiForWindow(window) })
+}
+
+/// Of a screen, with the part of it that the taskbar leaves free.
+pub fn screen(monitor: HMONITOR) -> Option<(u32, RECT)> {
+    let mut m = MONITORINFO { cbSize: size_of::<MONITORINFO>() as u32, ..Default::default() };
+    let (mut x, mut y) = (96, 96);
+    unsafe {
+        if !GetMonitorInfoW(monitor, &mut m).as_bool() {
+            return None;
+        }
+        let _ = GetDpiForMonitor(monitor, MDT_EFFECTIVE_DPI, &mut x, &mut y);
+    }
+    Some((prefs::dpi(x), m.rcWork))
+}
+
 /// From the units of the drawings (96 for an inch) to pixels.
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Scale(pub f32);
 
 impl Scale {
@@ -310,8 +331,9 @@ impl Canvas {
     }
 }
 
-/// The icon of a mode, sharp in every size.
-pub fn mode_icon(side: i32, vietnamese: bool) -> Option<HICON> {
+/// The icon of a mode, sharp in every size. `which`: SM_CXSMICON or SM_CXICON.
+pub fn mode_icon(which: SYSTEM_METRICS_INDEX, dpi: u32, vietnamese: bool) -> Option<HICON> {
+    let side = unsafe { GetSystemMetricsForDpi(which, dpi) };
     let c = Canvas::new(side, side)?;
     c.mode(c.all(), vietnamese);
     unsafe {

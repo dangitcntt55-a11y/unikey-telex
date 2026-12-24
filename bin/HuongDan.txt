@@ -1,4 +1,4 @@
-﻿UNIKEY TELEX 4.6 - HƯỚNG DẪN SỬ DỤNG
+﻿UNIKEY TELEX 4.7 - HƯỚNG DẪN SỬ DỤNG
 
 Bộ gõ tiếng Việt chỉ dùng kiểu gõ Telex và bảng mã Unicode.
 Đây là bản viết lại (năm 2026) từ mã nguồn mở UniKey 3.62 của tác giả Phạm Kim Long,

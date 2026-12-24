@@ -1,13 +1,12 @@
 //! V or E for a moment next to the caret, when the user switches.
 
 use crate::caret;
-use crate::draw::{Canvas, Scale};
+use crate::draw::{self, Canvas, Scale};
 use std::cell::Cell;
 use windows::core::{w, PCWSTR};
 use windows::Win32::Foundation::*;
-use windows::Win32::Graphics::Gdi::{GetMonitorInfoW, MonitorFromRect, MONITORINFO, MONITOR_DEFAULTTONEAREST};
+use windows::Win32::Graphics::Gdi::{MonitorFromRect, MONITOR_DEFAULTTONEAREST};
 use windows::Win32::System::LibraryLoader::GetModuleHandleW;
-use windows::Win32::UI::HiDpi::GetDpiForSystem;
 use windows::Win32::UI::WindowsAndMessaging::*;
 
 const CLASS: PCWSTR = w!("UniKeyGame Mark");
@@ -22,7 +21,8 @@ pub struct Mark {
 }
 
 unsafe extern "system" fn procedure(window: HWND, msg: u32, w: WPARAM, l: LPARAM) -> LRESULT {
-    DefWindowProcW(window, msg, w, l)
+    // The size is always right: it is given again each time that the window is shown
+    if msg == WM_DPICHANGED { LRESULT(0) } else { DefWindowProcW(window, msg, w, l) }
 }
 
 /// Below the caret and after it, but on the screen, and never on the caret itself.
@@ -54,22 +54,20 @@ impl Mark {
     }
 
     pub fn show(&self, program: HWND, vietnamese: bool) {
-        let scale = Scale(unsafe { GetDpiForSystem() } as f32 / 96.0);
-        let side = scale.px(SIZE);
         // Without a caret: the lower part of the window
         let near = caret::place(program).or_else(|| {
             let mut r = RECT::default();
             unsafe { GetWindowRect(program, &mut r) }.ok()?;
-            let (x, y) = ((r.left + r.right - side) / 2, r.bottom - 3 * side);
+            let (x, y) = ((r.left + r.right) / 2, r.bottom - (r.bottom - r.top) / 4);
             Some(RECT { left: x, top: y, right: x, bottom: y })
         });
-        let (Some(near), Some(window), Some(c)) = (near, self.window(), Canvas::new(side, side)) else { return };
-        let mut m = MONITORINFO { cbSize: size_of::<MONITORINFO>() as u32, ..Default::default() };
+        let Some(near) = near else { return };
+        let Some((dpi, free)) = draw::screen(unsafe { MonitorFromRect(&near, MONITOR_DEFAULTTONEAREST) }) else { return };
+        let scale = Scale(dpi as f32 / 96.0);
+        let side = scale.px(SIZE);
+        let (Some(window), Some(c)) = (self.window(), Canvas::new(side, side)) else { return };
         unsafe {
-            if !GetMonitorInfoW(MonitorFromRect(&near, MONITOR_DEFAULTTONEAREST), &mut m).as_bool() {
-                return;
-            }
-            let at = place(near, side, scale.px(GAP), m.rcWork);
+            let at = place(near, side, scale.px(GAP), free);
             c.mode(RECT { left: 0, top: 0, right: side, bottom: side }, vietnamese);
             c.show_as(window, at.x, at.y);
             let keep = SWP_NOACTIVATE | SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW;

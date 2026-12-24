@@ -9,6 +9,9 @@ use windows::Win32::Foundation::{HWND, POINT, RECT};
 use windows::Win32::Graphics::Gdi::{ClientToScreen, PtInRect};
 use windows::Win32::System::Variant::VARIANT;
 use windows::Win32::UI::Accessibility::{AccessibleObjectFromWindow, IAccessible};
+use windows::Win32::UI::HiDpi::{
+    GetWindowDpiAwarenessContext, LogicalToPhysicalPointForPerMonitorDPI, SetThreadDpiAwarenessContext,
+};
 use windows::Win32::UI::WindowsAndMessaging::{
     FindWindowExW, GetGUIThreadInfo, GetWindowRect, GetWindowThreadProcessId, IsWindowVisible, CHILDID_SELF, GUITHREADINFO,
     OBJID_CARET,
@@ -32,6 +35,20 @@ fn caret_of_chromium(browser: HWND) -> Option<RECT> {
     (height > 0).then_some(RECT { left: x, top: y, right: x + width, bottom: y + height })
 }
 
+/// Windows gives the caret in the units of its program, which may not know the size of the letters
+/// of the screen: Windows then stretches its windows.
+fn to_screen(window: HWND, mut at: POINT) -> Option<POINT> {
+    unsafe {
+        let mine = SetThreadDpiAwarenessContext(GetWindowDpiAwarenessContext(window));
+        let ok = ClientToScreen(window, &mut at).as_bool();
+        if !mine.0.is_null() {
+            SetThreadDpiAwarenessContext(mine);
+        }
+        let _ = LogicalToPhysicalPointForPerMonitorDPI(Some(window), &mut at);
+        ok.then_some(at)
+    }
+}
+
 /// On the screen. None: the program does not say.
 pub fn place(window: HWND) -> Option<RECT> {
     let mut info = GUITHREADINFO { cbSize: size_of::<GUITHREADINFO>() as u32, ..Default::default() };
@@ -39,8 +56,8 @@ pub fn place(window: HWND) -> Option<RECT> {
         let thread = GetWindowThreadProcessId(window, None);
         if thread != 0 && GetGUIThreadInfo(thread, &mut info).is_ok() && !info.hwndCaret.is_invalid() {
             let r = info.rcCaret;
-            let (mut a, mut b) = (POINT { x: r.left, y: r.top }, POINT { x: r.right, y: r.bottom });
-            if r.bottom > r.top && ClientToScreen(info.hwndCaret, &mut a).as_bool() && ClientToScreen(info.hwndCaret, &mut b).as_bool() {
+            let point = |x, y| to_screen(info.hwndCaret, POINT { x, y });
+            if let (true, Some(a), Some(b)) = (r.bottom > r.top, point(r.left, r.top), point(r.right, r.bottom)) {
                 return Some(RECT { left: a.x, top: a.y, right: b.x, bottom: b.y });
             }
         }

@@ -17,6 +17,12 @@ pub fn foreground() -> HWND {
     unsafe { GetForegroundWindow() }
 }
 
+/// 96 is 100%. Only a test can say that the screen has other letters.
+pub fn dpi(real: u32) -> u32 {
+    let wanted = if ukinstall::TEST { read(w!("Dpi")) } else { None };
+    wanted.unwrap_or(real).max(96)
+}
+
 /// Does the user want dark windows? A test chooses without changing Windows.
 pub fn dark() -> bool {
     if let (true, Some(d)) = (ukinstall::TEST, read(w!("Dark"))) {

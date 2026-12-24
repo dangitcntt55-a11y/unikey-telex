@@ -17,7 +17,7 @@ use windows::Win32::System::LibraryLoader::{GetModuleHandleW, LoadLibraryExW, LO
 use windows::Win32::System::SystemServices::{SS_NOPREFIX, SS_OWNERDRAW};
 use windows::Win32::UI::Controls::RichEdit::*;
 use windows::Win32::UI::Controls::*;
-use windows::Win32::UI::HiDpi::GetDpiForSystem;
+use windows::Win32::UI::HiDpi::AdjustWindowRectExForDpi;
 use windows::Win32::UI::Input::KeyboardAndMouse::{
     GetFocus, SetFocus, TrackMouseEvent, TME_LEAVE, TRACKMOUSEEVENT, VK_DELETE, VK_SPACE,
 };
@@ -51,6 +51,9 @@ pub const PROGRAM_CHANGED: usize = 130;
 
 const CLASS: PCWSTR = w!("UniKeyGame Panel");
 const TITLE: PCWSTR = w!("UniKey Telex");
+const STYLE: WINDOW_STYLE = WINDOW_STYLE(WS_CAPTION.0 | WS_SYSMENU.0 | WS_MINIMIZEBOX.0 | WS_CLIPCHILDREN.0);
+/// Posted to the window itself
+const WM_FIT_BOX: u32 = WM_APP + 1;
 
 // The drawing, in units of 1/96 inch: a list of settings, a list of shortcuts, a box to try
 const WIDTH: i32 = 720;
@@ -122,6 +125,23 @@ struct Fonts {
     small: HFONT,
 }
 
+#[derive(Clone, Copy)]
+enum Letters {
+    Heading,
+    Normal,
+    Small,
+}
+
+impl Fonts {
+    fn of(&self, which: Letters) -> HFONT {
+        match which {
+            Letters::Heading => self.heading,
+            Letters::Normal => self.normal,
+            Letters::Small => self.small,
+        }
+    }
+}
+
 /// What the drawing needs. Copied, so that nothing stays borrowed while Windows is called.
 #[derive(Clone, Copy)]
 struct Look {
@@ -135,6 +155,19 @@ impl Look {
     fn rect(&self, [x, y, w, h]: [i32; 4]) -> RECT {
         let s = self.scale;
         RECT { left: s.px(x), top: s.px(y), right: s.px(x + w), bottom: s.px(y + h) }
+    }
+
+    /// Of the normal letters, in pixels.
+    fn line_height(&self) -> i32 {
+        let mut m = TEXTMETRICW::default();
+        unsafe {
+            let dc = CreateCompatibleDC(None);
+            let old = SelectObject(dc, self.fonts.normal.into());
+            let _ = GetTextMetricsW(dc, &mut m);
+            SelectObject(dc, old);
+            let _ = DeleteDC(dc);
+        }
+        m.tmHeight
     }
 
     /// Returns the place before it.
@@ -318,6 +351,24 @@ fn switch_text(vietnamese: bool) -> &'static str {
 }
 
 //------------------------------------------------------------------------------
+/// The scale and the size of the window with its frame. `free`: the part of the screen that can be
+/// used. On a small screen with large letters everything is smaller: the buttons must be visible.
+fn measure(dpi: u32, free: Option<RECT>) -> (Scale, i32, i32) {
+    let mut frame = RECT::default();
+    let _ = unsafe { AdjustWindowRectExForDpi(&mut frame, STYLE, false, WS_EX_CONTROLPARENT, dpi) };
+    let (x, y) = (frame.right - frame.left, frame.bottom - frame.top);
+    let fits = free.map_or(f32::MAX, |r| {
+        ((r.right - r.left - x) as f32 / WIDTH as f32).min((r.bottom - r.top - y) as f32 / HEIGHT as f32)
+    });
+    let s = Scale((dpi as f32 / 96.0).min(fits.max(0.5)));
+    (s, s.px(WIDTH) + x, s.px(HEIGHT) + y)
+}
+
+/// Of a line that is not as high as wanted. A small difference is only the way it is measured.
+fn zoom(wanted: i32, line: i32) -> Option<(i32, i32)> {
+    (line > 0 && (wanted - line).abs() * 8 > wanted).then_some((wanted, line))
+}
+
 #[derive(Default)]
 pub struct Panel {
     window: Cell<HWND>,
@@ -331,6 +382,11 @@ pub struct Panel {
     /// The controls of the settings with the shortcuts, and those of the list of programs
     pages: RefCell<[Vec<HWND>; 2]>,
     list_shown: Cell<bool>,
+    /// Every control with its place in the drawing
+    controls: RefCell<Vec<(HWND, [i32; 4], Letters)>>,
+    icons: Cell<[HICON; 2]>,
+    /// Height of a line in the box to try, in pixels
+    line: Cell<i32>,
     programs: RefCell<Vec<(String, bool)>>,
     /// The button of the list under the mouse, and the one that was pressed
     hot: Cell<Option<(usize, Part)>>,
@@ -375,11 +431,12 @@ impl Panel {
         unsafe { GetDlgItem(Some(self.window()), id as i32) }.ok()
     }
 
-    /// The colours, again after every change in Windows.
+    /// The colours, again after every change in Windows, and the fonts if the size is new. The
+    /// controls may still use the old fonts.
     fn new_look(&self, scale: Scale) -> Look {
         let palette = Palette::get();
         let old = self.look.get();
-        let fonts = old.map_or_else(
+        let fonts = old.filter(|l| l.scale == scale).map_or_else(
             || Fonts {
                 title: draw::font(scale.px(20), FW_SEMIBOLD),
                 heading: draw::font(scale.px(14), FW_SEMIBOLD),
@@ -471,7 +528,22 @@ impl Panel {
                     }
                     return Some(LRESULT(1));
                 }
+                WM_DPICHANGED => {
+                    // Windows proposes a place where the mouse still holds the window
+                    self.rescale((w.0 & 0xFFFF) as u32, *(l.0 as *const RECT));
+                }
+                WM_GETDPISCALEDSIZE => {
+                    let (_, cx, cy) = measure(w.0 as u32, None);
+                    *(l.0 as *mut SIZE) = SIZE { cx, cy };
+                    return Some(LRESULT(1));
+                }
+                WM_FIT_BOX => self.fit_box(&look),
                 WM_NOTIFY => {
+                    if (*(l.0 as *const NMHDR)).code == EN_REQUESTRESIZE {
+                        let r = (*(l.0 as *const REQRESIZE)).rc;
+                        self.line.set(r.bottom - r.top);
+                        return Some(LRESULT(0));
+                    }
                     let d = &*(l.0 as *const NMCUSTOMDRAW);
                     if d.hdr.code != NM_CUSTOMDRAW || d.dwDrawStage != CDDS_PREPAINT {
                         return None;
@@ -512,7 +584,9 @@ impl Panel {
 
     fn paint(&self, l: &Look, dc: HDC) {
         let (s, p) = (l.scale, &l.palette);
-        let Some(c) = Canvas::new(s.px(WIDTH), s.px(HEIGHT)) else { return };
+        let mut client = RECT::default();
+        let _ = unsafe { GetClientRect(self.window(), &mut client) };
+        let Some(c) = Canvas::new(client.right.max(s.px(WIDTH)), client.bottom.max(s.px(HEIGHT))) else { return };
         c.clear(p.window);
         let cards: &[[i32; 4]] = if self.list_shown.get() {
             &[CARD_STATUS, CARD_LIST, CARD_TRY]
@@ -718,44 +792,136 @@ impl Panel {
         self.owner.set(owner);
         unsafe {
             let module = HINSTANCE(GetModuleHandleW(None)?.0);
-            let big = draw::mode_icon(GetSystemMetrics(SM_CXICON), true);
             RegisterClassW(&WNDCLASSW {
                 lpfnWndProc: Some(procedure),
                 hInstance: module,
-                hIcon: big.unwrap_or_else(|| draw::stored_icon(Some(module), true)),
+                hIcon: draw::stored_icon(Some(module), true),
                 hCursor: LoadCursorW(None, IDC_ARROW)?,
                 lpszClassName: CLASS,
                 ..Default::default()
             });
-            let style = WS_CAPTION | WS_SYSMENU | WS_MINIMIZEBOX | WS_CLIPCHILDREN;
-            let mut frame = RECT::default();
-            AdjustWindowRect(&mut frame, style, false)?;
-            let (frame_x, frame_y) = (frame.right - frame.left, frame.bottom - frame.top);
-            let mut screen = RECT { left: 0, top: 0, right: GetSystemMetrics(SM_CXSCREEN), bottom: GetSystemMetrics(SM_CYSCREEN) };
-            let _ = SystemParametersInfoW(SPI_GETWORKAREA, 0, Some((&mut screen as *mut RECT).cast()), Default::default());
-            // Smaller on a small screen with large letters: the buttons must be visible
-            let (free_x, free_y) = (screen.right - screen.left - frame_x, screen.bottom - screen.top - frame_y);
-            let fits = (free_x as f32 / WIDTH as f32).min(free_y as f32 / HEIGHT as f32);
-            let look = self.new_look(Scale((GetDpiForSystem() as f32 / 96.0).min(fits)));
-            let s = look.scale;
-            let (width, height) = (s.px(WIDTH) + frame_x, s.px(HEIGHT) + frame_y);
-            let x = screen.left + (screen.right - screen.left - width) / 2;
-            let y = screen.top + (screen.bottom - screen.top - height) / 2;
-            let window =
-                CreateWindowExW(WS_EX_CONTROLPARENT, CLASS, TITLE, style, x, y, width, height, None, None, Some(module), None)?;
+            // Its size depends on the screen where it is
+            let window = CreateWindowExW(WS_EX_CONTROLPARENT, CLASS, TITLE, STYLE, 0, 0, 0, 0, None, None, Some(module), None)?;
             self.window.set(window);
-            if let Some(small) = draw::mode_icon(GetSystemMetrics(SM_CXSMICON), true) {
-                SendMessageW(window, WM_SETICON, Some(WPARAM(ICON_SMALL as usize)), Some(LPARAM(small.0 as isize)));
-            }
+            let (dpi, free) = draw::screen(MonitorFromPoint(POINT::default(), MONITOR_DEFAULTTOPRIMARY)).ok_or(E_FAIL)?;
+            let (scale, width, height) = measure(dpi, Some(free));
+            let look = self.new_look(scale);
+            self.center(free, width, height);
+            self.set_icons(dpi);
             self.color_title(window, look.palette.dark);
             self.add_controls(&look, module);
         }
         Ok(())
     }
 
+    fn center(&self, free: RECT, width: i32, height: i32) {
+        let (x, y) = (free.left + (free.right - free.left - width) / 2, free.top + (free.bottom - free.top - height) / 2);
+        let _ = unsafe { SetWindowPos(self.window(), None, x, y, width, height, SWP_NOZORDER | SWP_NOACTIVATE) };
+    }
+
+    fn set_icons(&self, dpi: u32) {
+        let new = [(ICON_SMALL, SM_CXSMICON), (ICON_BIG, SM_CXICON)].map(|(which, size)| {
+            let icon = draw::mode_icon(size, dpi, true).unwrap_or_default();
+            unsafe { SendMessageW(self.window(), WM_SETICON, Some(WPARAM(which as usize)), Some(LPARAM(icon.0 as isize))) };
+            icon
+        });
+        for old in self.icons.replace(new).into_iter().filter(|i| !i.is_invalid()) {
+            let _ = unsafe { DestroyIcon(old) };
+        }
+    }
+
+    /// The window is on a screen with another size of letters, or the user has changed it.
+    /// `at`: the place that Windows proposes.
+    fn rescale(&self, dpi: u32, at: RECT) {
+        let Some(old) = self.look.get() else { return };
+        let free = draw::screen(unsafe { MonitorFromRect(&at, MONITOR_DEFAULTTONEAREST) }).map(|s| s.1);
+        let (scale, width, height) = measure(dpi, free);
+        let look = self.new_look(scale);
+        unsafe {
+            let _ = SetWindowPos(self.window(), None, at.left, at.top, width, height, SWP_NOZORDER | SWP_NOACTIVATE);
+        }
+        self.set_icons(dpi);
+        self.place_controls(&look);
+        if look.scale != old.scale {
+            for font in [old.fonts.title, old.fonts.heading, old.fonts.normal, old.fonts.small] {
+                let _ = unsafe { DeleteObject(font.into()) };
+            }
+        }
+        let all = RDW_INVALIDATE | RDW_ERASE | RDW_ALLCHILDREN;
+        unsafe {
+            let _ = RedrawWindow(Some(self.window()), None, None, all);
+            // The box to try hears about the new screen after us
+            let _ = PostMessageW(Some(self.window()), WM_FIT_BOX, WPARAM(0), LPARAM(0));
+        }
+    }
+
+    fn place_controls(&self, look: &Look) {
+        for &(control, place, which) in self.controls.borrow().iter() {
+            let r = look.rect(place);
+            unsafe {
+                let _ = SetWindowPos(control, None, r.left, r.top, r.right - r.left, r.bottom - r.top, SWP_NOZORDER | SWP_NOACTIVATE);
+                SendMessageW(control, WM_SETFONT, Some(WPARAM(look.fonts.of(which).0 as usize)), Some(LPARAM(0)));
+            }
+        }
+        if let Some(list) = self.item(LIST) {
+            unsafe { SendMessageW(list, LB_SETITEMHEIGHT, None, Some(LPARAM(look.scale.px(LIST_ROW) as isize))) };
+        }
+        self.place_switch(look, self.status.borrow().install);
+        self.color_box(&look.palette);
+        self.fit_box(look);
+    }
+
+    /// With the installation there are two buttons.
+    fn place_switch(&self, look: &Look, install: bool) {
+        for (id, y) in [(MENU_SWITCH, if install { 23 } else { 41 }), (MENU_INSTALL, 59)] {
+            if let Some(button) = self.item(id) {
+                let (x, y) = (look.scale.px(504), look.scale.px(y));
+                let _ = unsafe { SetWindowPos(button, None, x, y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE) };
+            }
+        }
+    }
+
+    /// The box to try has its own idea of the size of the letters on each screen, and different
+    /// versions of Windows do not agree. So the height of its line is measured, and corrected.
+    fn fit_box(&self, look: &Look) {
+        let Some(b) = self.item(TRY) else { return };
+        let send = |msg: u32, w: usize, l: isize| unsafe { SendMessageW(b, msg, Some(WPARAM(w)), Some(LPARAM(l))) };
+        send(EM_SETZOOM, 0, 0);
+        self.line.set(0);
+        send(EM_SETEVENTMASK, 0, ENM_REQUESTRESIZE as isize);
+        send(EM_REQUESTRESIZE, 0, 0); // answers with EN_REQUESTRESIZE
+        send(EM_SETEVENTMASK, 0, ENM_NONE as isize);
+        let (wanted, line) = (look.line_height(), self.line.get());
+        if let Some((up, down)) = zoom(wanted, line) {
+            send(EM_SETZOOM, up as usize, down as isize);
+        }
+    }
+
+    /// Before the window is shown: the screens may have changed while it was hidden.
+    fn fit_screen(&self) {
+        let (window, Some(look)) = (self.window(), self.look.get()) else { return };
+        unsafe {
+            if IsIconic(window).as_bool() {
+                return;
+            }
+            if MonitorFromWindow(window, MONITOR_DEFAULTTONULL).is_invalid() {
+                if let Some((dpi, free)) = draw::screen(MonitorFromPoint(POINT::default(), MONITOR_DEFAULTTOPRIMARY)) {
+                    let (_, width, height) = measure(dpi, Some(free));
+                    self.center(free, width, height);
+                }
+            }
+            let dpi = draw::dpi_of(window);
+            let free = draw::screen(MonitorFromWindow(window, MONITOR_DEFAULTTONEAREST)).map(|s| s.1);
+            let mut at = RECT::default();
+            if measure(dpi, free).0 != look.scale && GetWindowRect(window, &mut at).is_ok() {
+                self.rescale(dpi, at);
+            }
+        }
+    }
+
     fn add_controls(&self, look: &Look, module: HINSTANCE) {
         let page = Cell::new(None::<usize>);
-        let add = |class: PCWSTR, text: &str, style: i32, id: usize, font: HFONT, place: [i32; 4]| {
+        let add = |class: PCWSTR, text: &str, style: i32, id: usize, letters: Letters, place: [i32; 4]| {
             let r = look.rect(place);
             let style = WS_CHILD | WS_VISIBLE | WINDOW_STYLE(style as u32);
             let (menu, text) = (Some(HMENU(id as *mut _)), HSTRING::from(text));
@@ -765,7 +931,7 @@ impl Panel {
                     Some(self.window()), menu, Some(module), None,
                 );
                 if let Ok(c) = c {
-                    SendMessageW(c, WM_SETFONT, Some(WPARAM(font.0 as usize)), Some(LPARAM(0)));
+                    self.controls.borrow_mut().push((c, place, letters));
                     if let Some(p) = page.get() {
                         self.pages.borrow_mut()[p].push(c);
                     }
@@ -775,7 +941,7 @@ impl Panel {
         let (button, text) = (w!("BUTTON"), w!("STATIC"));
         let (tab, group) = (WS_TABSTOP.0 as i32, WS_GROUP.0 as i32);
         let drawn = (SS_OWNERDRAW.0 | SS_NOPREFIX.0) as i32;
-        let Fonts { normal, heading, small, .. } = look.fonts;
+        let (normal, heading, small) = (Letters::Normal, Letters::Heading, Letters::Small);
 
         add(text, "", drawn, STATUS, normal, PLACE_STATUS);
         add(button, "", tab | group, MENU_SWITCH, normal, [504, 0, 186, 30]);
@@ -806,10 +972,7 @@ impl Panel {
         add(text, LIST_KEYS, group, HINT, small, [32, 430, 656, 18]);
         page.set(None);
         if let Some(list) = self.item(LIST) {
-            unsafe {
-                SendMessageW(list, LB_SETITEMHEIGHT, None, Some(LPARAM(look.scale.px(LIST_ROW) as isize)));
-                let _ = SetWindowSubclass(list, Some(list_procedure), 1, 0);
-            }
+            let _ = unsafe { SetWindowSubclass(list, Some(list_procedure), 1, 0) };
         }
         for c in &self.pages.borrow()[1] {
             let _ = unsafe { ShowWindow(*c, SW_HIDE) };
@@ -831,10 +994,9 @@ impl Panel {
             if let Some(t) = self.item(TRY) {
                 SendMessageW(t, EM_SETTEXTMODE, Some(WPARAM(TM_PLAINTEXT.0 as usize)), None);
                 SendMessageW(t, EM_SETEDITSTYLE, Some(WPARAM(SES_USECTF as usize)), Some(LPARAM(SES_USECTF as isize)));
-                SendMessageW(t, EM_SETEVENTMASK, None, Some(LPARAM(ENM_NONE as isize)));
-                self.color_box(&look.palette);
                 self.focus.set(t);
             }
+            self.place_controls(look);
             // The frame of the focus appears when the keyboard is used
             let hide = WPARAM((UIS_INITIALIZE | UISF_HIDEFOCUS << 16) as usize);
             SendMessageW(self.window(), WM_CHANGEUISTATE, Some(hide), None);
@@ -851,6 +1013,7 @@ impl Panel {
         if !self.is_visible() && self.list_shown.get() {
             self.show_list(false);
         }
+        self.fit_screen();
         show_in_front(self.window());
         true
     }
@@ -869,11 +1032,8 @@ impl Panel {
         draw::set_text(sign, &text);
         let (Some(switch), Some(add), Some(l)) = (self.item(MENU_SWITCH), self.item(MENU_INSTALL), self.look.get()) else { return };
         draw::set_text(switch, switch_text(vietnamese));
-        let (first, second) = if install { (23, 59) } else { (41, 59) };
+        self.place_switch(&l, install);
         unsafe {
-            for (button, y) in [(switch, first), (add, second)] {
-                let _ = SetWindowPos(button, None, l.scale.px(504), l.scale.px(y), 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
-            }
             let _ = ShowWindow(add, if install { SW_SHOWNA } else { SW_HIDE });
             let _ = InvalidateRect(Some(sign), None, false);
         }
@@ -1043,5 +1203,68 @@ mod tests {
         for (_, name, right, width) in PARTS {
             assert!(right - width >= 8 && right < 300, "{name} is inside");
         }
+    }
+
+    #[test]
+    fn a_screen_with_larger_letters() {
+        assert_eq!((zoom(19, 0), zoom(19, 20), zoom(28, 42), zoom(28, 19)), (None, None, Some((28, 42)), Some((28, 19))));
+        let small = RECT { left: 0, top: 0, right: 1366, bottom: 728 };
+        let (s, width, height) = measure(144, Some(small));
+        assert!(s.0 < 1.5 && width <= 1366 && height <= 728, "it fits: {s:?} {width} {height}");
+        assert_eq!(measure(144, None).0, Scale(1.5));
+
+        // A real window that is never shown, and the message of Windows
+        with(|p| {
+            p.create(HWND::default()).unwrap();
+            let window = p.window();
+            let rect = |w: HWND| {
+                let mut r = RECT::default();
+                unsafe { GetWindowRect(w, &mut r) }.unwrap();
+                r
+            };
+            let check = |dpi: u32| {
+                let at = RECT { left: 40, top: 30, right: 900, bottom: 700 };
+                let place = LPARAM(&at as *const RECT as isize);
+                unsafe { SendMessageW(window, WM_DPICHANGED, Some(WPARAM((dpi | dpi << 16) as usize)), Some(place)) };
+                let free = draw::screen(unsafe { MonitorFromRect(&at, MONITOR_DEFAULTTONEAREST) }).unwrap().1;
+                let (scale, width, height) = measure(dpi, Some(free));
+                let r = rect(window);
+                assert_eq!((r.left, r.top, r.right - r.left, r.bottom - r.top), (40, 30, width, height));
+                let mut client = RECT::default();
+                unsafe { GetClientRect(window, &mut client) }.unwrap();
+                let look = p.look.get().unwrap();
+                assert_eq!(look.scale, scale);
+                for &(c, place, which) in p.controls.borrow().iter() {
+                    let r = rect(c);
+                    let font = unsafe { SendMessageW(c, WM_GETFONT, None, None) }.0;
+                    assert_eq!((r.right - r.left), scale.px(place[0] + place[2]) - scale.px(place[0]), "{place:?} at {dpi}");
+                    // The box to try and the texts drawn by us do not say which font they have
+                    assert!(font == 0 || font == look.fonts.of(which).0 as isize, "{place:?} at {dpi}");
+                }
+                let row = unsafe { SendMessageW(p.item(LIST).unwrap(), LB_GETITEMHEIGHT, None, None) }.0;
+                assert_eq!(row, scale.px(LIST_ROW) as isize);
+                // What the user types is as high as the other texts
+                let line = |id| {
+                    let b = p.item(id).unwrap();
+                    unsafe {
+                        SendMessageW(b, EM_SETEVENTMASK, None, Some(LPARAM(ENM_REQUESTRESIZE as isize)));
+                        SendMessageW(b, EM_REQUESTRESIZE, None, None);
+                    }
+                    p.line.get()
+                };
+                let (got, wanted) = (line(TRY), look.line_height());
+                println!("{dpi}: a line of {got}, wanted {wanted}");
+                assert!((got - wanted).abs() * 8 <= wanted, "{got} and not {wanted} at {dpi}");
+                let mut size = SIZE::default();
+                let out = LPARAM(&mut size as *mut SIZE as isize);
+                assert_eq!(unsafe { SendMessageW(window, WM_GETDPISCALEDSIZE, Some(WPARAM(dpi as usize)), Some(out)) }.0, 1);
+                assert_eq!((size.cx, size.cy), (measure(dpi, None).1, measure(dpi, None).2));
+            };
+            for dpi in [96, 144, 120, 192, 96] {
+                check(dpi);
+            }
+            let _ = unsafe { DestroyWindow(window) };
+            p.window.set(HWND::default());
+        });
     }
 }

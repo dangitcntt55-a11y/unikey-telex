@@ -100,9 +100,9 @@ struct Gui {
     installing: Cell<bool>,
     icon_shown: Cell<bool>,
     /// What the icon shows now
-    icon: RefCell<(bool, String)>,
-    /// Vietnamese, and not
-    icons: OnceCell<[HICON; 2]>,
+    icon: RefCell<(bool, u32, String)>,
+    /// Vietnamese, and not, for the taskbar with this size of letters
+    icons: Cell<(u32, [HICON; 2])>,
     mark: Mark,
     click: Cell<Click>,
     /// Programs where a word was typed: with the text service?
@@ -181,20 +181,30 @@ impl Gui {
             _ => format!("UniKey {mode}"),
         };
         drop(program);
-        let new = (vietnamese, text);
+        let dpi = unsafe { FindWindowW(w!("Shell_TrayWnd"), None) }.map_or(96, draw::dpi_of);
+        let new = (vietnamese, dpi, text);
         if self.icon_shown.get() && *self.icon.borrow() == new {
             return;
         }
         let mut data = self.icon_data();
         data.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
         data.uCallbackMessage = WM_TRAY;
-        copy_text(&mut data.szTip, &new.1);
+        copy_text(&mut data.szTip, &new.2);
+        let old = self.icons.get();
+        if old.0 != dpi {
+            self.icons.set((dpi, icons(dpi)));
+        }
         unsafe {
-            data.hIcon = self.icons.get_or_init(icons)[!vietnamese as usize];
+            data.hIcon = self.icons.get().1[!vietnamese as usize];
             // At logon the taskbar may not be ready: the icon is added again when the
             // TaskbarCreated message arrives
             let what = if self.icon_shown.get() { NIM_MODIFY } else { NIM_ADD };
             self.icon_shown.set(Shell_NotifyIconW(what, &data).as_bool());
+            if old.0 != dpi {
+                for icon in old.1.into_iter().filter(|i| !i.is_invalid()) {
+                    let _ = DestroyIcon(icon);
+                }
+            }
         }
         *self.icon.borrow_mut() = new;
     }
@@ -835,9 +845,9 @@ unsafe extern "system" fn caret_event(_: HWINEVENTHOOK, _: u32, window: HWND, ob
 
 //------------------------------------------------------------------------------
 /// For the taskbar.
-fn icons() -> [HICON; 2] {
-    let (module, side) = unsafe { (GetModuleHandleW(None).ok().map(|m| HINSTANCE(m.0)), GetSystemMetrics(SM_CXSMICON)) };
-    [true, false].map(|v| draw::mode_icon(side, v).unwrap_or_else(|| draw::stored_icon(module, v)))
+fn icons(dpi: u32) -> [HICON; 2] {
+    let module = unsafe { GetModuleHandleW(None) }.ok().map(|m| HINSTANCE(m.0));
+    [true, false].map(|v| draw::mode_icon(SM_CXSMICON, dpi, v).unwrap_or_else(|| draw::stored_icon(module, v)))
 }
 
 fn local_data() -> Option<std::path::PathBuf> {

@@ -37,7 +37,7 @@ Pham Kim Long
 unikey@gmail.com
 
 --------------------------------------------------------------------------------
-UNIKEY TELEX 4.6 (rewritten in Rust in 2026, not an official release)
+UNIKEY TELEX 4.7 (rewritten in Rust in 2026, not an official release)
 
 The text above is about the original version, whose sources in C++ are no longer here.
 Only the Telex input method and Unicode are left.

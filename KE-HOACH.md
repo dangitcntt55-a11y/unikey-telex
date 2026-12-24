@@ -174,7 +174,11 @@ Có test đo mọi dòng chữ ở cỡ 100, 125, 150, 200% để không bị c�
 
 Bản 4.6.0: danh sách chương trình đã nhớ chế độ Việt / Anh, xem và sửa ngay trong cửa sổ đó (thay chỗ hai cột, có nút quay lại). Đổi được bằng chuột và bằng bàn phím. Đổi chương trình vừa dùng thì có hiệu lực ngay, các chương trình khác thì khi quay lại chúng.
 
-Chưa làm: mỗi màn hình một tỉ lệ (kéo cửa sổ sang màn hình khác cỡ thì hơi mờ), màu tối cho menu chuột phải (Windows không có cách chính thức).
+Bản 4.7.0: mỗi màn hình một cỡ chữ (Per-Monitor V2, cần Windows 10 1703; bản cũ hơn chạy như trước). Cửa sổ, ô V / E, biểu tượng ở góc màn hình đều vẽ lại theo màn hình đang đứng. Vị trí con trỏ của chương trình bị Windows phóng to được đổi ra toạ độ thật. Màn hình bị rút ra thì cửa sổ mở lại ở màn hình chính.
+
+Đã thử bằng thông báo WM_DPICHANGED và màn hình giả lập 150%. Máy phát triển chỉ có một màn hình 100%, nên chưa thử: kéo giữa hai màn hình thật, và vị trí ô V / E trong chương trình bị Windows phóng to.
+
+Chưa làm: màu tối cho menu chuột phải (Windows không có cách chính thức).
 
 ## Không nên làm
 
