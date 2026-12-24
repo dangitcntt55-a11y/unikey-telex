@@ -1,6 +1,6 @@
 [package]
 name = "unikey"
-version = "4.0.0"
+version = "4.1.0"
 edition = "2021"
 license = "GPL-2.0-or-later"
 description = "UniKey - Vietnamese keyboard for Windows: Telex and Unicode only"
@@ -21,6 +21,7 @@ features = [
     "Win32_System_Diagnostics_Debug",
     "Win32_System_Diagnostics_ToolHelp",
     "Win32_System_LibraryLoader",
+    "Win32_System_ProcessStatus",
     "Win32_System_Registry",
     "Win32_System_Ole",
     "Win32_System_RemoteDesktop",

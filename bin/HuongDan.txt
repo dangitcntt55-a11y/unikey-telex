@@ -1,4 +1,4 @@
-﻿UNIKEY TELEX 4.0 - HƯỚNG DẪN SỬ DỤNG
+﻿UNIKEY TELEX 4.1 - HƯỚNG DẪN SỬ DỤNG
 
 Bộ gõ tiếng Việt chỉ dùng kiểu gõ Telex và bảng mã Unicode.
 Đây là bản viết lại (năm 2026) từ mã nguồn mở UniKey 3.62 của tác giả Phạm Kim Long,
@@ -26,6 +26,10 @@ chương trình, không có phím xoá nên không double.
 - UniKey tự bật TSF khi vào chương trình thường, và tự tắt khi có game đang chạy.
 - Khi TSF bật, Windows hiện bàn phím "UniKey Telex (TSF)". Không cần tự chọn bàn phím này.
 - Chương trình không dùng được TSF thì UniKey tự gõ theo kiểu cũ.
+- Muốn biết đang gõ kiểu nào: gõ một từ, rồi để chuột lên biểu tượng UniKey. Sẽ thấy ví dụ
+  "brave.exe: gõ bằng TSF". Bấm chuột phải cũng thấy dòng này.
+- Nếu ghi "gõ kiểu cũ, chưa nhận TSF": đóng hẳn chương trình đó rồi mở lại.
+- Nếu TSF bị gỡ mất, UniKey báo ở góc màn hình. Bấm vào thông báo để cài lại.
 - Một chương trình gõ bằng TSF không ổn: vào chương trình đó, rồi chuột phải biểu tượng
   UniKey, bỏ chọn "Dùng TSF trong ...". Các chương trình khác không bị ảnh hưởng.
 - Gỡ hẳn TSF: bỏ chọn "Dùng TSF" trong bảng cài đặt, rồi chuột phải biểu tượng, chọn
@@ -66,6 +70,7 @@ Sửa danh sách game: bảng cài đặt -> "Danh sách...". Mỗi dòng một 
   Ctrl+Shift+F5   mở bảng cài đặt (ngoài game)
   Ctrl+Shift+F7   trong game: bật hoặc tắt gõ dấu cho khung chat bằng tay
   Ctrl+Shift+F8   đánh dấu chương trình này là game, hoặc bỏ đánh dấu
+  Ctrl+Shift+F9   ghi lại lỗi gõ vừa xảy ra
 
 
 5. GÕ TELEX
@@ -80,8 +85,9 @@ Sửa danh sách game: bảng cài đặt -> "Danh sách...". Mỗi dòng một 
 
 6. NẾU GẶP TRỤC TRẶC
 
-- Vẫn bị double chữ: đóng hẳn rồi mở lại chương trình đó. Nếu còn, hãy ghi lại tên chương
-  trình và từ đang gõ để tìm nguyên nhân.
+- Vẫn bị double chữ: bấm Ctrl+Shift+F9 ngay lúc đó. UniKey ghi lại các bước nó đã làm trong
+  20 giây gần nhất vào file loi-go.txt; bấm vào thông báo để mở. File không chứa chữ bạn đã
+  gõ và chỉ nằm trên máy này. Sau đó thử đóng hẳn rồi mở lại chương trình.
 - Khung chat của game bị double chữ: thêm chữ "cham" cho game đó, xem mục 3.
 - Không gõ được dấu trong một chương trình hay game: có thể nó chạy bằng quyền
   Administrator. Hãy chạy UniKeyGame.exe bằng quyền Administrator.

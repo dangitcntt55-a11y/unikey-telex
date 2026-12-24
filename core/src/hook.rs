@@ -182,6 +182,8 @@ pub enum Notice {
     /// Ctrl+Shift+F8
     ToggleGame,
     ChatToggled(bool),
+    /// Ctrl+Shift+F9: something was typed wrong
+    Report,
 }
 
 /// What the hook needs from Windows.
@@ -405,6 +407,7 @@ impl HookCore {
                 Notice::ChatToggled(open)
             }
             vk::F8 => Notice::ToggleGame,
+            vk::F9 => Notice::Report,
             vk::F5 if !in_game => Notice::ShowPanel,
             _ => return false,
         };

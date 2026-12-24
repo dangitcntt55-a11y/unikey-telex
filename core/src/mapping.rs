@@ -31,7 +31,7 @@ fn link_name() -> Option<HSTRING> {
         GetUserObjectInformationW(HANDLE(d.0), UOI_NAME, Some(desktop.as_mut_ptr().cast()), size, None).ok()?;
     }
     let len = desktop.iter().position(|&c| c == 0)?;
-    Some(HSTRING::from(format!("Local\\UniKeyGame.Tsf.2.{}", String::from_utf16_lossy(&desktop[..len]))))
+    Some(HSTRING::from(format!("Local\\UniKeyGame.Tsf.3.{}", String::from_utf16_lossy(&desktop[..len]))))
 }
 
 /// If UniKeyGame runs as administrator the other programs could not write. Only this user may

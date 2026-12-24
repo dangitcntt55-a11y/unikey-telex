@@ -190,6 +190,12 @@ impl Tip {
         }
     }
 
+    fn count(&self, what: impl Fn(&LinkView) -> &std::sync::atomic::AtomicI32) {
+        if let Some(l) = self.link.get() {
+            what(l).fetch_add(1, SeqCst);
+        }
+    }
+
     fn forget(&self) {
         self.word.borrow_mut().reset();
         let old = self.shown.borrow_mut().take();
@@ -410,7 +416,11 @@ impl Tip_Impl {
         if r == Ok(TF_E_SYNCHRONOUS) {
             r = request(TF_ES_ASYNC);
         }
-        r.is_ok_and(|hr| hr.is_ok())
+        let ok = r.is_ok_and(|hr| hr.is_ok());
+        if !ok {
+            self.count(|l| &l.failed);
+        }
+        ok
     }
 
     /// Shows the word in the program.
@@ -569,6 +579,7 @@ impl ITfCompositionSink_Impl for Tip_Impl {
     fn OnCompositionTerminated(&self, _: u32, comp: Ref<ITfComposition>) -> Result<()> {
         guard(|| {
             if self.shown().is_some_and(|s| Some(&s.comp) == comp.as_ref()) {
+                self.count(|l| &l.ended_by_program);
                 self.forget();
             }
             Ok(())

@@ -18,12 +18,14 @@ mod panel;
 mod prefs;
 mod programs;
 mod service;
+mod trace;
 
 use keyboard::{Command, Keyboard, WM_NOTICE};
 use panel::Panel;
 use prefs::Prefs;
 use programs::{Program, Programs};
 use std::cell::{Cell, OnceCell, RefCell};
+use std::collections::HashMap;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::time::Instant;
 use ukcore::hook::App;
@@ -44,6 +46,7 @@ const WM_INSTALLED: u32 = WM_APP + 12;
 /// Sent by a second instance
 const WM_SHOW: u32 = WM_APP + 13;
 const TIMER: usize = 1;
+const REPORT_FILE: &str = "loi-go.txt";
 
 const MENU_SWITCH: usize = 201;
 const MENU_PANEL: usize = 202;
@@ -51,6 +54,16 @@ const MENU_PROGRAM: usize = 203;
 const MENU_HELP: usize = 204;
 const MENU_REMOVE: usize = 205;
 const MENU_EXIT: usize = 206;
+const MENU_INSTALL: usize = 207;
+
+/// What a click on the message above the icon does.
+#[derive(Clone, Copy, Default, PartialEq)]
+enum Click {
+    #[default]
+    Nothing,
+    Install,
+    OpenReport,
+}
 
 /// The messages come at any time, even while a function of Windows is running: nothing stays
 /// borrowed while one of them is called.
@@ -72,6 +85,11 @@ struct Gui {
     installed: Cell<bool>,
     installing: Cell<bool>,
     icon_shown: Cell<bool>,
+    /// What the icon shows now
+    icon: RefCell<(usize, String)>,
+    click: Cell<Click>,
+    /// Programs where a word was typed: with the text service?
+    typed: RefCell<HashMap<String, bool>>,
     taskbar_created: Cell<u32>,
     caret_hook: Cell<HWINEVENTHOOK>,
     caret_window: Cell<HWND>,
@@ -131,16 +149,21 @@ impl Gui {
     }
 
     fn update_icon(&self) {
-        let vietnamese = keyboard::vietnamese();
-        let (icon, text) = if vietnamese {
-            (2, "UniKey: đang gõ tiếng Việt. Bấm để tắt")
-        } else {
-            (3, "UniKey: đang tắt. Bấm để gõ tiếng Việt")
+        let (icon, mode) = if keyboard::vietnamese() { (2usize, "đang gõ tiếng Việt") } else { (3, "đang tắt tiếng Việt") };
+        let program = self.active.borrow();
+        let text = match self.how(&program) {
+            Some(how) if program.exe.len() < 60 => format!("UniKey {mode}\n{}: {how}", program.exe),
+            _ => format!("UniKey {mode}"),
         };
+        drop(program);
+        let new = (icon, text);
+        if self.icon_shown.get() && *self.icon.borrow() == new {
+            return;
+        }
         let mut data = self.icon_data();
         data.uFlags = NIF_MESSAGE | NIF_ICON | NIF_TIP;
         data.uCallbackMessage = WM_TRAY;
-        copy_text(&mut data.szTip, text);
+        copy_text(&mut data.szTip, &new.1);
         unsafe {
             data.hIcon = LoadIconW(GetModuleHandleW(None).ok().map(|m| HINSTANCE(m.0)), PCWSTR(icon as *const u16))
                 .unwrap_or_default();
@@ -149,9 +172,79 @@ impl Gui {
             let what = if self.icon_shown.get() { NIM_MODIFY } else { NIM_ADD };
             self.icon_shown.set(Shell_NotifyIconW(what, &data).as_bool());
         }
+        *self.icon.borrow_mut() = new;
     }
 
-    fn balloon(&self, text: &str) {
+    /// How the letters get into this program. None: nothing was typed there yet.
+    fn how(&self, p: &Program) -> Option<&'static str> {
+        if p.app.is_game && self.prefs.get().hook.game_mode {
+            return Some("chế độ game");
+        }
+        match self.typed.borrow().get(&p.exe) {
+            None => None,
+            Some(true) => Some("gõ bằng TSF"),
+            Some(false) if p.app.text_service && self.prefs.get().service => {
+                Some(if self.installed.get() { "gõ kiểu cũ, chưa nhận TSF" } else { "gõ kiểu cũ, chưa cài TSF" })
+            }
+            Some(false) => Some("gõ kiểu cũ"),
+        }
+    }
+
+    /// Something was typed wrong: what was done is written to a file, without the letters.
+    fn report(&self) {
+        let steps = keyboard::take_report();
+        let p = self.active.borrow().clone();
+        let file = local_data().map(|d| d.join(prefs::NAME));
+        let time = unsafe { windows::Win32::System::SystemInformation::GetLocalTime() };
+        let prefs = self.prefs.get();
+        let text = format!(
+            "==== {:04}-{:02}-{:02} {:02}:{:02}:{:02}  {} ====\r\nUniKey {}, {}. Cửa sổ {}. TSF: {}, {}. Chính tả: {}.\r\n{steps}\r\n",
+            time.wYear, time.wMonth, time.wDay, time.wHour, time.wMinute, time.wSecond,
+            p.exe,
+            env!("CARGO_PKG_VERSION"),
+            self.how(&p).unwrap_or("chưa gõ chữ nào"),
+            programs::class_of(HWND(p.app.hwnd as *mut _)),
+            if prefs.service { "bật" } else { "tắt" },
+            if self.installed.get() { "đã cài" } else { "chưa cài" },
+            if prefs.hook.spell_check { "bật" } else { "tắt" },
+        );
+        let written = file.is_some_and(|folder| {
+            let _ = std::fs::create_dir_all(&folder);
+            let file = folder.join(REPORT_FILE);
+            // Only the last errors are useful
+            let mut old = std::fs::read(&file).unwrap_or_default();
+            if old.len() > 200_000 {
+                old.clear();
+            }
+            if old.is_empty() {
+                old.extend("\u{FEFF}Nhật ký lỗi gõ của UniKey. Không có chữ bạn đã gõ, chỉ lưu trên máy này.\r\n\r\n".as_bytes());
+            }
+            old.extend(text.as_bytes());
+            std::fs::write(&file, old).is_ok()
+        });
+        beep(if written { MB_ICONASTERISK } else { MB_ICONHAND });
+        if written && !p.app.is_game {
+            self.balloon(&format!("Đã ghi lại lỗi gõ ở {}. Bấm vào đây để mở file.", p.exe), Click::OpenReport);
+        }
+    }
+
+    /// Something else may remove the service while this program is running.
+    fn check_installed(&self) {
+        if self.installing.get() || self.active.borrow().app.is_game {
+            return;
+        }
+        let now = service::is_installed();
+        if self.installed.replace(now) == now {
+            return;
+        }
+        if !now && self.prefs.get().service {
+            self.balloon("Phần TSF đã bị gỡ khỏi Windows nên có thể lại bị double chữ. Bấm vào đây để cài lại.", Click::Install);
+        }
+        self.check_active(true);
+    }
+
+    fn balloon(&self, text: &str, click: Click) {
+        self.click.set(click);
         let mut data = self.icon_data();
         data.uFlags = NIF_INFO;
         data.dwInfoFlags = NIIF_WARNING;
@@ -190,6 +283,7 @@ impl Gui {
         *self.active.borrow_mut() = p;
         self.tell(Command::App(app));
         self.update_service(true, false);
+        self.update_icon();
     }
 
     /// The service is selected when a program that uses it becomes active, and only then: if
@@ -276,7 +370,7 @@ impl Gui {
         *warned = (Some(Instant::now()), other.clone());
         drop(warned);
         if new {
-            self.balloon(&format!("{other} cũng đang chạy nên chữ sẽ bị nhân đôi. Hãy thoát một trong hai bộ gõ."));
+            self.balloon(&format!("{other} cũng đang chạy nên chữ sẽ bị nhân đôi. Hãy thoát một trong hai bộ gõ."), Click::Nothing);
         }
     }
 
@@ -363,6 +457,7 @@ impl Gui {
             }
         } else {
             message(if ok { "Đã gỡ TSF khỏi Windows." } else { "Chưa gỡ được TSF." }, MB_ICONINFORMATION);
+            self.offer_service(true); // if it was switched on again in the meantime
         }
         self.check_active(true);
     }
@@ -384,6 +479,14 @@ impl Gui {
             if service && last.service_possible {
                 let on = self.programs.borrow().service_allowed(&last.exe);
                 add(MENU_PROGRAM, &format!("Dùng TSF trong {}", last.exe.replace('&', "&&")), on);
+            }
+            if self.prefs.get().service && !self.installed.get() && !self.installing.get() {
+                add(MENU_INSTALL, "Cài TSF chống double chữ…", false);
+            }
+            if !last.exe.is_empty() {
+                let how = self.how(&last).unwrap_or("chưa gõ chữ nào");
+                let text = HSTRING::from(format!("{}: {how}", last.exe.replace('&', "&&")));
+                let _ = AppendMenuW(menu, MF_STRING | MF_GRAYED, 0, &text);
             }
             line();
             add(MENU_PANEL, "Cài đặt…", false);
@@ -418,6 +521,7 @@ impl Gui {
             }
             MENU_HELP => open(&prefs::exe_path().with_file_name("HuongDan.txt"), None),
             MENU_REMOVE => self.start_install(false),
+            MENU_INSTALL => self.offer_service(true),
             MENU_EXIT => {
                 let _ = unsafe { DestroyWindow(self.window.get()) };
             }
@@ -446,8 +550,16 @@ impl Gui {
         }
     }
 
-    fn notice(&self, what: usize) {
+    fn notice(&self, what: usize, window: isize) {
         match what {
+            keyboard::SERVICE_TYPES | keyboard::HOOK_TYPES => {
+                let p = self.active.borrow().clone();
+                if p.app.hwnd == window && !p.exe.is_empty() {
+                    self.typed.borrow_mut().insert(p.exe, what == keyboard::SERVICE_TYPES);
+                    self.update_icon();
+                }
+            }
+            keyboard::REPORTED => self.report(),
             keyboard::MODE_CHANGED | keyboard::MODE_CHANGED_SILENTLY => {
                 self.update_icon();
                 if what == keyboard::MODE_CHANGED {
@@ -477,19 +589,29 @@ impl Gui {
             WM_TRAY => match l.0 as u32 {
                 WM_LBUTTONDOWN => self.tell(Command::SwitchMode),
                 WM_RBUTTONUP => self.show_menu(),
+                NIN_BALLOONUSERCLICK => match self.click.take() {
+                    Click::Nothing => {}
+                    Click::Install => self.offer_service(true),
+                    Click::OpenReport => {
+                        if let Some(d) = local_data() {
+                            open(&d.join(prefs::NAME).join(REPORT_FILE), Some(w!("notepad.exe")));
+                        }
+                    }
+                },
                 WM_LBUTTONDBLCLK => {
                     self.tell(Command::SwitchMode); // the first click has changed it
                     self.show_panel();
                 }
                 _ => {}
             },
-            WM_NOTICE => self.notice(w.0),
+            WM_NOTICE => self.notice(w.0, l.0),
             WM_SHOW => self.show_panel(),
             WM_CARET => self.check_caret(),
             WM_INSTALLED => self.installed(w.0 != 0, l.0 != 0),
             WM_COMMAND => self.command(w.0 & 0xFFFF),
             WM_TIMER => {
                 self.check_active(false);
+                self.check_installed();
                 self.update_service(false, false); // a game may have been started
                 self.warn_other_keyboard();
             }
@@ -650,4 +772,25 @@ fn main() {
         let keyboard = gui.keyboard.borrow_mut().take();
         drop(keyboard); // removes the hook
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn how_the_letters_get_there() {
+        let g = Gui::default();
+        let app = App { text_service: true, ..App::default() };
+        let mut p = Program { app, exe: "a.exe".into(), service_possible: true };
+        assert_eq!(g.how(&p), None);
+        g.typed.borrow_mut().insert("a.exe".into(), false);
+        assert_eq!(g.how(&p), Some("gõ kiểu cũ, chưa cài TSF"));
+        g.installed.set(true);
+        assert_eq!(g.how(&p), Some("gõ kiểu cũ, chưa nhận TSF"));
+        g.typed.borrow_mut().insert("a.exe".into(), true);
+        assert_eq!(g.how(&p), Some("gõ bằng TSF"));
+        p.app.is_game = true;
+        assert_eq!(g.how(&p), Some("chế độ game"));
+    }
 }

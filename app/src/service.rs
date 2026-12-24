@@ -4,7 +4,7 @@
 //! selected while a program that uses it is active, and never while a game runs: Windows would
 //! try to load the DLL there too.
 
-use crate::prefs::exe_path;
+use crate::prefs::{exe_path, NAME};
 use crate::programs::wide;
 use std::path::{Path, PathBuf};
 use windows::core::{s, w, Result, BOOL, GUID, HSTRING, PCWSTR};
@@ -58,7 +58,7 @@ impl Switcher {
     /// Only from the English keyboard: another one was selected by the user.
     pub fn on(&self) -> bool {
         let (Some(p), Some(profiles)) = (self.active(), &self.profiles) else { return false };
-        if p.clsid == CLASS {
+        if p.clsid == CLASS || TEST {
             return true;
         }
         p.dwProfileType == TF_PROFILETYPE_KEYBOARDLAYOUT
@@ -91,13 +91,27 @@ pub enum State {
     Ready,
 }
 
+/// A build for tests must not find or select the service of the user. It believes the registry
+/// key of its own settings.
+const TEST: bool = option_env!("UNIKEY_NAME").is_some();
+
 fn registered_dll() -> Option<PathBuf> {
-    let key = HSTRING::from(format!("Software\\Classes\\CLSID\\{{{CLASS:?}}}\\InprocServer32"));
+    let (root, key) = if TEST {
+        (HKEY_CURRENT_USER, format!("Software\\PkLong\\{NAME}\\Dll"))
+    } else {
+        (HKEY_LOCAL_MACHINE, format!("Software\\Classes\\CLSID\\{{{CLASS:?}}}\\InprocServer32"))
+    };
+    let key = HSTRING::from(key);
     let mut path = [0u16; 1024];
     let mut size = size_of_val(&path) as u32;
     let out = Some(path.as_mut_ptr().cast());
-    let r = unsafe { RegGetValueW(HKEY_LOCAL_MACHINE, &key, PCWSTR::null(), RRF_RT_REG_SZ, None, out, Some(&mut size)) };
+    let r = unsafe { RegGetValueW(root, &key, PCWSTR::null(), RRF_RT_REG_SZ, None, out, Some(&mut size)) };
     (r == ERROR_SUCCESS).then(|| PathBuf::from(wide(&path)))
+}
+
+/// Quick: asked again and again.
+pub fn is_installed() -> bool {
+    registered_dll().is_some_and(|p| p.exists())
 }
 
 pub fn new_dll() -> PathBuf {
@@ -118,7 +132,7 @@ pub fn state() -> State {
 fn folder() -> Option<PathBuf> {
     // Not from the environment, which belongs to the user
     let path = unsafe { SHGetKnownFolderPath(&FOLDERID_ProgramFiles, KF_FLAG_DEFAULT, None).ok()? };
-    let folder = unsafe { path.to_string().ok().map(|p| Path::new(&p).join("UniKeyTSF")) };
+    let folder = unsafe { path.to_string().ok().map(|p| Path::new(&p).join("UniKey Telex")) };
     unsafe { CoTaskMemFree(Some(path.0.cast())) };
     folder
 }
@@ -137,6 +151,9 @@ fn call(dll: &Path, function: windows::core::PCSTR) -> Result<()> {
 
 /// The programs still use the old file: it can be renamed, but not deleted.
 fn move_away(folder: &Path) -> std::io::Result<()> {
+    if !folder.exists() {
+        return Ok(());
+    }
     let dll = folder.join(DLL);
     if dll.exists() {
         let now = std::time::SystemTime::UNIX_EPOCH.elapsed().map_or(0, |d| d.as_nanos());
@@ -158,7 +175,13 @@ pub fn install_as_admin() -> bool {
         move_away(&folder).ok()?;
         let dll = folder.join(DLL);
         std::fs::copy(new_dll(), &dll).ok()?;
-        call(&dll, s!("DllRegisterServer")).ok()
+        call(&dll, s!("DllRegisterServer")).ok()?;
+        // The folder of the first versions. The program that removed the one in C++ also removed
+        // this one when both were there
+        let old = folder.with_file_name("UniKeyTSF");
+        let _ = move_away(&old);
+        let _ = std::fs::remove_dir(&old); // only if it is empty
+        Some(())
     };
     work().is_some()
 }

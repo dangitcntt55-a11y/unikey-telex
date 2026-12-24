@@ -4,12 +4,14 @@
 //! whole system while it is working, so it must never wait for the windows, the disk or the
 //! shell. Everything it uses belongs to this thread. The others send it commands.
 
+use crate::trace::{kind_of, Item, Trace};
 use std::cell::{Cell, RefCell};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::sync::atomic::{AtomicBool, Ordering::SeqCst};
 use std::sync::mpsc::{channel, Receiver, Sender};
+use std::sync::Mutex;
 use std::thread::JoinHandle;
-use std::time::Duration;
+use std::time::{Duration, Instant};
 use ukcore::hook::*;
 use ukcore::link::{self, Answer, LinkView};
 use ukcore::vk;
@@ -39,6 +41,10 @@ pub const CHAT_OPENED: usize = 4;
 pub const CHAT_CLOSED: usize = 5;
 /// The text service does not answer in the active program
 pub const NO_ANSWER: usize = 6;
+/// Who types in the window lParam: the text service, or the hook
+pub const SERVICE_TYPES: usize = 7;
+pub const HOOK_TYPES: usize = 8;
+pub const REPORTED: usize = 9;
 
 /// Written by the thread of the hook only.
 static VIETNAMESE: AtomicBool = AtomicBool::new(false);
@@ -54,6 +60,13 @@ pub enum Command {
     SwitchMode,
     /// Windows may have removed the hook
     Reinstall,
+}
+
+/// The last things done, when the user reports an error.
+static REPORT: Mutex<String> = Mutex::new(String::new());
+
+pub fn take_report() -> String {
+    std::mem::take(&mut *REPORT.lock().unwrap_or_else(|e| e.into_inner()))
 }
 
 //------------------------------------------------------------------------------
@@ -132,45 +145,36 @@ struct WinEnv {
     in_game: bool,
     back_scan: u16,
     timeout: u32,
+    trace: Trace,
+    /// Known by the main window: who types, and where
+    typist: (isize, usize),
+    /// Counters of the text service, see LinkView
+    troubles: (i32, i32),
 }
 
 impl WinEnv {
     fn post(&self, notice: usize) {
-        unsafe {
-            let _ = PostMessageW(Some(HWND(self.window as *mut _)), WM_NOTICE, WPARAM(notice), LPARAM(0));
-        }
+        self.post_about(notice, 0);
     }
-}
 
-impl Env for WinEnv {
-    fn translate(&mut self, e: &KeyEvent) -> Char {
-        let mut state = [0u8; 256];
-        let mut buf = [0u16; 8];
+    fn post_about(&self, notice: usize, window: isize) {
         unsafe {
-            let layout = GetKeyboardLayout(GetWindowThreadProcessId(GetForegroundWindow(), None));
-            let layout = if layout.is_invalid() { GetKeyboardLayout(0) } else { layout };
-            let caps = GetKeyState(vk::CAPITAL as i32) & 1 != 0;
-            for (on, keys) in [(e.shift, [vk::SHIFT, vk::LSHIFT]), (e.ctrl, [vk::CONTROL, vk::LCONTROL]), (e.alt, [vk::MENU, vk::RMENU])] {
-                if on {
-                    keys.into_iter().for_each(|k| state[k as usize] = 0x80);
-                }
-            }
-            state[vk::CAPITAL as usize] = caps as u8;
-            state[vk::NUMLOCK as usize] = (GetKeyState(vk::NUMLOCK as i32) & 1) as u8;
-            // 4: do not disturb the dead keys of the program (Windows 10 1607)
-            let n = ToUnicodeEx(e.vk as u32, e.scan, &state, &mut buf, 4, Some(layout));
-            let ascii = if n == 1 && buf[0] < 0x80 { buf[0] as u8 } else { 0 };
-            if layout.0 as usize & 0xFFFF == 0x042A && !e.ctrl {
-                let us = us_char(e.vk, e.shift, caps);
-                if us != 0 && us != ascii {
-                    return Char { ascii: us, remapped: true };
-                }
-            }
-            Char { ascii, remapped: false }
+            let _ = PostMessageW(Some(HWND(self.window as *mut _)), WM_NOTICE, WPARAM(notice), LPARAM(window));
         }
     }
 
-    fn send(&mut self, edit: &Edit) -> bool {
+    fn note(&mut self, item: Item) {
+        self.trace.add(unsafe { GetTickCount() }, item);
+    }
+
+    fn typed_by(&mut self, window: HWND, who: usize) {
+        let new = (window.0 as isize, who);
+        if std::mem::replace(&mut self.typist, new) != new {
+            self.post_about(who, new.0);
+        }
+    }
+
+    fn type_edit(&self, edit: &Edit) -> bool {
         let back = [input(vk::BACK, self.back_scan, Default::default()), input(vk::BACK, self.back_scan, KEYEVENTF_KEYUP)];
         let filler = if edit.filler != 0 { character(edit.filler).to_vec() } else { Vec::new() };
         let mut text: Vec<INPUT> = edit.text.iter().flat_map(|&c| character(c)).collect();
@@ -209,6 +213,50 @@ impl Env for WinEnv {
         send(&text);
         true
     }
+}
+
+impl Env for WinEnv {
+    fn translate(&mut self, e: &KeyEvent) -> Char {
+        let mut state = [0u8; 256];
+        let mut buf = [0u16; 8];
+        unsafe {
+            let layout = GetKeyboardLayout(GetWindowThreadProcessId(GetForegroundWindow(), None));
+            let layout = if layout.is_invalid() { GetKeyboardLayout(0) } else { layout };
+            let caps = GetKeyState(vk::CAPITAL as i32) & 1 != 0;
+            for (on, keys) in [(e.shift, [vk::SHIFT, vk::LSHIFT]), (e.ctrl, [vk::CONTROL, vk::LCONTROL]), (e.alt, [vk::MENU, vk::RMENU])] {
+                if on {
+                    keys.into_iter().for_each(|k| state[k as usize] = 0x80);
+                }
+            }
+            state[vk::CAPITAL as usize] = caps as u8;
+            state[vk::NUMLOCK as usize] = (GetKeyState(vk::NUMLOCK as i32) & 1) as u8;
+            // 4: do not disturb the dead keys of the program (Windows 10 1607)
+            let n = ToUnicodeEx(e.vk as u32, e.scan, &state, &mut buf, 4, Some(layout));
+            let ascii = if n == 1 && buf[0] < 0x80 { buf[0] as u8 } else { 0 };
+            if layout.0 as usize & 0xFFFF == 0x042A && !e.ctrl {
+                let us = us_char(e.vk, e.shift, caps);
+                if us != 0 && us != ascii {
+                    return Char { ascii: us, remapped: true };
+                }
+            }
+            Char { ascii, remapped: false }
+        }
+    }
+
+    fn send(&mut self, edit: &Edit) -> bool {
+        let start = Instant::now();
+        let ok = self.type_edit(edit);
+        self.note(Item::Sent {
+            filler: edit.filler != 0,
+            backs: edit.backs,
+            letters: edit.text.len(),
+            again: edit.resend.is_some(),
+            pace: edit.pace,
+            took: start.elapsed().as_millis() as u32,
+            ok,
+        });
+        ok
+    }
 
     fn late(&mut self, e: &KeyEvent) -> bool {
         // Keys sent by other programs can have any time
@@ -217,24 +265,46 @@ impl Env for WinEnv {
 
     fn ask_service(&mut self, e: &KeyEvent, wanted: bool, may_start: bool) -> Service {
         let Some(link) = self.link else { return Service::No };
-        let program = process_of(unsafe { GetForegroundWindow() });
+        let window = unsafe { GetForegroundWindow() };
+        let troubles = (link.ended_by_program.load(SeqCst), link.failed.load(SeqCst));
+        let old = std::mem::replace(&mut self.troubles, troubles);
+        if old != troubles {
+            self.note(Item::Trouble { ended: troubles.0.wrapping_sub(old.0), failed: troubles.1.wrapping_sub(old.1) });
+        }
+        let program = process_of(window);
         match link.give_key(wanted && self.service, program, may_start, unsafe { GetTickCount() }) {
-            Answer::Service => return Service::LetThrough,
+            Answer::Service => {
+                self.note(Item::Service { ready: link.answered.load(SeqCst) == link.turn.load(SeqCst) });
+                return Service::LetThrough;
+            }
             Answer::Start(turn) => {
                 let marker = |flags| input(link::MARKER, turn, flags);
                 if send(&[marker(Default::default()), marker(KEYEVENTF_KEYUP), again(e)]) {
+                    self.note(Item::Service { ready: false });
+                    self.typed_by(window, SERVICE_TYPES);
                     return Service::SentAgain;
                 }
                 link.take_back();
             }
-            Answer::Silent => self.post(NO_ANSWER),
+            Answer::Silent => {
+                self.note(Item::Silent);
+                self.post(NO_ANSWER);
+            }
             Answer::Hook => {}
+        }
+        if may_start {
+            self.typed_by(window, HOOK_TYPES);
         }
         Service::No
     }
 
     fn notify(&mut self, n: Notice) {
+        if n == Notice::Report {
+            let text = self.trace.text(unsafe { GetTickCount() });
+            *REPORT.lock().unwrap_or_else(|e| e.into_inner()) = text;
+        }
         self.post(match n {
+            Notice::Report => REPORTED,
             Notice::ModeChanged => MODE_CHANGED,
             Notice::ShowPanel => SHOW_PANEL,
             Notice::ToggleGame => TOGGLE_GAME,
@@ -309,12 +379,14 @@ impl Hook {
         self.commands();
         if CLICKED.take() {
             self.core.reset_word();
+            self.env.note(Item::Click);
         }
         let window = unsafe { GetForegroundWindow() }.0 as isize;
         if window != self.core.app().hwnd {
             // the main thread may not have identified this window yet
             let app = if window == self.current.hwnd { self.current } else { App { hwnd: window, ..App::default() } };
             self.core.set_app(app);
+            self.env.note(Item::Window { is_game: app.is_game, pace: app.pace, service: app.text_service });
         }
         self.env.in_game = self.core.app().is_game;
         let pressed = |key: u8| unsafe { GetAsyncKeyState(key as i32) < 0 };
@@ -330,6 +402,11 @@ impl Hook {
             alt: pressed(vk::MENU),
             win: pressed(vk::LWIN) || pressed(vk::RWIN),
         };
+        let waited = unsafe { GetTickCount() }.wrapping_sub(e.time) as i32;
+        let late = self.env.late(&e);
+        if e.down {
+            self.env.note(Item::Key { kind: kind_of(e.vk), waited, late });
+        }
         let blocked = self.core.on_key(&e, &mut self.env);
         self.publish();
         blocked
@@ -452,6 +529,9 @@ impl Keyboard {
             in_game: false,
             back_scan: unsafe { MapVirtualKeyW(vk::BACK as u32, MAPVK_VK_TO_VSC) } as u16,
             timeout: hook_timeout(),
+            trace: Trace::default(),
+            typist: (0, 0),
+            troubles: (0, 0),
         };
         let (commands, receiver) = channel();
         let mut core = HookCore::default();
@@ -521,12 +601,26 @@ mod tests {
 
     fn start(app: App) -> Sender<Command> {
         let (tell, commands) = channel();
-        let env = WinEnv { window: 0, link: None, service: false, in_game: false, back_scan: 14, timeout: 300 };
+        let env = test_env();
         // The window that is really active while the test runs
         let app = App { hwnd: unsafe { GetForegroundWindow() }.0 as isize, ..app };
         HOOK.set(Some(Hook { core: HookCore::default(), env, commands, current: App::default() }));
         tell.send(Command::App(app)).unwrap();
         tell
+    }
+
+    fn test_env() -> WinEnv {
+        WinEnv {
+            window: 0,
+            link: None,
+            service: false,
+            in_game: false,
+            back_scan: 14,
+            timeout: 300,
+            trace: Trace::default(),
+            typist: (0, 0),
+            troubles: (0, 0),
+        }
     }
 
     /// Types, and returns what a program would show.
@@ -571,7 +665,7 @@ mod tests {
     fn order_and_pauses() {
         let press = |k| [Sent::Key(k, true), Sent::Key(k, false)];
         let text = |c: char| [Sent::Char(c as u16, true), Sent::Char(c as u16, false)];
-        let mut env = WinEnv { window: 0, link: None, service: false, in_game: false, back_scan: 14, timeout: 300 };
+        let mut env = test_env();
         let ee = ['ê' as u16];
         let mut edit = Edit { filler: 0x202F, backs: 2, text: &ee, resend: None, pace: Pace::Split };
         assert!(env.send(&edit));
@@ -611,6 +705,21 @@ mod tests {
         let _tell = start(app);
         assert_eq!(typed("aas"), "aas");
         assert_eq!(typed("yaas"), "yấ");
+    }
+
+    #[test]
+    fn a_report_does_not_contain_the_letters() {
+        let _tell = start(App { pace: Pace::Split, ..App::default() });
+        typed("tieengs ");
+        with_hook(|h| {
+            h.env.notify(Notice::Report);
+            false
+        });
+        let text = take_report();
+        assert_eq!(text.matches("phím chữ").count(), 7, "{text}");
+        assert!(text.contains("gửi 1 lần xoá, 1 chữ, Split") && text.contains("phím cách"), "{text}");
+        assert!(!text.contains('ê') && !text.contains('ế'), "{text}");
+        assert!(take_report().is_empty());
     }
 
     #[test]

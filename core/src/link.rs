@@ -39,6 +39,10 @@ pub struct LinkView {
     given_at: AtomicI32,
     /// This owner did not answer: the hook types
     refused: AtomicI64,
+    /// Written by the text service, for the report about an error: words that the program ended
+    /// itself, and words that could not be shown
+    pub ended_by_program: AtomicI32,
+    pub failed: AtomicI32,
 }
 
 /// A virtual key that is not assigned.

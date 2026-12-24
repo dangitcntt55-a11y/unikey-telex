@@ -17,6 +17,7 @@ pub const DIVIDE: u8 = 0x6F;
 pub const F5: u8 = 0x74;
 pub const F7: u8 = 0x76;
 pub const F8: u8 = 0x77;
+pub const F9: u8 = 0x78;
 pub const NUMLOCK: u8 = 0x90;
 pub const SCROLL: u8 = 0x91;
 pub const LSHIFT: u8 = 0xA0;

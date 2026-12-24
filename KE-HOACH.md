@@ -49,7 +49,9 @@ Chạy tất cả: `build.bat test`.
 
 ---
 
-# Đề xuất phát triển (24/12/2026, chờ duyệt)
+# Kế hoạch phát triển (24/12/2026)
+
+Giai đoạn 1 đã được duyệt và làm xong phần mã. Giai đoạn 2 trở đi chờ duyệt.
 
 Hướng đi: **bộ gõ Telex nhẹ, không bao giờ gõ sai, không cần chỉnh gì.** Mỗi việc mới phải giảm lỗi hoặc giảm thao tác. Không thêm nút nếu chương trình tự làm được.
 
@@ -58,9 +60,9 @@ Hướng đi: **bộ gõ Telex nhẹ, không bao giờ gõ sai, không cần ch�
 | Đo | Kết quả |
 |---|---|
 | Bộ nhớ riêng | 5,2 MB |
-| CPU khi không gõ | 0,23 giây trong 20 giây, khoảng 1% của một nhân. Nghi do quét danh sách chương trình mỗi 2 giây để tìm game |
+| CPU khi không gõ | Mỗi 2 giây một đợt 5–11 ms, do quét danh sách chương trình để tìm game |
 | Từ tiếng Anh hay dùng bị gõ sai khi đang bật tiếng Việt | 103 trong 442 từ thử |
-| TSF trên máy đang dùng | Cài đặt ghi là bật, nhưng Windows không còn TSF. UniKey không báo gì |
+| TSF trên máy đang dùng | Cài đặt ghi là bật, nhưng Windows không còn TSF. UniKey không báo gì. Nguyên nhân: bộ gỡ của bản C++ cũ (`Go-bo.cmd`) được mở lúc 16:18, và bản mới dùng trùng thư mục với bản cũ |
 
 ## Giai đoạn 1: chắc chắn hết double
 
@@ -69,6 +71,18 @@ Hướng đi: **bộ gõ Telex nhẹ, không bao giờ gõ sai, không cần ch�
 3. Phím ghi lỗi: khi gặp double, bấm một phím để lưu tên chương trình và các thao tác gửi đi trong vài giây gần nhất. Không lưu chữ đã gõ, chỉ lưu trên máy.
 4. Chỉ xem chương trình mới mở thay vì quét lại tất cả.
 5. Đưa mã nguồn vào git, để mỗi lần sửa đều quay lại được.
+6. TSF nằm ở thư mục riêng `Program Files\UniKey Telex`, bộ gỡ cũ không đụng tới được.
+
+Kết quả ở bản 4.1.0:
+
+| Việc | Kiểm chứng |
+|---|---|
+| TSF mất thì báo trong khoảng 2 giây, bấm vào để cài lại | Chạy thử trên desktop ẩn, giả lập việc bị gỡ |
+| Trạng thái ở biểu tượng và trong menu chuột phải | Menu: chạy thử. Chữ hiện khi để chuột lên biểu tượng: chưa nhìn thấy trên máy thật |
+| Ctrl+Shift+F9 ghi `loi-go.txt` | Có test kiểm tra file không chứa chữ đã gõ |
+| Quét tìm game | 0,1 ms mỗi lần, trước là 5–11 ms |
+
+Còn phải làm: người dùng cài lại TSF và gõ thử một tuần.
 
 Xong khi: Brave, Discord, VS Code, ONLYOFFICE đều thấy gõ bằng TSF; dùng một tuần không double; CPU khi không gõ dưới 0,1% của một nhân.
 

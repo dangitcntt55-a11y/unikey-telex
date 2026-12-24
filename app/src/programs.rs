@@ -2,13 +2,15 @@
 
 use std::io::Write;
 use std::path::{Path, PathBuf};
-use std::time::SystemTime;
+use std::collections::HashMap;
+use std::time::{Duration, Instant, SystemTime};
 use ukcore::games::{self, AppInfo, Rules};
 use ukcore::hook::{App, MAX_CHAT_KEYS};
 use windows::core::{w, HSTRING, PCWSTR, PWSTR};
 use windows::Win32::Foundation::*;
 use windows::Win32::Graphics::Gdi::{GetMonitorInfoW, MonitorFromWindow, MONITORINFO, MONITOR_DEFAULTTONEAREST};
 use windows::Win32::System::Diagnostics::ToolHelp::*;
+use windows::Win32::System::ProcessStatus::EnumProcesses;
 use windows::Win32::System::Registry::*;
 use windows::Win32::System::Threading::*;
 use windows::Win32::UI::Shell::{SHQueryUserNotificationState, QUNS_RUNNING_D3D_FULL_SCREEN};
@@ -150,6 +152,13 @@ pub struct Programs {
     rules: Rules,
     /// Games identified by their window, while they run
     seen: Vec<(u32, String)>,
+    /// Name of each running program. The list of Windows with the names is slow, so only the
+    /// new ones are looked up
+    names: HashMap<u32, String>,
+    /// When the whole list was read: an id may have been given to another program
+    names_time: Option<Instant>,
+    /// One of `names` is a game, by its name. None: must be looked at again
+    game_by_name: Option<bool>,
     /// Programs where the text service did not answer: the hook types there until the end
     pub silent: Vec<String>,
 }
@@ -160,7 +169,7 @@ impl Programs {
         if !file.exists() && std::fs::write(&file, TEMPLATE).is_err() {
             // the folder of the program is read-only
             if let Some(data) = local_data {
-                let folder = data.join("UniKeyGame");
+                let folder = data.join(crate::prefs::NAME);
                 let _ = std::fs::create_dir_all(&folder);
                 file = folder.join("ukgame.txt");
             }
@@ -181,6 +190,14 @@ impl Programs {
 
     /// Reads the file again if it was changed.
     fn reload(&mut self) {
+        let old = self.time;
+        self.read_file();
+        if old != self.time {
+            self.game_by_name = None;
+        }
+    }
+
+    fn read_file(&mut self) {
         let time = std::fs::metadata(&self.file).and_then(|m| m.modified()).ok();
         if time.is_none() {
             self.rules = Rules::default();
@@ -223,13 +240,50 @@ impl Programs {
 
     /// Windows loads the text service into every program while it is selected.
     pub fn game_running(&mut self) -> bool {
-        let Some(running) = running() else { return true }; // be careful
+        if !self.update_names() {
+            return true; // be careful
+        }
         self.reload();
-        self.seen.retain(|s| running.contains(s));
+        let names = &self.names;
+        self.seen.retain(|s| names.get(&s.0) == Some(&s.1));
         // The user may have said since then that it is not a game
         let rules = &self.rules.games;
         let denied = |exe: &str| rules.iter().rev().find(|r| r.exe == exe).is_some_and(|r| !r.is_game);
-        self.seen.iter().any(|s| !denied(&s.1)) || running.iter().any(|p| games::is_game_by_name(&p.1, rules))
+        let by_name = || names.values().any(|n| games::is_game_by_name(n, rules));
+        let known = *self.game_by_name.get_or_insert_with(by_name);
+        known || self.seen.iter().any(|s| !denied(&s.1))
+    }
+
+    fn update_names(&mut self) -> bool {
+        let mut ids = [0u32; 4096];
+        let mut size = 0;
+        let ok = unsafe { EnumProcesses(ids.as_mut_ptr(), size_of_val(&ids) as u32, &mut size) }.is_ok();
+        let ids = &ids[..size as usize / 4];
+        let recent = self.names_time.is_some_and(|t| t.elapsed() < Duration::from_secs(60));
+        let mut whole = !ok || ids.len() == 4096 || !recent;
+        if !whole {
+            let before = self.names.len();
+            self.names.retain(|id, _| ids.contains(id));
+            let mut changed = before != self.names.len();
+            for &id in ids {
+                if !self.names.contains_key(&id) {
+                    let path = path_of(id);
+                    whole |= path.is_empty(); // Windows only gives its name in the list
+                    self.names.insert(id, path.rsplit('\\').next().unwrap_or("").to_string());
+                    changed = true;
+                }
+            }
+            if changed {
+                self.game_by_name = None;
+            }
+        }
+        if whole {
+            let Some(all) = running() else { return false };
+            self.names = all.into_iter().collect();
+            self.names_time = Some(Instant::now());
+            self.game_by_name = None;
+        }
+        true
     }
 
     /// The last rule wins, so the comments and the other lines of the user are kept.
@@ -285,4 +339,50 @@ pub fn other_keyboard() -> Option<String> {
         return Some("UniKeyGame (bản cũ)".into());
     }
     running()?.into_iter().map(|p| p.1).find(|name| OTHERS.contains(&name.as_str()))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A program with this name that waits until it is stopped.
+    fn start(folder: &Path, name: &str) -> std::process::Child {
+        let exe = folder.join(name);
+        std::fs::copy("C:\\Windows\\System32\\ping.exe", &exe).unwrap();
+        let mut c = std::process::Command::new(exe);
+        c.args(["-n", "60", "127.0.0.1"]).stdout(std::process::Stdio::null()).spawn().unwrap()
+    }
+
+    #[test]
+    fn games_that_start_and_end() {
+        let name = format!("ukthu{}.exe", std::process::id());
+        let folder = std::env::temp_dir().join(&name);
+        std::fs::create_dir_all(&folder).unwrap();
+        std::fs::write(folder.join("ukgame.txt"), format!("{name} = enter")).unwrap();
+        let mut p = Programs::new(&folder, None);
+        let before = p.game_running(); // somebody may be playing now
+        let mut game = start(&folder, &name);
+        assert!(p.game_running(), "a game was started");
+        assert!(p.names_time.unwrap().elapsed() < Duration::from_secs(60) && p.names[&game.id()] == name);
+
+        // the user says that it is not a game
+        std::thread::sleep(Duration::from_millis(20)); // the time of the file must change
+        std::fs::write(folder.join("ukgame.txt"), format!("!{name}")).unwrap();
+        assert_eq!(p.game_running(), before);
+        std::thread::sleep(Duration::from_millis(20));
+        std::fs::write(folder.join("ukgame.txt"), format!("{name} = enter")).unwrap();
+        assert!(p.game_running());
+
+        game.kill().unwrap();
+        game.wait().unwrap();
+        drop(game);
+        assert_eq!(p.game_running(), before, "it has ended");
+
+        let start = Instant::now();
+        for _ in 0..50 {
+            p.game_running();
+        }
+        println!("{} programs, {:?} each time", p.names.len(), start.elapsed() / 50);
+        std::fs::remove_dir_all(folder).unwrap();
+    }
 }
