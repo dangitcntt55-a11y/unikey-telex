@@ -56,7 +56,7 @@ Chạy tất cả: `build.bat test`.
 
 # Kế hoạch phát triển (24/12/2026)
 
-Cả bốn giai đoạn đã được duyệt. Giai đoạn 4 chỉ làm bộ cài đặt, theo lựa chọn của người dùng.
+Cả năm giai đoạn đã được duyệt. Giai đoạn 4 chỉ làm bộ cài đặt, theo lựa chọn của người dùng.
 
 Hướng đi: **bộ gõ Telex nhẹ, không bao giờ gõ sai, không cần chỉnh gì.** Mỗi việc mới phải giảm lỗi hoặc giảm thao tác. Không thêm nút nếu chương trình tự làm được.
 
@@ -156,6 +156,23 @@ Kết quả ở bản 4.4.0: `build.bat dist` tạo `dist\UniKeyTelex-Setup.exe`
 - `install\` chứa phần dùng chung cho bộ cài và UniKeyGame.
 
 Đã thử tự động trọn vòng cài, cập nhật, gỡ bằng bản thử có thư mục và registry riêng. Bản thử không xin quyền Administrator và không đăng ký DLL với Windows, nên hai bước đó của bộ cài phải thử trên máy thật.
+
+## Giai đoạn 5: giao diện đọc là hiểu
+
+Người dùng chọn ngày 24/12/2026: cửa sổ một trang hai cột, và cả bốn cải tiến dưới đây. Căn cứ là danh sách góp ý công khai của UniKey, OpenKey và EVKey (chỉ đọc tiêu đề).
+
+| Việc ở bản 4.5.0 | Cách làm |
+|---|---|
+| Cửa sổ mới, có đủ phím tắt | Vẫn là các nút của Windows, có tên, nên dùng được bằng bàn phím và trình đọc màn hình. Chỉ phần vẽ là của mình (`app/src/draw.rs`, `panel.rs`) |
+| Phím tắt trong menu chuột phải | |
+| V / E cạnh con trỏ khi chuyển bằng phím | `mark.rs`. Chương trình không cho biết vị trí con trỏ thì hiện ở phần dưới cửa sổ. Không hiện trong game |
+| Sáng / tối theo Windows, và màu tương phản cao | |
+| Nói lý do không gõ được | `status.rs`: bộ gõ khác, quyền Administrator, game, thiếu TSF, bàn phím khác, chưa nhận TSF |
+| Ô gõ thử và bảng phím Telex | Ô RichEdit, vì ô nhập thường không cho đọc chữ quanh con trỏ nên hai phím sửa dấu không chạy |
+
+Có test đo mọi dòng chữ ở cỡ 100, 125, 150, 200% để không bị cắt, và test độ tương phản màu chữ.
+
+Chưa làm: mỗi màn hình một tỉ lệ (kéo cửa sổ sang màn hình khác cỡ thì hơi mờ), màu tối cho menu chuột phải (Windows không có cách chính thức).
 
 ## Không nên làm
 

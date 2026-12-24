@@ -9,6 +9,7 @@ use ukcore::hook::{App, MAX_CHAT_KEYS};
 use windows::core::{w, HSTRING, PCWSTR, PWSTR};
 use windows::Win32::Foundation::*;
 use windows::Win32::Graphics::Gdi::{GetMonitorInfoW, MonitorFromWindow, MONITORINFO, MONITOR_DEFAULTTONEAREST};
+use windows::Win32::Security::{GetTokenInformation, TokenElevation, TOKEN_ELEVATION, TOKEN_QUERY};
 use windows::Win32::System::Diagnostics::ToolHelp::*;
 use windows::Win32::System::ProcessStatus::EnumProcesses;
 use windows::Win32::System::Registry::*;
@@ -38,6 +39,8 @@ pub struct Program {
     pub exe: String,
     /// The DLL of the text service may go there, and the user agrees
     pub service_possible: bool,
+    /// It has more rights than UniKey: Windows does not show us its keys
+    pub elevated: bool,
 }
 
 /// Every running program: id and name of the file, lower case. None if Windows does not say.
@@ -97,6 +100,20 @@ fn path_of(pid: u32) -> String {
             Ok(()) => String::from_utf16_lossy(&buf[..len as usize]).to_lowercase(),
             Err(_) => String::new(),
         }
+    }
+}
+
+/// None: Windows does not say.
+fn is_elevated(pid: u32) -> Option<bool> {
+    unsafe {
+        let process = windows::core::Owned::new(OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, false, pid).ok()?);
+        let mut token = HANDLE::default();
+        OpenProcessToken(*process, TOKEN_QUERY, &mut token).ok()?;
+        let token = windows::core::Owned::new(token);
+        let (mut e, mut size) = (TOKEN_ELEVATION::default(), size_of::<TOKEN_ELEVATION>() as u32);
+        let out = Some((&mut e as *mut TOKEN_ELEVATION).cast());
+        GetTokenInformation(*token, TokenElevation, out, size, &mut size).ok()?;
+        Some(e.TokenIsElevated != 0)
     }
 }
 
@@ -235,7 +252,8 @@ impl Programs {
             && !games::keep_out(&info.path, |f| Path::new(f).exists());
         app.text_service =
             service_possible && !self.rules.no_service.contains(&info.exe) && !self.silent.contains(&info.exe);
-        Program { app, exe: info.exe, service_possible }
+        let elevated = is_elevated(process_of(window)) == Some(true) && is_elevated(std::process::id()) == Some(false);
+        Program { app, exe: info.exe, service_possible, elevated }
     }
 
     /// Windows loads the text service into every program while it is selected.

@@ -1,22 +1,25 @@
-//! Is the user typing in the address bar of the browser, or in a page?
+//! Where is the caret of another program?
 //!
-//! The address bar selects its suggestion after the caret, and the hook then needs one more
+//! For browsers: in the address bar, or in a page? The address bar selects its suggestion after the caret, and the hook then needs one more
 //! Backspace. In a page this would be visible.
 
 use crate::programs::class_of;
 use windows::core::{w, Interface, PCWSTR};
 use windows::Win32::Foundation::{HWND, POINT, RECT};
-use windows::Win32::Graphics::Gdi::PtInRect;
+use windows::Win32::Graphics::Gdi::{ClientToScreen, PtInRect};
 use windows::Win32::System::Variant::VARIANT;
 use windows::Win32::UI::Accessibility::{AccessibleObjectFromWindow, IAccessible};
-use windows::Win32::UI::WindowsAndMessaging::{FindWindowExW, GetWindowRect, IsWindowVisible, CHILDID_SELF, OBJID_CARET};
+use windows::Win32::UI::WindowsAndMessaging::{
+    FindWindowExW, GetGUIThreadInfo, GetWindowRect, GetWindowThreadProcessId, IsWindowVisible, CHILDID_SELF, GUITHREADINFO,
+    OBJID_CARET,
+};
 
 pub fn is_chromium(window: HWND) -> bool {
     class_of(window).starts_with("Chrome_WidgetWin_")
 }
 
-/// None: the browser does not say.
-pub fn caret_in_page(browser: HWND) -> Option<bool> {
+/// None: the browser does not say, or there is no caret.
+fn caret_of_chromium(browser: HWND) -> Option<RECT> {
     // The object of the caret only. Chrome then turns on its native accessibility, but not the
     // accessibility of the web pages, which would slow them down
     let mut raw = std::ptr::null_mut();
@@ -25,12 +28,33 @@ pub fn caret_in_page(browser: HWND) -> Option<bool> {
         AccessibleObjectFromWindow(browser, OBJID_CARET.0 as u32, &IAccessible::IID, &mut raw).ok()?;
         let object = (!raw.is_null()).then(|| IAccessible::from_raw(raw))?;
         object.accLocation(&mut x, &mut y, &mut width, &mut height, &VARIANT::from(CHILDID_SELF as i32)).ok()?;
-        if height <= 0 {
-            return None; // there is no caret
+    }
+    (height > 0).then_some(RECT { left: x, top: y, right: x + width, bottom: y + height })
+}
+
+/// On the screen. None: the program does not say.
+pub fn place(window: HWND) -> Option<RECT> {
+    let mut info = GUITHREADINFO { cbSize: size_of::<GUITHREADINFO>() as u32, ..Default::default() };
+    unsafe {
+        let thread = GetWindowThreadProcessId(window, None);
+        if thread != 0 && GetGUIThreadInfo(thread, &mut info).is_ok() && !info.hwndCaret.is_invalid() {
+            let r = info.rcCaret;
+            let (mut a, mut b) = (POINT { x: r.left, y: r.top }, POINT { x: r.right, y: r.bottom });
+            if r.bottom > r.top && ClientToScreen(info.hwndCaret, &mut a).as_bool() && ClientToScreen(info.hwndCaret, &mut b).as_bool() {
+                return Some(RECT { left: a.x, top: a.y, right: b.x, bottom: b.y });
+            }
         }
+    }
+    is_chromium(window).then(|| caret_of_chromium(window)).flatten()
+}
+
+/// None: the browser does not say.
+pub fn caret_in_page(browser: HWND) -> Option<bool> {
+    let caret = caret_of_chromium(browser)?;
+    unsafe {
         // The pages are covered by child windows of this class. The list of suggestions is one
         // of them too, but the caret is never inside it
-        let caret = POINT { x, y: y + height / 2 };
+        let caret = POINT { x: caret.left, y: (caret.top + caret.bottom) / 2 };
         let (mut pages, mut page) = (false, None);
         while let Ok(p) = FindWindowExW(Some(browser), page, w!("Chrome_RenderWidgetHostHWND"), PCWSTR::null()) {
             page = Some(p);

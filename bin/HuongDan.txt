@@ -1,4 +1,4 @@
-﻿UNIKEY TELEX 4.4 - HƯỚNG DẪN SỬ DỤNG
+﻿UNIKEY TELEX 4.5 - HƯỚNG DẪN SỬ DỤNG
 
 Bộ gõ tiếng Việt chỉ dùng kiểu gõ Telex và bảng mã Unicode.
 Đây là bản viết lại (năm 2026) từ mã nguồn mở UniKey 3.62 của tác giả Phạm Kim Long,
@@ -15,12 +15,15 @@ giấy phép GNU GPL. Đây không phải bản phát hành chính thức của 
   "More info" rồi "Run anyway" khi bạn nhận file từ người mình tin.
 - Đóng rồi mở lại các chương trình đang mở (trình duyệt, Discord, ONLYOFFICE...).
 - Chuyển Việt/Anh: Ctrl+Shift (hoặc Alt+Z), hay bấm vào biểu tượng ở góc màn hình.
-- Mở bảng cài đặt: bấm đúp vào biểu tượng, hoặc mở UniKey Telex trong menu
-  Start lần nữa.
+- Mỗi lần chuyển bằng phím, chữ V hoặc E hiện cạnh con trỏ gõ trong 1 giây. Không thích thì
+  tắt "Báo V / E khi chuyển" trong bảng cài đặt.
+- Mở bảng cài đặt: Ctrl+Shift+F5, bấm đúp vào biểu tượng, hoặc mở UniKey Telex trong menu
+  Start lần nữa. Bảng này có sẵn mọi phím tắt, bảng phím Telex và một ô để gõ thử.
+- Bảng cài đặt tự theo màu sáng hoặc tối của Windows.
 - UniKey nhớ chế độ Việt/Anh của từng chương trình: tắt tiếng Việt trong VS Code thì lần sau
   vào VS Code vẫn là tiếng Anh, còn trình duyệt vẫn là tiếng Việt. Chương trình bạn chưa đổi
-  bao giờ thì dùng tiếng Việt. Không thích thì bỏ chọn ô "Nhớ chế độ Việt – Anh theo từng
-  chương trình". Nút "Mặc định" xoá những gì đã nhớ.
+  bao giờ thì dùng tiếng Việt. Không thích thì tắt "Nhớ chế độ từng chương trình" trong
+  bảng cài đặt. Nút "Mặc định" xoá những gì đã nhớ.
 
 
 2. TSF: GÕ KHÔNG BỊ DOUBLE CHỮ
@@ -32,13 +35,14 @@ chương trình, không có phím xoá nên không double.
 - UniKey tự bật TSF khi vào chương trình thường, và tự tắt khi có game đang chạy.
 - Khi TSF bật, Windows hiện bàn phím "UniKey Telex (TSF)". Không cần tự chọn bàn phím này.
 - Chương trình không dùng được TSF thì UniKey tự gõ theo kiểu cũ.
-- Muốn biết đang gõ kiểu nào: gõ một từ, rồi để chuột lên biểu tượng UniKey. Sẽ thấy ví dụ
-  "brave.exe: gõ bằng TSF". Bấm chuột phải cũng thấy dòng này.
+- Muốn biết đang gõ kiểu nào: gõ một từ, rồi bấm Ctrl+Shift+F5. Phần trên cùng của bảng cài
+  đặt nói rõ, ví dụ "brave.exe: gõ bằng TSF". Để chuột lên biểu tượng cũng thấy.
 - Nếu ghi "gõ kiểu cũ, chưa nhận TSF": đóng hẳn chương trình đó rồi mở lại.
-- Nếu TSF bị gỡ mất, UniKey báo ở góc màn hình. Bấm vào thông báo để cài lại.
+- Nếu TSF bị gỡ mất, UniKey báo ở góc màn hình. Bấm vào thông báo, hoặc nút "Cài TSF…" trong
+  bảng cài đặt, để cài lại.
 - Một chương trình gõ bằng TSF không ổn: vào chương trình đó, rồi chuột phải biểu tượng
   UniKey, bỏ chọn "Dùng TSF trong ...". Các chương trình khác không bị ảnh hưởng.
-- Gỡ hẳn TSF: bỏ chọn "Dùng TSF" trong bảng cài đặt, rồi chuột phải biểu tượng, chọn
+- Gỡ hẳn TSF: tắt "Dùng TSF chống double chữ" trong bảng cài đặt, rồi chuột phải biểu tượng, chọn
   "Gỡ TSF khỏi Windows...".
 - Không cài đặt cũng dùng được: chép UniKeyGame.exe và UniKeyTSF.dll vào cùng một thư mục rồi
   chạy UniKeyGame.exe. UniKey sẽ hỏi để cài riêng phần TSF.
@@ -65,7 +69,7 @@ Gõ dấu tự tắt khi:
   - 30 giây không bấm phím nào
   - giữ một phím chữ (đang di chuyển, không phải đang gõ)
 
-Sửa danh sách game: bảng cài đặt -> "Danh sách...". Mỗi dòng một chương trình:
+Sửa danh sách game: bảng cài đặt -> "Danh sách game…". Mỗi dòng một chương trình:
   tengame.exe = enter        phím Enter mở khung chat
   tengame.exe = y u /        phím Y, U hoặc / mở khung chat
   tengame.exe = enter cham   sửa chữ chậm lại, dùng khi khung chat bị double chữ
@@ -73,8 +77,9 @@ Sửa danh sách game: bảng cài đặt -> "Danh sách...". Mỗi dòng một 
   ~tenchuongtrinh.exe        không dùng TSF trong chương trình này
 
 
-4. PHÍM TẮT
+4. PHÍM TẮT (có sẵn trong bảng cài đặt)
 
+  Ctrl+Shift      chuyển Việt/Anh (hoặc Alt+Z, chọn trong bảng cài đặt)
   Ctrl+Shift+F5   mở bảng cài đặt (ngoài game)
   Ctrl+Shift+F6   thêm dấu cho đoạn vừa gõ quên bật tiếng Việt (ngoài game), xem mục 5
   Ctrl+Shift+F7   trong game: bật hoặc tắt gõ dấu cho khung chat bằng tay
@@ -119,6 +124,8 @@ Gõ lẫn tiếng Anh, khi "Kiểm tra chính tả" đang bật:
 
 6. NẾU GẶP TRỤC TRẶC
 
+- Không gõ được dấu, hoặc gõ sai: bấm đúp vào biểu tượng UniKey. Dòng dưới "Đang gõ tiếng
+  Việt" nói rõ lý do và cách sửa cho chương trình bạn vừa dùng.
 - Vẫn bị double chữ: bấm Ctrl+Shift+F9 ngay lúc đó. UniKey ghi lại các bước nó đã làm trong
   20 giây gần nhất vào file loi-go.txt; bấm vào thông báo để mở. File không chứa chữ bạn đã
   gõ và chỉ nằm trên máy này. Sau đó thử đóng hẳn rồi mở lại chương trình.

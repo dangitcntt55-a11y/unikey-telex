@@ -67,6 +67,13 @@ impl Switcher {
             .is_ok()
     }
 
+    /// Neither the service nor the English keyboard: `on` leaves it alone.
+    pub fn is_foreign(&self) -> bool {
+        !TEST && self.active().is_some_and(|p| {
+            p.clsid != CLASS && !(p.dwProfileType == TF_PROFILETYPE_KEYBOARDLAYOUT && p.langid == ENGLISH)
+        })
+    }
+
     pub fn off(&self) {
         let (Some(p), Some(profiles)) = (self.active(), &self.profiles) else { return };
         if p.clsid == CLASS {

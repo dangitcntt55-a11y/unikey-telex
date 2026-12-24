@@ -13,18 +13,22 @@
 #![windows_subsystem = "windows"]
 
 mod caret;
+mod draw;
 mod keyboard;
+mod mark;
 mod panel;
 mod prefs;
 mod programs;
 mod service;
+mod status;
 mod trace;
 mod words;
 
 use keyboard::{Command, Keyboard, WM_NOTICE};
-use panel::Panel;
+use mark::Mark;
 use prefs::Prefs;
 use programs::{Program, Programs};
+use status::{explain, Facts, Status};
 use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::HashMap;
 use std::panic::{catch_unwind, AssertUnwindSafe};
@@ -51,6 +55,8 @@ const WM_SHOW: u32 = WM_APP + 13;
 const TIMER: usize = 1;
 /// The text service has had enough time to convert a text
 const TIMER_CONVERT: usize = 2;
+/// V or E was shown long enough
+const TIMER_MARK: usize = 3;
 const REPORT_FILE: &str = "loi-go.txt";
 
 const MENU_SWITCH: usize = 201;
@@ -94,7 +100,10 @@ struct Gui {
     installing: Cell<bool>,
     icon_shown: Cell<bool>,
     /// What the icon shows now
-    icon: RefCell<(usize, String)>,
+    icon: RefCell<(bool, String)>,
+    /// Vietnamese, and not
+    icons: OnceCell<[HICON; 2]>,
+    mark: Mark,
     click: Cell<Click>,
     /// Programs where a word was typed: with the text service?
     typed: RefCell<HashMap<String, bool>>,
@@ -109,7 +118,6 @@ struct Gui {
 
 thread_local! {
     static GUI: Gui = Gui::default();
-    static PANEL: Panel = const { Panel::new() };
 }
 
 /// Neither the taskbar nor UniKey itself.
@@ -164,14 +172,16 @@ impl Gui {
     }
 
     fn update_icon(&self) {
-        let (icon, mode) = if keyboard::vietnamese() { (2usize, "đang gõ tiếng Việt") } else { (3, "đang tắt tiếng Việt") };
+        self.update_panel();
+        let vietnamese = keyboard::vietnamese();
+        let mode = if vietnamese { "đang gõ tiếng Việt" } else { "đang tắt tiếng Việt" };
         let program = self.active.borrow();
         let text = match self.how(&program) {
             Some(how) if program.exe.len() < 60 => format!("UniKey {mode}\n{}: {how}", program.exe),
             _ => format!("UniKey {mode}"),
         };
         drop(program);
-        let new = (icon, text);
+        let new = (vietnamese, text);
         if self.icon_shown.get() && *self.icon.borrow() == new {
             return;
         }
@@ -180,8 +190,7 @@ impl Gui {
         data.uCallbackMessage = WM_TRAY;
         copy_text(&mut data.szTip, &new.1);
         unsafe {
-            data.hIcon = LoadIconW(GetModuleHandleW(None).ok().map(|m| HINSTANCE(m.0)), PCWSTR(icon as *const u16))
-                .unwrap_or_default();
+            data.hIcon = self.icons.get_or_init(icons)[!vietnamese as usize];
             // At logon the taskbar may not be ready: the icon is added again when the
             // TaskbarCreated message arrives
             let what = if self.icon_shown.get() { NIM_MODIFY } else { NIM_ADD };
@@ -192,6 +201,9 @@ impl Gui {
 
     /// How the letters get into this program. None: nothing was typed there yet.
     fn how(&self, p: &Program) -> Option<&'static str> {
+        if p.elevated {
+            return Some("không gõ được, vì chạy quyền Administrator");
+        }
         if p.app.is_game && self.prefs.get().hook.game_mode {
             return Some("chế độ game");
         }
@@ -202,6 +214,39 @@ impl Gui {
                 Some(if self.installed.get() { "gõ kiểu cũ, chưa nhận TSF" } else { "gõ kiểu cũ, chưa cài TSF" })
             }
             Some(false) => Some("gõ kiểu cũ"),
+        }
+    }
+
+    /// About the program used last, for the window with the settings.
+    fn status(&self) -> Status {
+        let p = self.last_used.borrow().clone();
+        let prefs = self.prefs.get();
+        explain(&Facts {
+            other: self.warned.borrow().1.clone(),
+            elevated: p.elevated,
+            game: p.app.is_game && prefs.hook.game_mode,
+            service: prefs.service,
+            installed: self.installed.get() || self.installing.get(),
+            allowed: p.app.text_service,
+            foreign_keyboard: self.switcher.get().is_some_and(service::Switcher::is_foreign),
+            game_running: self.programs.borrow_mut().game_running(),
+            typed: self.typed.borrow().get(&p.exe).copied(),
+            exe: p.exe,
+        })
+    }
+
+    fn update_panel(&self) {
+        if panel::with(|p| p.is_visible()) == Some(true) {
+            let status = self.status();
+            panel::with(|p| p.set_status(keyboard::vietnamese(), status));
+        }
+    }
+
+    fn show_mark(&self, window: isize) {
+        let active = self.active.borrow().app;
+        if self.prefs.get().show_mode && !(active.is_game && active.hwnd == window) {
+            self.mark.show(HWND(window as *mut _), keyboard::vietnamese());
+            let _ = unsafe { SetTimer(Some(self.window.get()), TIMER_MARK, mark::TIME, None) };
         }
     }
 
@@ -400,7 +445,8 @@ impl Gui {
 
     /// The other program may be started later, for example by Windows at logon.
     fn warn_other_keyboard(&self) {
-        if self.active.borrow().app.is_game || self.warned.borrow().0.is_some_and(|t| t.elapsed().as_secs() < 30) {
+        let pause = if panel::with(|p| p.is_visible()) == Some(true) { 3 } else { 30 };
+        if self.active.borrow().app.is_game || self.warned.borrow().0.is_some_and(|t| t.elapsed().as_secs() < pause) {
             return;
         }
         let other = programs::other_keyboard().unwrap_or_default();
@@ -438,7 +484,9 @@ impl Gui {
     }
 
     fn show_panel(&self) {
-        PANEL.with(|p| p.show(self.window.get(), &self.prefs.get(), prefs::auto_start()));
+        self.warned.borrow_mut().1 = programs::other_keyboard().unwrap_or_default();
+        let (prefs, status) = (self.prefs.get(), self.status());
+        panel::with(|p| p.show(self.window.get(), &prefs, prefs::auto_start(), keyboard::vietnamese(), status));
     }
 
     /// `asked`: the user has just switched it on.
@@ -476,7 +524,7 @@ impl Gui {
 
     fn service_off(&self) {
         self.apply(Prefs { service: false, ..self.prefs.get() });
-        PANEL.with(|p| p.set(&self.prefs.get(), prefs::auto_start()));
+        panel::with(|p| p.set(&self.prefs.get(), prefs::auto_start()));
     }
 
     fn start_install(&self, install: bool) {
@@ -512,6 +560,8 @@ impl Gui {
     fn show_menu(&self) {
         let last = self.last_used.borrow().clone();
         let service = self.prefs.get().service && self.installed.get();
+        // The shortcuts are at the right, as in every menu
+        let switch = if self.prefs.get().hook.switch_key == ukcore::hook::SwitchKey::AltZ { "Alt+Z" } else { "Ctrl+Shift" };
         unsafe {
             let Ok(menu) = CreatePopupMenu() else { return };
             let add = |id: usize, text: &str, on: bool| {
@@ -521,7 +571,7 @@ impl Gui {
             let line = || {
                 let _ = AppendMenuW(menu, MF_SEPARATOR, 0, None);
             };
-            add(MENU_SWITCH, "Gõ tiếng Việt", keyboard::vietnamese());
+            add(MENU_SWITCH, &format!("Gõ tiếng Việt\t{switch}"), keyboard::vietnamese());
             if service && last.service_possible {
                 let on = self.programs.borrow().service_allowed(&last.exe);
                 add(MENU_PROGRAM, &format!("Dùng TSF trong {}", last.exe.replace('&', "&&")), on);
@@ -535,7 +585,7 @@ impl Gui {
                 let _ = AppendMenuW(menu, MF_STRING | MF_GRAYED, 0, &text);
             }
             line();
-            add(MENU_PANEL, "Cài đặt…", false);
+            add(MENU_PANEL, "Cài đặt và phím tắt…\tCtrl+Shift+F5", false);
             add(panel::GAME_LIST, "Danh sách game…", false);
             add(MENU_WORDS, "Từ tiếng Anh đã nhớ…", false);
             add(MENU_HELP, "Hướng dẫn", false);
@@ -582,7 +632,7 @@ impl Gui {
                 open(&file, Some(w!("notepad.exe")));
             }
             panel::CLOSE => {
-                let _ = PANEL.with(|p| unsafe { ShowWindow(p.window(), SW_HIDE) });
+                panel::with(|p| p.hide());
             }
             panel::DEFAULTS => {
                 self.modes.borrow_mut().clear();
@@ -590,18 +640,20 @@ impl Gui {
                 self.apply(Prefs::default());
                 self.modes.borrow_mut().general = true;
                 self.save();
-                PANEL.with(|p| p.set(&self.prefs.get(), prefs::auto_start()));
+                panel::with(|p| p.set(&self.prefs.get(), prefs::auto_start()));
                 self.offer_service(true);
             }
-            panel::CTRL_SHIFT | panel::ALT_Z | panel::SPELL | panel::GAME | panel::SERVICE | panel::PER_PROGRAM => {
-                let (p, _) = PANEL.with(|p| p.get(keyboard::vietnamese()));
-                self.apply(p);
+            panel::CTRL_SHIFT | panel::ALT_Z | panel::SPELL | panel::GAME | panel::SERVICE | panel::PER_PROGRAM
+            | panel::SHOW_MODE => {
+                let Some((prefs, auto_start)) = panel::with(|p| p.get(keyboard::vietnamese())) else { return };
+                self.apply(prefs);
+                panel::with(|p| p.set(&prefs, auto_start)); // the list of the shortcuts
                 if id == panel::SERVICE {
                     self.offer_service(true);
                     self.check_active(true);
                 }
             }
-            panel::AUTO_START => prefs::set_auto_start(PANEL.with(|p| p.get(false).1)),
+            panel::AUTO_START => prefs::set_auto_start(panel::with(|p| p.get(false).1) == Some(true)),
             _ => {}
         }
     }
@@ -625,6 +677,7 @@ impl Gui {
                 self.switched(window);
                 self.update_icon();
                 if what == keyboard::MODE_CHANGED {
+                    self.show_mark(window);
                     beep(MB_ICONASTERISK);
                 }
             }
@@ -677,12 +730,17 @@ impl Gui {
                     beep(MB_ICONHAND);
                 }
             }
+            WM_TIMER if w.0 == TIMER_MARK => {
+                let _ = unsafe { KillTimer(Some(self.window.get()), TIMER_MARK) };
+                self.mark.hide();
+            }
             WM_TIMER => {
                 self.check_active(false);
                 self.check_installed();
                 self.update_service(false, false); // a game may have been started
                 self.update_words();
                 self.warn_other_keyboard();
+                self.update_panel();
             }
             WM_POWERBROADCAST => {
                 if w.0 as u32 == PBT_APMRESUMEAUTOMATIC {
@@ -745,6 +803,12 @@ unsafe extern "system" fn caret_event(_: HWINEVENTHOOK, _: u32, window: HWND, ob
 }
 
 //------------------------------------------------------------------------------
+/// For the taskbar.
+fn icons() -> [HICON; 2] {
+    let (module, side) = unsafe { (GetModuleHandleW(None).ok().map(|m| HINSTANCE(m.0)), GetSystemMetrics(SM_CXSMICON)) };
+    [true, false].map(|v| draw::mode_icon(side, v).unwrap_or_else(|| draw::stored_icon(module, v)))
+}
+
 fn local_data() -> Option<std::path::PathBuf> {
     ukinstall::known_folder(&FOLDERID_LocalAppData)
 }
@@ -841,7 +905,7 @@ fn main() {
         }
         let mut m = MSG::default();
         while unsafe { GetMessageW(&mut m, None, 0, 0) }.0 > 0 {
-            let panel = PANEL.with(Panel::window);
+            let panel = panel::with(|p| p.window()).unwrap_or_default();
             unsafe {
                 if panel.is_invalid() || !IsDialogMessageW(panel, &m).as_bool() {
                     let _ = TranslateMessage(&m);
@@ -863,7 +927,7 @@ mod tests {
     fn how_the_letters_get_there() {
         let g = Gui::default();
         let app = App { text_service: true, ..App::default() };
-        let mut p = Program { app, exe: "a.exe".into(), service_possible: true };
+        let mut p = Program { app, exe: "a.exe".into(), service_possible: true, elevated: false };
         assert_eq!(g.how(&p), None);
         g.typed.borrow_mut().insert("a.exe".into(), false);
         assert_eq!(g.how(&p), Some("gõ kiểu cũ, chưa cài TSF"));
@@ -873,5 +937,7 @@ mod tests {
         assert_eq!(g.how(&p), Some("gõ bằng TSF"));
         p.app.is_game = true;
         assert_eq!(g.how(&p), Some("chế độ game"));
+        p.elevated = true;
+        assert!(g.how(&p).unwrap().contains("Administrator"));
     }
 }

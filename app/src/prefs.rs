@@ -17,6 +17,20 @@ pub fn foreground() -> HWND {
     unsafe { GetForegroundWindow() }
 }
 
+/// Does the user want dark windows? A test chooses without changing Windows.
+pub fn dark() -> bool {
+    if let (true, Some(d)) = (ukinstall::TEST, read(w!("Dark"))) {
+        return d != 0;
+    }
+    let key = w!("Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize");
+    let (mut light, mut size) = (1u32, 4u32);
+    let out = Some((&mut light as *mut u32).cast());
+    let r = unsafe {
+        RegGetValueW(HKEY_CURRENT_USER, key, w!("AppsUseLightTheme"), RRF_RT_REG_DWORD, None, out, Some(&mut size))
+    };
+    r == ERROR_SUCCESS && light == 0
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Prefs {
     pub hook: Settings,
@@ -24,11 +38,13 @@ pub struct Prefs {
     pub service: bool,
     /// Vietnamese or not: remembered for each program, `hook.vietnamese` is for the others
     pub per_program: bool,
+    /// V or E next to the caret when the user switches
+    pub show_mode: bool,
 }
 
 impl Default for Prefs {
     fn default() -> Self {
-        Prefs { hook: Settings::default(), service: true, per_program: true }
+        Prefs { hook: Settings::default(), service: true, per_program: true, show_mode: true }
     }
 }
 
@@ -100,7 +116,13 @@ impl Prefs {
             game_mode: on(w!("GameMode"), true),
             switch_key,
         };
-        (Prefs { hook, service: on(w!("Tsf"), true), per_program: on(w!("PerProgram"), true) }, read(w!("Tsf")).is_none())
+        let p = Prefs {
+            hook,
+            service: on(w!("Tsf"), true),
+            per_program: on(w!("PerProgram"), true),
+            show_mode: on(w!("ShowMode"), true),
+        };
+        (p, read(w!("Tsf")).is_none())
     }
 
     pub fn save(&self) {
@@ -110,6 +132,7 @@ impl Prefs {
         write(w!("SwitchKey"), (self.hook.switch_key == SwitchKey::AltZ) as u32);
         write(w!("Tsf"), self.service as u32);
         write(w!("PerProgram"), self.per_program as u32);
+        write(w!("ShowMode"), self.show_mode as u32);
     }
 }
 
