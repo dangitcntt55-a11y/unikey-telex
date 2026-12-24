@@ -13,6 +13,7 @@ use std::sync::Mutex;
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
 use ukcore::hook::*;
+use ukcore::learned::Words;
 use ukcore::link::{self, Answer, LinkView};
 use ukcore::vk;
 use windows::core::w;
@@ -256,6 +257,10 @@ impl Env for WinEnv {
             ok,
         });
         ok
+    }
+
+    fn words(&self) -> Option<&'static Words> {
+        self.link.map(|l| &l.words)
     }
 
     fn late(&mut self, e: &KeyEvent) -> bool {
@@ -545,6 +550,10 @@ impl Keyboard {
 
     pub fn has_link(&self) -> bool {
         self.link.is_some()
+    }
+
+    pub fn words(&self) -> Option<&'static Words> {
+        self.link.map(|l| &l.words)
     }
 
     pub fn tell(&self, c: Command) {

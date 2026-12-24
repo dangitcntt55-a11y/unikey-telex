@@ -9,6 +9,7 @@ use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::atomic::Ordering::SeqCst;
 use ukcore::composer::Composer;
+use ukcore::learned::Words;
 use ukcore::link::{self, LinkView};
 use ukcore::vk;
 use windows::core::*;
@@ -48,6 +49,8 @@ pub struct Tip {
     shown: RefCell<Option<Shown>>,
     shown_text: RefCell<Vec<u16>>,
     word: RefCell<Composer>,
+    /// The program has already asked about this Backspace
+    backspace_seen: Cell<bool>,
     attribute: Cell<Option<u32>>,
     /// Inside one of our own edit sessions
     busy: Cell<u32>,
@@ -152,6 +155,7 @@ impl Tip {
             shown: RefCell::new(None),
             shown_text: RefCell::new(Vec::new()),
             word: RefCell::new(Composer::new(true)),
+            backspace_seen: Cell::new(false),
             attribute: Cell::new(None),
             busy: Cell::new(0),
             link: Cell::new(None),
@@ -188,6 +192,18 @@ impl Tip {
                 l.release(self.me.get());
             }
         }
+    }
+
+    fn words(&self) -> Option<&'static Words> {
+        self.link.get().map(|l| &l.words)
+    }
+
+    /// A Backspace for the program. It usually asks first, but not always.
+    fn deleted(&self, whole_word: bool, test: bool) {
+        if test || !self.backspace_seen.get() {
+            self.word.borrow_mut().learner.backspace(whole_word);
+        }
+        self.backspace_seen.set(test);
     }
 
     fn count(&self, what: impl Fn(&LinkView) -> &std::sync::atomic::AtomicI32) {
@@ -356,11 +372,15 @@ impl Tip_Impl {
         }
         if [vk::CONTROL, vk::MENU, vk::LWIN, vk::RWIN].into_iter().any(down) {
             self.finish(false);
+            if key == vk::BACK && down(vk::CONTROL) {
+                self.deleted(true, test);
+            }
             return false;
         }
         match key {
             vk::BACK => {
                 if !self.word_active() {
+                    self.deleted(false, test);
                     return false;
                 }
                 if !test {
@@ -382,12 +402,13 @@ impl Tip_Impl {
         }
         let first = !self.word_active();
         let mut next = self.word.borrow().clone();
-        if next.key(c) {
+        if next.key(c, self.words()) {
             // Passwords: decided before taking the key, it could not be given back safely
             if first && self.at_password(ctx) {
                 return false;
             }
             if !test {
+                next.learner.letter(self.words());
                 *self.word.borrow_mut() = next;
                 if !self.update(ctx) && first {
                     self.forget(); // nothing was changed: the program can have the key
@@ -442,7 +463,7 @@ impl Tip_Impl {
     /// The word is finished. `restore`: put back a word that is not Vietnamese.
     fn finish(&self, restore: bool) {
         if restore && self.shown().is_some() {
-            self.word.borrow_mut().end();
+            self.word.borrow_mut().end(self.words());
         }
         self.commit();
     }

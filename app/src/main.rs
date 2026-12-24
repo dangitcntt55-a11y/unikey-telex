@@ -19,6 +19,7 @@ mod prefs;
 mod programs;
 mod service;
 mod trace;
+mod words;
 
 use keyboard::{Command, Keyboard, WM_NOTICE};
 use panel::Panel;
@@ -29,6 +30,7 @@ use std::collections::HashMap;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::time::Instant;
 use ukcore::hook::App;
+use words::WordFile;
 use windows::core::{w, HSTRING, PCWSTR};
 use windows::Win32::Foundation::*;
 use windows::Win32::System::Com::{CoInitializeEx, CoTaskMemFree, COINIT_APARTMENTTHREADED};
@@ -55,6 +57,7 @@ const MENU_HELP: usize = 204;
 const MENU_REMOVE: usize = 205;
 const MENU_EXIT: usize = 206;
 const MENU_INSTALL: usize = 207;
+const MENU_WORDS: usize = 208;
 
 /// What a click on the message above the icon does.
 #[derive(Clone, Copy, Default, PartialEq)]
@@ -74,6 +77,7 @@ struct Gui {
     keyboard: RefCell<Option<Keyboard>>,
     switcher: OnceCell<service::Switcher>,
     programs: RefCell<Programs>,
+    words: RefCell<WordFile>,
     active: RefCell<Program>,
     /// The last one that is not the taskbar or UniKey: the menu is about it
     last_used: RefCell<Program>,
@@ -198,7 +202,7 @@ impl Gui {
         let time = unsafe { windows::Win32::System::SystemInformation::GetLocalTime() };
         let prefs = self.prefs.get();
         let text = format!(
-            "==== {:04}-{:02}-{:02} {:02}:{:02}:{:02}  {} ====\r\nUniKey {}, {}. Cửa sổ {}. TSF: {}, {}. Chính tả: {}.\r\n{steps}\r\n",
+            "==== {:04}-{:02}-{:02} {:02}:{:02}:{:02}  {} ====\r\nUniKey {}, {}. Cửa sổ {}. TSF: {}, {}, {}. Chính tả: {}.\r\n{steps}\r\n",
             time.wYear, time.wMonth, time.wDay, time.wHour, time.wMinute, time.wSecond,
             p.exe,
             env!("CARGO_PKG_VERSION"),
@@ -206,6 +210,7 @@ impl Gui {
             programs::class_of(HWND(p.app.hwnd as *mut _)),
             if prefs.service { "bật" } else { "tắt" },
             if self.installed.get() { "đã cài" } else { "chưa cài" },
+            if self.switcher.get().is_some_and(service::Switcher::is_on) { "đang chọn" } else { "không được chọn" },
             if prefs.hook.spell_check { "bật" } else { "tắt" },
         );
         let written = file.is_some_and(|folder| {
@@ -282,12 +287,20 @@ impl Gui {
         let app = p.app;
         *self.active.borrow_mut() = p;
         self.tell(Command::App(app));
-        self.update_service(true, false);
+        self.update_service(force || self.checks.get() <= 2, false);
         self.update_icon();
     }
 
+    fn update_words(&self) {
+        let words = self.keyboard.borrow().as_ref().and_then(Keyboard::words);
+        if let (Some(w), false) = (words, self.active.borrow().app.is_game) {
+            self.words.borrow_mut().update(w);
+        }
+    }
+
     /// The service is selected when a program that uses it becomes active, and only then: if
-    /// the user selects another keyboard there, it stays.
+    /// the user selects another keyboard there, it stays. `changed`: a program has just become
+    /// active.
     fn update_service(&self, changed: bool, ending: bool) {
         let Some(switcher) = self.switcher.get() else { return };
         let usable = self.prefs.get().service
@@ -298,14 +311,13 @@ impl Gui {
             && usable
             && self.active.borrow().app.text_service
             && !self.programs.borrow_mut().game_running();
-        // If the user selected it by hand, it must not follow into the next program either
-        if want == self.selected.get() && !(changed && !want && usable) {
-            return;
-        }
-        self.selected.set(want);
         if want {
-            switcher.on();
-        } else {
+            // Windows may refuse, or select the old keyboard again (after the installation)
+            if changed || !self.selected.get() {
+                self.selected.set(switcher.on());
+            }
+        } else if self.selected.replace(false) || (changed && usable) {
+            // If the user selected it by hand, it must not follow into the next program either
             switcher.off();
         }
     }
@@ -459,6 +471,7 @@ impl Gui {
             message(if ok { "Đã gỡ TSF khỏi Windows." } else { "Chưa gỡ được TSF." }, MB_ICONINFORMATION);
             self.offer_service(true); // if it was switched on again in the meantime
         }
+        self.checks.set(0);
         self.check_active(true);
     }
 
@@ -491,6 +504,7 @@ impl Gui {
             line();
             add(MENU_PANEL, "Cài đặt…", false);
             add(panel::GAME_LIST, "Danh sách game…", false);
+            add(MENU_WORDS, "Từ tiếng Anh đã nhớ…", false);
             add(MENU_HELP, "Hướng dẫn", false);
             if !self.prefs.get().service && self.installed.get() && !self.installing.get() {
                 add(MENU_REMOVE, "Gỡ TSF khỏi Windows…", false);
@@ -527,6 +541,11 @@ impl Gui {
             }
             panel::GAME_LIST => {
                 let file = self.programs.borrow().path().to_path_buf();
+                open(&file, Some(w!("notepad.exe")));
+            }
+            MENU_WORDS => {
+                self.update_words();
+                let file = self.words.borrow_mut().path().to_path_buf();
                 open(&file, Some(w!("notepad.exe")));
             }
             panel::CLOSE => {
@@ -613,6 +632,7 @@ impl Gui {
                 self.check_active(false);
                 self.check_installed();
                 self.update_service(false, false); // a game may have been started
+                self.update_words();
                 self.warn_other_keyboard();
             }
             WM_POWERBROADCAST => {
@@ -628,11 +648,13 @@ impl Gui {
             }
             WM_QUERYENDSESSION => {
                 self.update_service(true, true);
+                self.update_words();
                 self.save();
                 return Some(LRESULT(1));
             }
             WM_DESTROY => {
                 self.update_service(true, true);
+                self.update_words();
                 self.save();
                 if self.icon_shown.get() {
                     let _ = unsafe { Shell_NotifyIconW(NIM_DELETE, &self.icon_data()) };
@@ -704,6 +726,9 @@ fn start(gui: &Gui, class: &HSTRING) -> windows::core::Result<()> {
         let exe = prefs::exe_path();
         *gui.programs.borrow_mut() = Programs::new(exe.parent().unwrap_or(&exe), local_data());
         let keyboard = Keyboard::start(window, prefs.hook, prefs.service).ok_or(E_FAIL)?;
+        if let (Some(folder), Some(words)) = (local_data(), keyboard.words()) {
+            *gui.words.borrow_mut() = WordFile::new(&folder.join(prefs::NAME), words);
+        }
         *gui.keyboard.borrow_mut() = Some(keyboard);
 
         let switcher = service::Switcher::new();

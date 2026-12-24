@@ -255,3 +255,26 @@ pub fn is_plausible(w: &[Sym], complete: bool) -> bool {
     // c, ch, k, p, t only go with sắc and nặng
     final_ok && !(matches!(ending, b"c" | b"ch" | b"k" | b"p" | b"t") && matches!(tone_of(w), 2..=4))
 }
+
+/// Without any mark or tone.
+pub fn is_plain(w: &[Sym]) -> bool {
+    w.iter().all(|s| s.mark == Mark::None && s.tone == 0)
+}
+
+/// The syllables of the dictionaries, and some of daily life, whatever their tone: a wrong tone
+/// is a mistake of somebody who writes Vietnamese. A line has the vowels with the final
+/// consonant, then the initial ones, with _ for none.
+pub const REAL: &str = include_str!("real.txt");
+
+/// `is_plausible` accepts "mỏe" and "dêp", but there is no such word.
+pub fn is_real(w: &[Sym]) -> bool {
+    let (initial, rime) = w.split_at(split(w).v0);
+    if is_plain(w) || rime.is_empty() || matches!(initial, [k, r] if r.base == b'r' && k.base != b't') {
+        return true; // abbreviations, and place names: Krông, Đray
+    }
+    let is = |text: &str, part: &[Sym]| {
+        text.encode_utf16().eq(part.iter().map(|s| Sym { tone: 0, upper: false, ..*s }.to_utf16()))
+    };
+    let mut lines = REAL.lines().filter_map(|l| l.split_once(' '));
+    lines.find(|l| is(l.0, rime)).is_some_and(|l| l.1.split(' ').any(|i| is(i.trim_matches('_'), initial)))
+}

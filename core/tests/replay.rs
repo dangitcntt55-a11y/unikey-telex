@@ -2,6 +2,9 @@
 //! The recordings are in tests/recordings. With UK_RECORDINGS=folder others are replayed too.
 //!
 //! If a behaviour is changed on purpose, the lines that differ must be edited or removed there.
+//! With UK_DIFF=folder they are written there, as they were and as they are.
+//!
+//! Changed since then: a finished word that is no Vietnamese one is shown as typed (4.2.0).
 
 use std::fmt::Write;
 use std::path::PathBuf;
@@ -37,16 +40,21 @@ fn replay<S: Default>(kind: &str, check: impl Fn(&mut S, &str) -> String + Sync)
                 let data = std::fs::read_to_string(&path).unwrap();
                 let mut state = S::default();
                 let mut bad = 0;
+                let mut diff = String::new();
                 for (n, line) in data.lines().enumerate() {
                     let got = check(&mut state, line);
                     if got != line {
                         bad += 1;
+                        write!(diff, "{n}\n{line}\n{got}\n").unwrap();
                         if bad <= 5 {
                             println!("{}:{}\n  C++  {line}\n  Rust {got}", path.display(), n + 1);
                         }
                     }
                 }
                 total.fetch_add(data.lines().count(), std::sync::atomic::Ordering::Relaxed);
+                if let Some(folder) = std::env::var_os("UK_DIFF") {
+                    std::fs::write(PathBuf::from(folder).join(path.file_name().unwrap()), diff).unwrap();
+                }
                 assert_eq!(bad, 0, "lines that differ in {}", path.display());
             });
         }
@@ -187,8 +195,8 @@ fn words() {
                 8 => {
                     c.backspace();
                 }
-                13 => c.end(),
-                _ => inside = c.key(key),
+                13 => c.end(None),
+                _ => inside = c.key(key, None),
             }
             let sep = if inside { ':' } else { '!' };
             write!(out, " {key:02x}{sep}{}", hex(c.text())).unwrap();
@@ -207,10 +215,10 @@ fn syllables() {
         let k = line.split(' ').nth(1).unwrap();
         let mut c = Composer::new(true);
         k.bytes().for_each(|b| {
-            c.key(b);
+            c.key(b, None);
         });
         let shown = hex(c.text());
-        c.key(b' ');
+        c.key(b' ', None);
         format!("Y {k} {shown} {}", hex(c.text()))
     });
 }

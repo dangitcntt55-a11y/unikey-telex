@@ -14,15 +14,18 @@
 //! The engine knows the characters that are on screen. Every key changes a copy of the current
 //! word, the word is normalized (place of the tone, uơ -> ươ), and the difference with the
 //! previous content gives the characters to delete and to type. A mark is only accepted if the
-//! result can be a Vietnamese syllable, so most English words are left alone.
+//! result can be a Vietnamese syllable, so most English words are left alone. When the word is
+//! finished it is compared with the real syllables, and shown as it was typed if it is none.
 
 #![forbid(unsafe_code)]
 
 mod buf;
+mod english;
 mod syllable;
 
 use buf::Buf;
-use syllable::{is_plausible, set_tone, split, tone_of, Mark, Sym, Word, MAX_WORD};
+pub use english::{pack, unpack, Vocabulary};
+use syllable::{is_plain, is_plausible, is_real, set_tone, split, tone_of, Mark, Sym, Word, MAX_WORD};
 
 /// Above this number of characters the engine forgets the oldest ones...
 const MAX_SYMS: usize = 64;
@@ -50,6 +53,15 @@ impl Output {
     }
 }
 
+#[derive(Clone, Copy, PartialEq)]
+enum Undo {
+    No,
+    /// The key of the mark was typed twice: what is shown is what the user wants
+    Wanted,
+    /// Typed again, but later: "tests", "uses". A letter was lost
+    Accident,
+}
+
 #[derive(Clone, Copy)]
 pub struct Engine {
     /// What is on screen since the engine was reset
@@ -59,8 +71,7 @@ pub struct Engine {
     raw_valid: bool,
     /// The user undid a mark: leave the rest of the word alone
     off: bool,
-    /// A mark was undone: what is shown is what the user wants
-    undone: bool,
+    undo: Undo,
     /// The last character is a ư typed with a single w (or a bracket)
     short_w: bool,
     /// The last o was turned into ơ because it follows ư
@@ -74,7 +85,7 @@ impl Default for Engine {
             raw: Buf::new(),
             raw_valid: true,
             off: false,
-            undone: false,
+            undo: Undo::No,
             short_w: false,
             auto_horn: false,
         }
@@ -91,8 +102,8 @@ impl Engine {
     }
 
     /// `c`: ASCII character produced by the key. `spell`: refuse impossible syllables, and
-    /// restore the words that are not Vietnamese.
-    pub fn key(&mut self, c: u8, spell: bool) -> Output {
+    /// restore the words that are not Vietnamese. `words`: `&mut ()` if nothing is learned.
+    pub fn key(&mut self, c: u8, spell: bool, words: &mut dyn Vocabulary) -> Output {
         self.begin();
         let before = self.syms;
 
@@ -105,7 +116,7 @@ impl Engine {
             }
         }
 
-        if !c.is_ascii_alphabetic() && self.restore_word(spell) {
+        if !c.is_ascii_alphabetic() && self.restore_word(c, spell, words) {
             let out = self.changes(&before, true);
             self.syms.push(Sym::typed(c));
             return out;
@@ -137,10 +148,10 @@ impl Engine {
     }
 
     /// Enter and Tab: finishes the word, then forgets it.
-    pub fn end_word(&mut self, spell: bool) -> Output {
+    pub fn end_word(&mut self, spell: bool, words: &mut dyn Vocabulary) -> Output {
         self.begin();
         let before = self.syms;
-        let out = if self.restore_word(spell) { self.changes(&before, true) } else { Output::nothing() };
+        let out = if self.restore_word(b'\n', spell, words) { self.changes(&before, true) } else { Output::nothing() };
         self.reset();
         out
     }
@@ -167,7 +178,7 @@ impl Engine {
             if !last.is_letter() {
                 // back into the previous word
                 self.off = false;
-                self.undone = false;
+                self.undo = Undo::No;
             }
         }
     }
@@ -191,7 +202,7 @@ impl Engine {
             self.raw.clear();
             self.raw_valid = true;
             self.off = false;
-            self.undone = false;
+            self.undo = Undo::No;
             self.short_w = false;
             self.auto_horn = false;
         }
@@ -227,24 +238,40 @@ impl Engine {
         out
     }
 
-    /// A finished word that cannot be Vietnamese is shown as it was typed.
-    fn restore_word(&mut self, spell: bool) -> bool {
-        if !spell || !self.raw_valid || self.undone || self.raw.is_empty() {
-            return false;
-        }
+    /// A finished word that is not Vietnamese is shown as it was typed. `end`: the key after it.
+    fn restore_word(&mut self, end: u8, spell: bool, words: &mut dyn Vocabulary) -> bool {
         let w = self.word();
-        if w.is_empty() || is_plausible(&w, true) {
+        if !spell || w.is_empty() {
             return false;
         }
         let mut typed = Word::new();
         for &c in self.raw.iter() {
             typed.push(Sym::typed(c));
         }
-        if typed[..] == w[..] {
-            return false;
+        let same = typed[..] == w[..];
+        let restore = match self.undo {
+            _ if same => false,
+            _ if self.raw_valid && english::is_word(&self.raw) => true,
+            // "tômrow", "ươry"
+            Undo::Wanted if self.raw_valid && !is_plain(&w) && !is_plausible(&w, true) => true,
+            Undo::Wanted => {
+                // Passwords usually end with Enter or Tab: nothing is learned from them
+                // "xoong" is Vietnamese too
+                if end == b' ' && is_plain(&w) && !is_plausible(&w, true) {
+                    learn(&w, words);
+                }
+                false
+            }
+            _ if !self.raw_valid => false,
+            _ if !is_plausible(&w, true) => true,
+            // Nobody types English like this: a mistake, or a word that is not in the list
+            _ if !is_real(&w) => !english::is_telex(&self.raw),
+            _ => pack(&self.raw).is_some_and(|k| words.is_english(k)),
+        };
+        if restore {
+            self.replace_word(&typed);
         }
-        self.replace_word(&typed);
-        true
+        restore
     }
 
     //--------------------------------------------------------------------------
@@ -287,7 +314,8 @@ impl Engine {
         set_tone(w, tone);
         w.push(Sym::typed(c));
         self.off = true;
-        self.undone = true;
+        let twice = !self.raw_valid || self.raw.last().is_some_and(|k| k.eq_ignore_ascii_case(&c));
+        self.undo = if twice { Undo::Wanted } else { Undo::Accident };
         self.short_w = false;
         self.auto_horn = false;
         true
@@ -458,6 +486,25 @@ impl Engine {
         self.short_w = true;
         self.auto_horn = false;
         true
+    }
+}
+
+/// The user undid a mark to write `w`. This is only of interest if typing it plainly would give
+/// a Vietnamese word.
+fn learn(w: &[Sym], words: &mut dyn Vocabulary) {
+    let mut keys = Buf::<u8, 12>::new();
+    if !w.iter().all(|s| keys.push(s.base)) {
+        return;
+    }
+    let mut e = Engine::default();
+    for &c in keys.iter() {
+        e.key(c, true, &mut ());
+    }
+    let shown = e.word();
+    if is_plausible(&shown, true) && is_real(&shown) {
+        if let Some(k) = pack(&keys) {
+            words.corrected(k);
+        }
     }
 }
 

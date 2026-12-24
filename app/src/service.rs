@@ -55,7 +55,12 @@ impl Switcher {
         Some(p)
     }
 
-    /// Only from the English keyboard: another one was selected by the user.
+    pub fn is_on(&self) -> bool {
+        self.active().is_some_and(|p| p.clsid == CLASS)
+    }
+
+    /// Only from the English keyboard: another one was selected by the user. Returns false if
+    /// the service is not selected now.
     pub fn on(&self) -> bool {
         let (Some(p), Some(profiles)) = (self.active(), &self.profiles) else { return false };
         if p.clsid == CLASS || TEST {

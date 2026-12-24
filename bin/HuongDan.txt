@@ -1,4 +1,4 @@
-﻿UNIKEY TELEX 4.1 - HƯỚNG DẪN SỬ DỤNG
+﻿UNIKEY TELEX 4.2 - HƯỚNG DẪN SỬ DỤNG
 
 Bộ gõ tiếng Việt chỉ dùng kiểu gõ Telex và bảng mã Unicode.
 Đây là bản viết lại (năm 2026) từ mã nguồn mở UniKey 3.62 của tác giả Phạm Kim Long,
@@ -80,7 +80,18 @@ Sửa danh sách game: bảng cài đặt -> "Danh sách...". Mỗi dòng một 
 
 - Gõ dấu ở đâu trong từ cũng được: "toans", "tosan" và "toasn" đều ra "toán".
 - Gõ phím dấu hai lần để bỏ dấu: "ass" ra "as".
-- "Kiểm tra chính tả": từ tiếng Anh như "window", "server" không bị thêm dấu.
+
+Gõ lẫn tiếng Anh, khi "Kiểm tra chính tả" đang bật:
+- Khi bạn gõ xong một từ (dấu cách, Enter, dấu chấm...), từ nào không phải tiếng Việt sẽ trở
+  lại đúng như đã gõ: "window", "error", "password", "keep", "more".
+- Từ tiếng Anh trùng với chữ Việt: UniKey nhớ sẵn những từ mà chữ Việt trùng với nó hiếm gặp
+  như "was", "is", "of", "test". Các từ khác vẫn ra tiếng Việt: "car" ra "cả".
+- Muốn UniKey nhớ thêm một từ: cứ gõ phím dấu hai lần như trên ("caps" ra "cáp" thì gõ
+  "capss"). Sau khoảng 3 lần UniKey tự nhớ. Chữ Việt bạn hay dùng thì không bị nhớ nhầm.
+- Cần chữ Việt của một từ đã nhớ, như bánh "tét": xoá từ đó rồi gõ lại y như vậy, hoặc đặt
+  phím dấu ở chỗ khác ("tets").
+- Xem, thêm, xoá từ: chuột phải vào biểu tượng, chọn "Từ tiếng Anh đã nhớ...". Danh sách chỉ
+  nằm trên máy này. Ngoài các từ đó, UniKey không lưu chữ bạn gõ.
 
 
 6. NẾU GẶP TRỤC TRẶC

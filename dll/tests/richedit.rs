@@ -12,6 +12,7 @@ use std::path::PathBuf;
 use std::process::{exit, Command};
 use std::sync::atomic::{AtomicU32, Ordering::SeqCst};
 use ukcore::hook::*;
+use ukcore::learned::{pack, unpack, Words};
 use ukcore::link::{self, Answer, LinkView};
 use ukcore::vk;
 use windows::core::*;
@@ -466,6 +467,13 @@ impl Env for Wire {
         }
     }
     fn notify(&mut self, _: Notice) {}
+    fn words(&self) -> Option<&'static Words> {
+        Some(&self.link.words)
+    }
+}
+
+fn learned(link: &LinkView) -> Vec<String> {
+    link.words.learned().into_iter().map(unpack).collect()
 }
 
 struct Joint {
@@ -668,6 +676,20 @@ fn alone(b: &mut Bench, owner: i64) {
     // a long text at full speed
     eq(b.typed(&"nguwowfi vieejt ".repeat(150)), &"người việt ".repeat(150), "300 words");
 
+    println!("English words");
+    let same = "error, password keep more tests data office. ";
+    eq(b.typed(same), same, "words that Telex would break");
+    link.words.replace(&[]);
+    eq(b.typed("test "), "tét ", "Vietnamese as long as nothing was taught");
+    eq(b.typed("tesst tesst tesst\n"), "test test test\n", "corrected, but only twice before a space");
+    check(learned(link).is_empty(), "not learned yet");
+    eq(b.typed("tesst test Test "), "test test Test ", "the third time");
+    eq(learned(link).join(" "), "test", "learned");
+    eq(b.typed("test \x08\x08\x08\x08\x08test test "), "tét tét ", "deleted and typed again: Vietnamese");
+    link.words.replace(&[pack(b"car").unwrap()]);
+    eq(b.typed("mua car roi car. "), "mua car roi car. ", "from the file of the user");
+    link.words.replace(&[]);
+
     // what UniKeyGame says
     link.state.store(link::ENABLED | link::VIETNAMESE, SeqCst);
     eq(b.typed("text "), "tẽt ", "without spelling check");
@@ -693,6 +715,20 @@ fn together(b: &mut Bench, tip: &ITfTextInputProcessor) {
     eq(j.typed(b, keys), out, "program without the service");
     eq(j.who(), "hook", "who types there");
     j.service(true);
+
+    let link = j.wire.link;
+    link.words.replace(&[]);
+    j.service(false);
+    eq(j.typed(b, "test tesst tesst tesst tesst test "), "tét test test test test test ", "the hook learns");
+    j.service(true);
+    eq(j.typed(b, "test "), "test ", "and the service knows it");
+    eq(j.who(), "service", "who typed that");
+    j.service(false);
+    eq(j.typed(b, "test \x08\x08\x08\x08\x08test "), "tét ", "deleted and typed again, with the hook");
+    eq(j.typed(b, &"car hai carr ba car ".repeat(9)), &"cả hai car ba cả ".repeat(9), "never learned");
+    j.service(true);
+    eq(j.typed(b, &"car hai carr ba car ".repeat(9)), &"cả hai car ba cả ".repeat(9), "never learned by the service");
+    link.words.replace(&[]);
 
     j.core.settings.vietnamese = false;
     eq(j.typed(b, "ddi ttee "), "ddi ttee ", "switched to English");

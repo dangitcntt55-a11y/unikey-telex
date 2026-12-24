@@ -16,6 +16,7 @@
 //!
 //! The view is shared memory. The hook never waits for the other side.
 
+use crate::learned::Words;
 use std::sync::atomic::{AtomicI32, AtomicI64, Ordering::SeqCst};
 
 #[repr(C)]
@@ -43,6 +44,7 @@ pub struct LinkView {
     /// itself, and words that could not be shown
     pub ended_by_program: AtomicI32,
     pub failed: AtomicI32,
+    pub words: Words,
 }
 
 /// A virtual key that is not assigned.

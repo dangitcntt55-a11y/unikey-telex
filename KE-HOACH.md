@@ -30,10 +30,11 @@ DLL Rust có mã định danh (GUID) khác DLL C++, vì DLL cũ có thể còn n
 
 | Kiểm thử | Cách chạy |
 |---|---|
-| So với bản ghi của bản C++: hook, khung chat, chia phím với TSF, nhận biết game | `core/tests/replay.rs` |
+| So với bản ghi của bản C++ (đã cập nhật những chỗ đổi có chủ ý ở 4.2.0): hook, khung chat, chia phím với TSF, nhận biết game | `core/tests/replay.rs` |
 | TSF thật của Windows trong ô RichEdit, chuyển qua lại với hook lúc ngẫu nhiên | `dll/tests/richedit.rs` |
 | Lớp gửi phím của hook, với phím giả | cuối `app/src/keyboard.rs` |
-| Bộ xử lý Telex | `engine/src/tests.rs` |
+| Bộ xử lý Telex, 442 từ tiếng Anh, mọi âm tiết trong danh sách | `engine/src/tests.rs` |
+| Nhớ từ tiếng Anh, file danh sách | cuối `core/src/learned.rs` và `app/src/words.rs` |
 
 Chạy tất cả: `build.bat test`.
 
@@ -51,7 +52,7 @@ Chạy tất cả: `build.bat test`.
 
 # Kế hoạch phát triển (24/12/2026)
 
-Giai đoạn 1 đã được duyệt và làm xong phần mã. Giai đoạn 2 trở đi chờ duyệt.
+Giai đoạn 1 và 2 đã được duyệt và làm xong phần mã. Giai đoạn 3 trở đi chờ duyệt.
 
 Hướng đi: **bộ gõ Telex nhẹ, không bao giờ gõ sai, không cần chỉnh gì.** Mỗi việc mới phải giảm lỗi hoặc giảm thao tác. Không thêm nút nếu chương trình tự làm được.
 
@@ -93,6 +94,23 @@ Xong khi: Brave, Discord, VS Code, ONLYOFFICE đều thấy gõ bằng TSF; dùn
 3. Từ trùng với tiếng Việt thật (`test` ra `tét`, `car` ra `cả`): không đoán. Nếu người dùng nhiều lần sửa lại cùng một từ thì nhớ từ đó, chỉ lưu trên máy.
 
 Xong khi: không từ tiếng Việt nào trong bộ kiểm thử bị ảnh hưởng, và số từ tiếng Anh sai giảm ít nhất một nửa.
+
+Kết quả ở bản 4.2.0:
+
+| Đo | Trước | Sau |
+|---|---|---|
+| Từ tiếng Anh sai, 442 từ thử | 103 | 59, còn 29 với 30 từ nhớ sẵn |
+| Từ điển tiếng Việt (khoảng 7.700 âm tiết, 4 cách gõ) đổi kết quả | | 3 âm tiết rất hiếm: `dơn` (down), `hẻ` (her), `pẻ` (per) |
+
+Cách làm:
+
+- `engine/src/english.txt`: từ tiếng Anh thông dụng mà Telex biến thành chữ không có thật. Phải là danh sách, vì `tesst` là cách cố ý gõ `test`.
+- `engine/src/real.txt`: các vần đi được với từng phụ âm đầu, không xét dấu thanh. Nếu xét cả dấu thanh thì những lỗi hỏi/ngã thường gặp như `sẳn`, `chẵng` sẽ biến thành phím thô.
+- Từ trùng tiếng Việt: người dùng đồng ý nhớ sẵn 30 từ mà chữ Việt trùng với nó hiếm gặp (dưới 12 lần trong một triệu chữ). Từ khác được nhớ sau 3 lần sửa, trong `%LOCALAPPDATA%\UniKeyGame\tu-tieng-anh.txt`. Không học từ những chữ kết thúc bằng Enter hoặc Tab, để tránh mật khẩu.
+
+Nguồn đối chiếu: từ điển chính tả của LibreOffice, danh sách từ Viet74K, bảng tần suất từ phụ đề FrequencyWords.
+
+Sửa cùng đợt: TSF đã cài và đang bật nhưng không chương trình nào dùng. UniKey ghi là đã chọn bàn phím TSF cả khi Windows từ chối hoặc bỏ chọn ngay sau đó, rồi không thử lại. Giờ nó kiểm tra lại mỗi lần chuyển chương trình. Chưa xác nhận trên máy thật.
 
 ## Giai đoạn 3: những thứ chỉ TSF mới làm được
 

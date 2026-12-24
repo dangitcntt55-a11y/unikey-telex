@@ -15,6 +15,7 @@
 pub mod composer;
 pub mod games;
 pub mod hook;
+pub mod learned;
 pub mod link;
 #[allow(unsafe_code)]
 pub mod mapping;

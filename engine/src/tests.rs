@@ -12,8 +12,8 @@ fn typed_with(keys: &str, spell: bool) -> String {
                 text.pop();
                 continue;
             }
-            b'\n' => e.end_word(spell),
-            _ => e.key(c, spell),
+            b'\n' => e.end_word(spell, &mut ()),
+            _ => e.key(c, spell, &mut ()),
         };
         assert!(out.backs <= text.len(), "too many characters deleted in {keys}");
         text.truncate(text.len() - out.backs);
@@ -57,9 +57,104 @@ fn undo() {
 
 #[test]
 fn english_is_restored() {
-    for word in ["window ", "server ", "text ", "email ", "github ", "expect\n", "a[1] ", "1w "] {
+    for word in [
+        "window ", "server ", "text ", "email ", "github ", "expect\n", "a[1] ", "1w ", "Error ", "PASSWORD\n",
+        "office. ", "coffee, ", "tests ", "uses ", "corridor ", "tomorrow ", "worry ", "keep ", "more ", "does ",
+        "down ", "her ", "or ", "www.", "data ",
+    ] {
         assert_eq!(typed(word), word);
     }
+}
+
+#[test]
+fn a_mark_undone_on_purpose() {
+    for (keys, want) in [
+        ("tesst ", "test "), ("off ", "of "), ("ass ", "as "), ("carr ", "car "), ("terrm ", "term "),
+        ("xooong ", "xoong "), ("seee ", "see "), ("buss\n", "bus\n"),
+    ] {
+        assert_eq!(typed(keys), want);
+    }
+}
+
+/// Mistakes, chats and names are not turned into raw keys.
+#[test]
+fn vietnamese_that_is_in_no_dictionary() {
+    for (keys, want) in [
+        ("sawrn chawxng hawxn giuwr ", "sẳn chẵng hẵn giử "),
+        ("bieet dduwowc ddeets ", "biêt đươc đết "),
+        ("zaayj dzoo ruif nhiuf hoongr ", "zậy dzô rùi nhìu hổng "),
+        ("uwfm myf Hoongf Koong ", "ừm mỳ Hồng Kông "),
+        ("kaan puwf ddeejp ddoes ", "kân pừ đệp đóe "),
+        ("ddeso ddeejt vax ", "đéo đệt vã "),
+        ("DDawsk Lawsk Kroong Kreest ", "Đắk Lắk Krông Krết "),
+    ] {
+        assert_eq!(typed(keys), want);
+    }
+}
+
+/// Every syllable of the list, with every tone, typed in three ways.
+#[test]
+fn vietnamese_syllables_stay() {
+    let mut count = 0;
+    let mut bad = Vec::new();
+    for line in syllable::REAL.lines() {
+        let (rime, initials) = line.split_once(' ').unwrap();
+        for initial in initials.split(' ') {
+            let syllable = format!("{}{rime}", initial.trim_matches('_'));
+            for tone in ["", "s", "f", "r", "x", "j"] {
+                if rime.ends_with(['c', 'k', 'p', 't']) || rime.ends_with("ch") {
+                    if matches!(tone, "f" | "r" | "x") {
+                        continue;
+                    }
+                }
+                let (mut plain, mut full, mut marks) = (String::new(), String::new(), String::new());
+                for c in syllable.chars() {
+                    let (base, mark) = match c {
+                        'ă' => ('a', "w"), 'â' => ('a', "a"), 'ê' => ('e', "e"), 'ô' => ('o', "o"),
+                        'ơ' => ('o', "w"), 'ư' => ('u', "w"), 'đ' => ('d', "d"), _ => (c, ""),
+                    };
+                    plain.push(base);
+                    full.push(base);
+                    full += mark;
+                    if !marks.contains(mark) {
+                        marks += mark;
+                    }
+                }
+                let end = plain.rfind(['a', 'e', 'i', 'o', 'u', 'y']).unwrap() + 1;
+                let early = format!("{}{marks}{tone}{}", &plain[..end], &plain[end..]);
+                for keys in [format!("{full}{tone}"), early, format!("{plain}{marks}{tone}")] {
+                    let (shown, finished) = (typed(&keys), typed(&format!("{keys} ")));
+                    count += 1;
+                    if finished.trim_end() != shown && !english::is_word(keys.as_bytes()) {
+                        bad.push(format!("{syllable}:{keys}:{shown}>{finished}"));
+                    }
+                }
+            }
+        }
+    }
+    assert!(count > 40_000, "{count}");
+    assert!(bad.is_empty(), "{} {}", bad.len(), bad.join(" "));
+}
+
+/// 442 common words of English and of computers. Those that are left are Vietnamese too: "test"
+/// is "tét". There were 103 before version 4.2.0.
+#[test]
+fn common_english_words() {
+    let words = include_str!("common.txt").split_whitespace();
+    let bad: Vec<_> = words.filter(|w| typed(&format!("{w} ")).trim_end() != *w).collect();
+    assert!(bad.len() <= 59, "{} {bad:?}", bad.len());
+}
+
+#[test]
+fn the_lists() {
+    for w in english::WORDS.split_whitespace() {
+        assert!(w.bytes().all(|c| c.is_ascii_lowercase()), "{w}");
+        assert_eq!(typed(&format!("{w} ")).trim_end(), w);
+        assert_eq!(typed(&format!("{} ", w.to_uppercase())).trim_end(), w.to_uppercase());
+    }
+    assert_eq!(pack(b"Test"), pack(b"test"));
+    assert_eq!(unpack(pack(b"abcdefghijyz").unwrap()), "abcdefghijyz");
+    assert!(pack(b"a").is_none() && pack(b"abcdefghijklm").is_none() && pack(b"a1").is_none());
 }
 
 #[test]
@@ -72,6 +167,7 @@ fn backspace_forgets_one_character() {
     assert_eq!(typed("toans\x08\x08i"), "toi");
     assert_eq!(typed("ee\x08e"), "e");
     assert_eq!(typed("ab cd\x08\x08\x08c"), "abc");
+    assert_eq!(typed("offer\x08 toans\x08 tex\x08ext "), "ofe toá tẽt ");
 }
 
 #[test]

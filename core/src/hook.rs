@@ -3,6 +3,7 @@
 //! The hook cannot change what is already in the program. It sends Backspace, then the new
 //! letters. Where the text service works (see link.rs) it leaves the keys to it instead.
 
+use crate::learned::{Learner, Words};
 use crate::vk;
 use ukengine::{Engine, Output};
 
@@ -198,12 +199,17 @@ pub trait Env {
     /// changes anything: a refusal (`wanted` is false) also stops the text service.
     fn ask_service(&mut self, e: &KeyEvent, wanted: bool, may_start: bool) -> Service;
     fn notify(&mut self, n: Notice);
+    /// The English words that the user has taught.
+    fn words(&self) -> Option<&'static Words> {
+        None
+    }
 }
 
 //------------------------------------------------------------------------------
 pub struct HookCore {
     pub settings: Settings,
     engine: Engine,
+    learner: Learner,
     chat: ChatTracker,
     app: App,
     down: [bool; 256],
@@ -217,6 +223,7 @@ impl Default for HookCore {
         HookCore {
             settings: Settings::default(),
             engine: Engine::default(),
+            learner: Learner::default(),
             chat: ChatTracker::default(),
             app: App::default(),
             down: [false; 256],
@@ -303,9 +310,13 @@ impl HookCore {
         // Ctrl+Alt is AltGr
         if late || e.win || e.ctrl != e.alt {
             self.engine.reset();
+            if e.vk == vk::BACK && e.ctrl {
+                self.learner.backspace(true);
+            }
             return false;
         }
 
+        let words = env.words();
         let spell = self.settings.spell_check;
         match e.vk {
             vk::BACK if e.ctrl => {
@@ -313,11 +324,12 @@ impl HookCore {
                 return false;
             }
             vk::BACK => {
+                self.learner.backspace(false);
                 self.engine.backspace();
                 return false;
             }
             vk::RETURN | vk::TAB => {
-                let out = self.engine.end_word(spell);
+                let out = self.engine.end_word(spell, &mut self.learner.with(words));
                 return self.flush(e, &out, env);
             }
             _ => {}
@@ -333,7 +345,10 @@ impl HookCore {
             self.engine.put_char(c);
             return false;
         }
-        let mut out = self.engine.key(c, spell);
+        if c.is_ascii_alphabetic() {
+            self.learner.letter(words);
+        }
+        let mut out = self.engine.key(c, spell, &mut self.learner.with(words));
         if ch.remapped {
             // the original key would give another character
             if !out.handled || out.resend {
