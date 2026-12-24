@@ -23,6 +23,8 @@ pub enum Item {
     /// It works badly in this program: it did not answer, or what it did since the last key
     Silent,
     Trouble { ended: i32, failed: i32 },
+    /// Ctrl+Shift+F6
+    Convert { back: bool, ok: bool },
     Sent { filler: bool, backs: usize, letters: usize, again: bool, pace: Pace, took: u32, ok: bool },
 }
 
@@ -69,6 +71,9 @@ impl Trace {
                 Item::Service { ready } => write!(s, "  TSF gõ{}", yes(!ready, ", chưa trả lời")),
                 Item::Silent => write!(s, "  TSF KHÔNG TRẢ LỜI"),
                 Item::Trouble { ended, failed } => write!(s, "  TSF: chương trình ngắt {ended} từ, {failed} lần lỗi"),
+                Item::Convert { back, ok } => {
+                    write!(s, "  {} dấu cả đoạn{}", if back { "bỏ" } else { "thêm" }, yes(!ok, ", KHÔNG ĐƯỢC"))
+                }
                 Item::Sent { filler, backs, letters, again, pace, took, ok } => write!(
                     s,
                     "  gửi{} {backs} lần xoá, {letters} chữ{}, {pace:?}, mất {took} ms{}",

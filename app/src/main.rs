@@ -30,6 +30,7 @@ use std::collections::HashMap;
 use std::panic::{catch_unwind, AssertUnwindSafe};
 use std::time::Instant;
 use ukcore::hook::App;
+use ukcore::modes::Modes;
 use words::WordFile;
 use windows::core::{w, HSTRING, PCWSTR};
 use windows::Win32::Foundation::*;
@@ -48,6 +49,8 @@ const WM_INSTALLED: u32 = WM_APP + 12;
 /// Sent by a second instance
 const WM_SHOW: u32 = WM_APP + 13;
 const TIMER: usize = 1;
+/// The text service has had enough time to convert a text
+const TIMER_CONVERT: usize = 2;
 const REPORT_FILE: &str = "loi-go.txt";
 
 const MENU_SWITCH: usize = 201;
@@ -78,6 +81,7 @@ struct Gui {
     switcher: OnceCell<service::Switcher>,
     programs: RefCell<Programs>,
     words: RefCell<WordFile>,
+    modes: RefCell<Modes>,
     active: RefCell<Program>,
     /// The last one that is not the taskbar or UniKey: the menu is about it
     last_used: RefCell<Program>,
@@ -106,6 +110,13 @@ struct Gui {
 thread_local! {
     static GUI: Gui = Gui::default();
     static PANEL: Panel = const { Panel::new() };
+}
+
+/// Neither the taskbar nor UniKey itself.
+fn is_program(window: HWND) -> bool {
+    const TASKBAR: [&str; 4] =
+        ["Shell_TrayWnd", "Shell_SecondaryTrayWnd", "NotifyIconOverflowWindow", "TopLevelWindowForOverflowXamlIsland"];
+    programs::process_of(window) != std::process::id() && !TASKBAR.contains(&programs::class_of(window).as_str())
 }
 
 fn message(text: &str, style: MESSAGEBOX_STYLE) -> MESSAGEBOX_RESULT {
@@ -262,7 +273,7 @@ impl Gui {
     // The active program
 
     fn check_active(&self, force: bool) {
-        let window = unsafe { GetForegroundWindow() };
+        let window = prefs::foreground();
         let full = programs::is_fullscreen(window);
         let old = self.active.borrow().app;
         if window.0 as isize != old.hwnd {
@@ -277,18 +288,34 @@ impl Gui {
         if self.in_page.get() {
             p.app.fix_autocomplete = false;
         }
-        const TASKBAR: [&str; 4] = [
-            "Shell_TrayWnd", "Shell_SecondaryTrayWnd", "NotifyIconOverflowWindow", "TopLevelWindowForOverflowXamlIsland",
-        ];
-        let class = programs::class_of(window);
-        if programs::process_of(window) != std::process::id() && !p.exe.is_empty() && !TASKBAR.contains(&class.as_str()) {
+        let real = !p.exe.is_empty() && is_program(window);
+        if real {
             *self.last_used.borrow_mut() = p.clone();
         }
+        let mode = self.modes.borrow().wanted(&p.exe).filter(|_| real && window.0 as isize != old.hwnd);
         let app = p.app;
         *self.active.borrow_mut() = p;
         self.tell(Command::App(app));
+        if let Some(vietnamese) = mode {
+            self.tell(Command::Mode(app.hwnd, vietnamese));
+        }
         self.update_service(force || self.checks.get() <= 2, false);
         self.update_icon();
+    }
+
+    /// The user has switched, in this window. 0: with the icon or the menu.
+    fn switched(&self, window: isize) {
+        let window = HWND(window as *mut _);
+        let last = self.last_used.borrow().clone();
+        let exe = if window.is_invalid() || last.app.hwnd == window.0 as isize || !is_program(window) {
+            last.exe
+        } else {
+            self.programs.borrow_mut().identify(window).exe
+        };
+        let vietnamese = keyboard::vietnamese();
+        if self.modes.borrow_mut().switched(&exe, vietnamese) {
+            prefs::save_mode(&exe, vietnamese);
+        }
     }
 
     fn update_words(&self) {
@@ -391,6 +418,12 @@ impl Gui {
 
     /// Works at once, and is written at once: the end of the program may never be seen.
     fn apply(&self, p: Prefs) {
+        let mut modes = self.modes.borrow_mut();
+        if modes.enabled != p.per_program {
+            modes.enabled = p.per_program;
+            modes.general = keyboard::vietnamese();
+        }
+        drop(modes);
         self.prefs.set(p);
         self.tell(Command::Settings { hook: p.hook, service: p.service });
         self.save();
@@ -399,7 +432,7 @@ impl Gui {
 
     fn save(&self) {
         let mut p = self.prefs.get();
-        p.hook.vietnamese = keyboard::vietnamese();
+        p.hook.vietnamese = self.modes.borrow().general;
         self.prefs.set(p);
         p.save();
     }
@@ -552,11 +585,15 @@ impl Gui {
                 let _ = PANEL.with(|p| unsafe { ShowWindow(p.window(), SW_HIDE) });
             }
             panel::DEFAULTS => {
+                self.modes.borrow_mut().clear();
+                prefs::forget_modes();
                 self.apply(Prefs::default());
+                self.modes.borrow_mut().general = true;
+                self.save();
                 PANEL.with(|p| p.set(&self.prefs.get(), prefs::auto_start()));
                 self.offer_service(true);
             }
-            panel::CTRL_SHIFT | panel::ALT_Z | panel::SPELL | panel::GAME | panel::SERVICE => {
+            panel::CTRL_SHIFT | panel::ALT_Z | panel::SPELL | panel::GAME | panel::SERVICE | panel::PER_PROGRAM => {
                 let (p, _) = PANEL.with(|p| p.get(keyboard::vietnamese()));
                 self.apply(p);
                 if id == panel::SERVICE {
@@ -579,7 +616,13 @@ impl Gui {
                 }
             }
             keyboard::REPORTED => self.report(),
+            keyboard::MODE_APPLIED => self.update_icon(),
+            keyboard::CONVERTING => {
+                let _ = unsafe { SetTimer(Some(self.window.get()), TIMER_CONVERT, 500, None) };
+            }
+            keyboard::NOT_CONVERTED => beep(MB_ICONHAND),
             keyboard::MODE_CHANGED | keyboard::MODE_CHANGED_SILENTLY => {
+                self.switched(window);
                 self.update_icon();
                 if what == keyboard::MODE_CHANGED {
                     beep(MB_ICONASTERISK);
@@ -587,7 +630,7 @@ impl Gui {
             }
             keyboard::SHOW_PANEL => self.show_panel(),
             keyboard::TOGGLE_GAME => {
-                let state = self.programs.borrow_mut().toggle_game(unsafe { GetForegroundWindow() });
+                let state = self.programs.borrow_mut().toggle_game(prefs::foreground());
                 beep(state.map_or(MB_ICONHAND, |game| if game { MB_ICONASTERISK } else { MB_OK }));
                 self.check_active(true);
             }
@@ -628,6 +671,12 @@ impl Gui {
             WM_CARET => self.check_caret(),
             WM_INSTALLED => self.installed(w.0 != 0, l.0 != 0),
             WM_COMMAND => self.command(w.0 & 0xFFFF),
+            WM_TIMER if w.0 == TIMER_CONVERT => {
+                let _ = unsafe { KillTimer(Some(self.window.get()), TIMER_CONVERT) };
+                if !self.keyboard.borrow().as_ref().is_some_and(Keyboard::converted) {
+                    beep(MB_ICONHAND);
+                }
+            }
             WM_TIMER => {
                 self.check_active(false);
                 self.check_installed();
@@ -723,6 +772,7 @@ fn start(gui: &Gui, class: &HSTRING) -> windows::core::Result<()> {
 
         let (prefs, first_time) = Prefs::load();
         gui.prefs.set(prefs);
+        *gui.modes.borrow_mut() = Modes::new(prefs.per_program, prefs.hook.vietnamese, prefs::modes());
         let exe = prefs::exe_path();
         *gui.programs.borrow_mut() = Programs::new(exe.parent().unwrap_or(&exe), local_data());
         let keyboard = Keyboard::start(window, prefs.hook, prefs.service).ok_or(E_FAIL)?;

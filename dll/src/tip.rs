@@ -8,6 +8,7 @@ use crate::{guard, Alive};
 use std::cell::{Cell, RefCell};
 use std::rc::Rc;
 use std::sync::atomic::Ordering::SeqCst;
+use ukcore::around::{self, Change, Last};
 use ukcore::composer::Composer;
 use ukcore::learned::Words;
 use ukcore::link::{self, LinkView};
@@ -26,6 +27,13 @@ use windows::Win32::UI::WindowsAndMessaging::IsWindow;
 struct Shown {
     comp: ITfComposition,
     ctx: ITfContext,
+}
+
+/// Next to the caret.
+#[derive(Default)]
+struct Around {
+    before: Vec<u16>,
+    after: Option<u16>,
 }
 
 #[implement(
@@ -63,6 +71,13 @@ pub struct Tip {
     focused: Cell<bool>,
     /// ...and a place to type
     has_text: Cell<bool>,
+    last: RefCell<Last>,
+    /// Counter of the hook, see LinkView
+    clicks: Cell<i32>,
+    /// The text that can be read is not the one on the screen
+    strange: Cell<bool>,
+    /// The last conversion, to take it back
+    changed: RefCell<Option<Change>>,
     _alive: Alive,
 }
 
@@ -135,6 +150,27 @@ fn is_password(ctx: &ITfContext, ec: u32, range: &ITfRange) -> bool {
     scopes().unwrap_or(false)
 }
 
+/// None if something is selected, or if it is a password.
+fn read_around(ctx: &ITfContext, ec: u32, length: usize) -> Option<Around> {
+    let caret = selection(ctx, ec)?;
+    unsafe {
+        if !caret.IsEmpty(ec).ok()?.as_bool() || is_password(ctx, ec, &caret) {
+            return None;
+        }
+        let read = |start: i32, end: i32| -> Option<Vec<u16>> {
+            let range = caret.Clone().ok()?;
+            let (mut moved, mut n) = (0, 0);
+            range.ShiftStart(ec, start, &mut moved, std::ptr::null()).ok()?;
+            range.ShiftEnd(ec, end, &mut moved, std::ptr::null()).ok()?;
+            let mut text = vec![0; (end - start) as usize];
+            range.GetText(ec, 0, &mut text, &mut n).ok()?;
+            text.truncate(n as usize);
+            Some(text)
+        };
+        Some(Around { before: read(-(length as i32), 0)?, after: read(0, 1)?.first().copied() })
+    }
+}
+
 fn served(link: Option<&LinkView>) -> bool {
     link.is_some_and(|l| match l.window.load(SeqCst) {
         0 => false,
@@ -163,6 +199,10 @@ impl Tip {
             turn: Cell::new(0),
             focused: Cell::new(false),
             has_text: Cell::new(false),
+            last: RefCell::default(),
+            clicks: Cell::new(0),
+            strange: Cell::new(false),
+            changed: RefCell::default(),
             _alive: Alive::new(),
         }
     }
@@ -218,26 +258,51 @@ impl Tip {
         drop(old); // may call the program
     }
 
-    /// May the keys be used now?
-    fn usable(&self, ctx: &ITfContext) -> bool {
+    /// May the text be changed now?
+    fn writable(&self, ctx: &ITfContext) -> bool {
         // UniKeyGame may be started at any time
         if self.link.get().is_none() {
             self.claim();
         }
         let Some(l) = self.link.get().filter(|l| served(Some(l))) else { return false };
-        let state = l.state.load(SeqCst);
-        let wanted = link::ENABLED | link::VIETNAMESE;
-        if l.driver.load(SeqCst) != self.me.get() || l.turn.load(SeqCst) != self.turn.get() || state & wanted != wanted {
+        if l.state.load(SeqCst) & link::ENABLED == 0 {
             return false;
-        }
-        if !self.word_active() {
-            self.word.borrow_mut().spell = state & link::SPELL_CHECK != 0;
         }
         let status = unsafe { ctx.GetStatus() }.map_or(0, |s| s.dwDynamicFlags);
         status & (TF_SD_READONLY | TF_SD_LOADING) == 0
             && !compartment_set(ctx, &GUID_COMPARTMENT_KEYBOARD_DISABLED)
             && !compartment_set(ctx, &GUID_COMPARTMENT_EMPTYCONTEXT)
             && !self.mgr().is_some_and(|m| compartment_set(&m, &GUID_COMPARTMENT_KEYBOARD_DISABLED))
+    }
+
+    fn state(&self, flag: i32) -> bool {
+        self.link.get().is_some_and(|l| l.state.load(SeqCst) & flag != 0)
+    }
+
+    /// May the keys be used now?
+    fn usable(&self, ctx: &ITfContext) -> bool {
+        let ours = self.writable(ctx)
+            && self.state(link::VIETNAMESE)
+            && self.link.get().is_some_and(|l| {
+                l.driver.load(SeqCst) == self.me.get() && l.turn.load(SeqCst) == self.turn.get()
+            });
+        if ours && !self.word_active() {
+            self.word.borrow_mut().spell = self.state(link::SPELL_CHECK);
+        }
+        ours
+    }
+
+    /// The text next to the caret.
+    fn look(&self, ctx: &ITfContext, length: usize) -> Option<Around> {
+        let found = Rc::new(RefCell::new(None));
+        let (out, context) = (found.clone(), ctx.clone());
+        let s = session(move |ec| {
+            *out.borrow_mut() = read_around(&context, ec, length);
+            Ok(())
+        });
+        let _ = unsafe { ctx.RequestEditSession(self.id.get(), &s, TF_ES_SYNC | TF_ES_READ) }; // never runs later
+        let found = found.borrow_mut().take();
+        found
     }
 
     fn unwatch(&self) {
@@ -339,11 +404,47 @@ impl Tip_Impl {
     }
 
     //--------------------------------------------------------------------------
+    fn on_key(&self, ctx: Option<&ITfContext>, key: WPARAM, lp: LPARAM, test: bool) -> bool {
+        let clicks = self.link.get().map_or(0, |l| l.clicks.load(SeqCst));
+        if self.clicks.replace(clicks) != clicks {
+            *self.last.borrow_mut() = Last::Moved;
+        }
+        let taken = self.treat_key(ctx, key, lp, test);
+        let key = key.0 as u8;
+        if vk::is_modifier(key) || key == link::MARKER || (taken && test) {
+            return taken;
+        }
+        // The program has not used the key yet
+        let shortcut = [vk::CONTROL, vk::MENU, vk::LWIN, vk::RWIN].into_iter().any(down);
+        let last = match if shortcut { 0 } else { char_of(key, lp) } {
+            _ if taken => Last::Unknown,
+            0 => {
+                let text = ctx
+                    .filter(|c| self.state(link::VIETNAMESE) && self.writable(c))
+                    .and_then(|c| self.look(c, around::READ));
+                match text {
+                    Some(t) if key == vk::BACK && !shortcut => Last::Back(t.before),
+                    Some(t) => Last::Key(t.before),
+                    None => Last::Unknown,
+                }
+            }
+            c => Last::Char(c),
+        };
+        *self.last.borrow_mut() = last;
+        taken
+    }
+
     /// With `test` the program only asks. A key that is not part of the word ends it, and this
     /// must be done before the program receives the key. Returns true if the key is taken.
-    fn on_key(&self, ctx: Option<&ITfContext>, key: WPARAM, lp: LPARAM, test: bool) -> bool {
+    fn treat_key(&self, ctx: Option<&ITfContext>, key: WPARAM, lp: LPARAM, test: bool) -> bool {
         let key = key.0 as u8;
         match key {
+            link::MARKER if (lp.0 >> 16) as u16 & 0xFF == link::COMMAND => {
+                if !test {
+                    self.command(ctx);
+                }
+                return served(self.link.get());
+            }
             _ if vk::is_modifier(key) => return false,
             link::MARKER => {
                 // the keys after this one are for us
@@ -408,6 +509,9 @@ impl Tip_Impl {
                 return false;
             }
             if !test {
+                if first && self.go_on(ctx, c) {
+                    return true;
+                }
                 next.learner.letter(self.words());
                 *self.word.borrow_mut() = next;
                 if !self.update(ctx) && first {
@@ -424,7 +528,104 @@ impl Tip_Impl {
         false
     }
 
+    /// The caret is after a word of the program, and `c` puts a mark on it.
+    fn go_on(&self, ctx: &ITfContext, c: u8) -> bool {
+        let Some(text) = self.look(ctx, around::READ) else { return false };
+        let last = self.last.borrow().clone();
+        if last.denies(&text.before) {
+            self.strange.set(true);
+        } else if matches!(last, Last::Char(_)) {
+            self.strange.set(false);
+        }
+        if self.strange.get() || !last.allows(&text.before) {
+            return false;
+        }
+        let Some((n, word)) = around::resume(&text.before, text.after, c, self.state(link::SPELL_CHECK)) else {
+            return false;
+        };
+        let new = word.text().to_vec();
+        if !self.take_over(ctx, n) {
+            return false;
+        }
+        *self.word.borrow_mut() = word;
+        self.run_now(ctx, move |me, ec| me.set_text(ec, &new)) || {
+            self.give_up(ctx);
+            false
+        }
+    }
+
+    /// The last `n` characters before the caret become the word that is shown. Browsers want
+    /// this in a session of its own, before the text is changed.
+    fn take_over(&self, ctx: &ITfContext, n: usize) -> bool {
+        let context = ctx.clone();
+        let ok = self.run_now(ctx, move |me, ec| {
+            let range = selection(&context, ec).ok_or(E_FAIL)?;
+            unsafe { range.ShiftStart(ec, -(n as i32), &mut 0, std::ptr::null())? };
+            me.compose(&context, ec, &range)
+        });
+        if ok && self.shown().is_some() {
+            return true;
+        }
+        self.give_up(ctx);
+        false
+    }
+
+    /// Nothing was changed.
+    fn give_up(&self, ctx: &ITfContext) {
+        self.run(ctx, |me, ec| {
+            me.end_composition(ec);
+            Ok(())
+        });
+        self.forget();
+    }
+
+    /// Ctrl+Shift+F6, see LinkView::command.
+    fn command(&self, ctx: Option<&ITfContext>) {
+        self.finish(false);
+        let old = self.changed.take();
+        let (Some(l), Some(ctx)) = (self.link.get(), ctx.filter(|c| self.writable(c))) else { return };
+        let what = l.command.load(SeqCst);
+        let length = match &old {
+            Some(o) if what == link::REVERT => o.new.len(),
+            _ => what.clamp(0, around::MAX_PLAIN as i32) as usize + 1,
+        };
+        let Some(text) = self.look(ctx, length) else { return };
+        let change = if what == link::REVERT {
+            old.map(|o| Change { old: o.new, new: o.old }).filter(|c| around::same(&text.before, &c.old))
+        } else {
+            around::convert(&text.before, what.max(0) as usize, self.state(link::SPELL_CHECK), self.words())
+        };
+        let Some(change) = change.filter(|_| !self.strange.get()) else { return };
+        if !self.take_over(ctx, change.old.len()) {
+            return;
+        }
+        let new = change.new.clone();
+        let done = self.run_now(ctx, move |me, ec| {
+            me.set_text(ec, &new)?;
+            me.end_composition(ec);
+            Ok(())
+        });
+        if !done {
+            self.give_up(ctx);
+            return;
+        }
+        l.command.store(link::DONE, SeqCst);
+        *self.last.borrow_mut() = Last::Moved; // the last word may not be finished
+        if what != link::REVERT {
+            *self.changed.borrow_mut() = Some(change);
+        }
+    }
+
     fn run(&self, ctx: &ITfContext, work: impl Fn(&Tip_Impl, u32) -> Result<()> + 'static) -> bool {
+        self.run_with(ctx, true, work)
+    }
+
+    /// Now or never.
+    fn run_now(&self, ctx: &ITfContext, work: impl Fn(&Tip_Impl, u32) -> Result<()> + 'static) -> bool {
+        self.run_with(ctx, false, work)
+    }
+
+    fn run_with(&self, ctx: &ITfContext, or_later: bool, work: impl Fn(&Tip_Impl, u32) -> Result<()> + 'static) -> bool {
         let me = self.to_object();
         let s = session(move |ec| {
             me.busy.set(me.busy.get() + 1);
@@ -434,7 +635,7 @@ impl Tip_Impl {
         });
         let request = |flags| unsafe { ctx.RequestEditSession(self.id.get(), &s, flags | TF_ES_READWRITE) };
         let mut r = request(TF_ES_SYNC);
-        if r == Ok(TF_E_SYNCHRONOUS) {
+        if or_later && r == Ok(TF_E_SYNCHRONOUS) {
             r = request(TF_ES_ASYNC);
         }
         let ok = r.is_ok_and(|hr| hr.is_ok());
@@ -496,14 +697,16 @@ impl Tip_Impl {
     }
 
     fn start(&self, ctx: &ITfContext, ec: u32) -> Result<()> {
+        let range = unsafe { ctx.cast::<ITfInsertAtSelection>()?.InsertTextAtSelection(ec, TF_IAS_QUERYONLY, &[])? };
+        self.compose(ctx, ec, &range)
+    }
+
+    fn compose(&self, ctx: &ITfContext, ec: u32, range: &ITfRange) -> Result<()> {
+        if is_password(ctx, ec, range) {
+            return Err(E_ACCESSDENIED.into());
+        }
         let sink: ITfCompositionSink = self.to_interface();
-        let comp = unsafe {
-            let range = ctx.cast::<ITfInsertAtSelection>()?.InsertTextAtSelection(ec, TF_IAS_QUERYONLY, &[])?;
-            if is_password(ctx, ec, &range) {
-                return Err(E_ACCESSDENIED.into());
-            }
-            ctx.cast::<ITfContextComposition>()?.StartComposition(ec, &range, &sink)
-        };
+        let comp = unsafe { ctx.cast::<ITfContextComposition>()?.StartComposition(ec, range, &sink) };
         let comp = comp.map_err(|_| Error::from(TF_E_COMPOSITION_REJECTED))?;
         *self.shown.borrow_mut() = Some(Shown { comp, ctx: ctx.clone() });
         self.shown_text.borrow_mut().clear();
@@ -541,6 +744,8 @@ impl ITfThreadMgrEventSink_Impl for Tip_Impl {
         guard(|| {
             self.finish(false);
             self.watch(doc.as_ref());
+            *self.last.borrow_mut() = Last::Moved;
+            self.strange.set(false);
             self.has_text.set(self.watched.borrow().is_some());
             self.claim();
             Ok(())

@@ -45,10 +45,20 @@ pub struct LinkView {
     pub ended_by_program: AtomicI32,
     pub failed: AtomicI32,
     pub words: Words,
+    /// What the text service must do when it receives the marker COMMAND: convert this number of
+    /// characters, or REVERT. It writes DONE when it has worked
+    pub command: AtomicI32,
+    /// Changed by the hook when the mouse was used: the caret may be anywhere
+    pub clicks: AtomicI32,
 }
 
 /// A virtual key that is not assigned.
 pub const MARKER: u8 = 0xE8;
+
+/// In the scan code of the marker, in place of a number of hand-over (1 to 100).
+pub const COMMAND: u16 = 120;
+pub const REVERT: i32 = -1;
+pub const DONE: i32 = 0;
 
 /// UniKeyGame wants to use the text service.
 pub const ENABLED: i32 = 1;
@@ -117,6 +127,16 @@ impl LinkView {
         answer
     }
 
+    /// Side of the hook, before the marker COMMAND. False if no text service would do it.
+    pub fn give_command(&self, foreground_process: u32, command: i32) -> bool {
+        let owner = self.owner.load(SeqCst);
+        let ready = owner != 0 && owner != self.refused.load(SeqCst) && (owner >> 32) as u32 == foreground_process;
+        if ready {
+            self.command.store(command, SeqCst);
+        }
+        ready
+    }
+
     /// The marker could not be sent.
     pub fn take_back(&self) {
         self.driver.store(0, SeqCst);
@@ -145,6 +165,19 @@ impl LinkView {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_command_needs_a_service() {
+        let (v, me) = (LinkView::default(), owner_id(10, 1));
+        assert!(!v.give_command(0, 5) && !v.give_command(10, 5));
+        v.claim(me);
+        assert!(!v.give_command(11, 5), "another program is active");
+        assert_eq!(v.command.load(SeqCst), DONE);
+        assert!(v.give_command(10, 5));
+        assert_eq!(v.command.load(SeqCst), 5);
+        v.refused.store(me, SeqCst);
+        assert!(!v.give_command(10, 7), "it does not answer");
+    }
 
     #[test]
     fn a_program_that_never_answers() {

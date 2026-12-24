@@ -116,6 +116,7 @@ impl Env for Recorder {
             Notice::ToggleGame => (107, 0),
             Notice::ChatToggled(open) => (108, open as u8),
             Notice::Report => (109, 0), // not in the version in C++
+            Notice::NotConverted => (110, 0), // the same
         };
         write!(self.log, " n{code},{param}").unwrap();
     }

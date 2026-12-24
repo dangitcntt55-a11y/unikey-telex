@@ -3,6 +3,7 @@
 //! The hook cannot change what is already in the program. It sends Backspace, then the new
 //! letters. Where the text service works (see link.rs) it leaves the keys to it instead.
 
+use crate::around::MAX_PLAIN;
 use crate::learned::{Learner, Words};
 use crate::vk;
 use ukengine::{Engine, Output};
@@ -185,6 +186,8 @@ pub enum Notice {
     ChatToggled(bool),
     /// Ctrl+Shift+F9: something was typed wrong
     Report,
+    /// Ctrl+Shift+F6, but there is nothing to convert, or it is not possible here
+    NotConverted,
 }
 
 /// What the hook needs from Windows.
@@ -199,6 +202,11 @@ pub trait Env {
     /// changes anything: a refusal (`wanted` is false) also stops the text service.
     fn ask_service(&mut self, e: &KeyEvent, wanted: bool, may_start: bool) -> Service;
     fn notify(&mut self, n: Notice);
+    /// The last `typed` characters before the caret were typed in English mode by mistake: the
+    /// text service puts the marks. None: it takes them away again. False if it cannot.
+    fn convert(&mut self, _typed: Option<usize>) -> bool {
+        false
+    }
     /// The English words that the user has taught.
     fn words(&self) -> Option<&'static Words> {
         None
@@ -216,6 +224,10 @@ pub struct HookCore {
     /// The release of this key must be blocked too
     block_up: u8,
     pending_switch: bool,
+    /// Characters typed in English mode, all together before the caret. The letters are not kept
+    plain: usize,
+    /// They have just been converted
+    converted: bool,
 }
 
 impl Default for HookCore {
@@ -229,6 +241,8 @@ impl Default for HookCore {
             down: [false; 256],
             block_up: 0,
             pending_switch: false,
+            plain: 0,
+            converted: false,
         }
     }
 }
@@ -244,6 +258,48 @@ impl HookCore {
 
     pub fn reset_word(&mut self) {
         self.engine.reset();
+        self.forget_plain();
+    }
+
+    /// The mode of this program.
+    pub fn set_mode(&mut self, vietnamese: bool) {
+        if self.settings.vietnamese != vietnamese {
+            self.settings.vietnamese = vietnamese;
+            self.engine.reset();
+        }
+    }
+
+    fn forget_plain(&mut self) {
+        self.plain = 0;
+        self.converted = false;
+    }
+
+    /// Another key: what was typed in English mode has changed.
+    fn follow_plain(&mut self, e: &KeyEvent) {
+        self.converted = false;
+        self.plain = match e.vk {
+            _ if self.settings.vietnamese || e.ctrl || e.alt || e.win => 0,
+            vk::BACK => self.plain.saturating_sub(1),
+            _ if vk::is_character(e.vk) => (self.plain + 1).min(MAX_PLAIN),
+            _ => 0,
+        };
+    }
+
+    /// Ctrl+Shift+F6
+    fn convert(&mut self, env: &mut dyn Env) {
+        let what = (!self.converted).then_some(self.plain);
+        let done = what != Some(0) && self.app.text_service && env.convert(what);
+        // The user forgot to switch, so this is done in any case
+        let vietnamese = !self.converted;
+        self.converted = vietnamese && done;
+        if self.settings.vietnamese != vietnamese {
+            self.settings.vietnamese = vietnamese;
+            env.notify(Notice::ModeChanged);
+        }
+        self.engine.reset();
+        if !done {
+            env.notify(Notice::NotConverted);
+        }
     }
 
     /// Another program is active, or more is known about this one.
@@ -252,6 +308,7 @@ impl HookCore {
             self.engine.reset();
             self.chat.reset();
             self.pending_switch = false;
+            self.forget_plain();
         }
         self.app = app;
     }
@@ -296,7 +353,11 @@ impl HookCore {
     }
 
     fn type_key(&mut self, e: &KeyEvent, env: &mut dyn Env) -> bool {
-        if !self.settings.vietnamese || vk::is_modifier(e.vk) {
+        if vk::is_modifier(e.vk) {
+            return false;
+        }
+        self.follow_plain(e);
+        if !self.settings.vietnamese {
             return false;
         }
         let late = env.late(e);
@@ -421,6 +482,11 @@ impl HookCore {
                 self.engine.reset();
                 Notice::ChatToggled(open)
             }
+            vk::F6 if !in_game => {
+                self.pending_switch = false;
+                self.convert(env);
+                return true;
+            }
             vk::F8 => Notice::ToggleGame,
             vk::F9 => Notice::Report,
             vk::F5 if !in_game => Notice::ShowPanel,
@@ -431,5 +497,119 @@ impl HookCore {
         }
         env.notify(notice);
         true
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[derive(Default)]
+    struct Fake {
+        asked: Vec<Option<usize>>,
+        refuse: bool,
+        notices: Vec<Notice>,
+    }
+
+    impl Env for Fake {
+        fn translate(&mut self, e: &KeyEvent) -> Char {
+            Char { ascii: e.vk.to_ascii_lowercase(), remapped: false }
+        }
+        fn send(&mut self, _: &Edit) -> bool {
+            true
+        }
+        fn late(&mut self, _: &KeyEvent) -> bool {
+            false
+        }
+        fn ask_service(&mut self, _: &KeyEvent, _: bool, _: bool) -> Service {
+            Service::No
+        }
+        fn notify(&mut self, n: Notice) {
+            self.notices.push(n);
+        }
+        fn convert(&mut self, typed: Option<usize>) -> bool {
+            self.asked.push(typed);
+            !self.refuse
+        }
+    }
+
+    fn press(core: &mut HookCore, env: &mut Fake, vk: u8, ctrl: bool, shift: bool) -> bool {
+        let e = KeyEvent { vk, ctrl, shift, down: true, ..KeyEvent::default() };
+        let blocked = core.on_key(&e, env);
+        assert_eq!(core.on_key(&KeyEvent { down: false, ..e }, env), blocked && vk == vk::F6);
+        blocked
+    }
+
+    fn typed(core: &mut HookCore, env: &mut Fake, keys: &[u8]) {
+        for &k in keys {
+            press(core, env, k, false, false);
+        }
+    }
+
+    fn english() -> HookCore {
+        let mut core = HookCore::default();
+        core.settings.vietnamese = false;
+        core.set_app(App { hwnd: 1, text_service: true, ..App::default() });
+        core
+    }
+
+    #[test]
+    fn convert_and_back() {
+        let (mut core, mut env) = (english(), Fake::default());
+        typed(&mut core, &mut env, b"TIEENGS X");
+        press(&mut core, &mut env, vk::SHIFT, false, true);
+        typed(&mut core, &mut env, &[vk::BACK, 0xBC]);
+        for wanted in [Some(9), None, Some(9)] {
+            assert!(press(&mut core, &mut env, vk::F6, true, true));
+            assert_eq!(env.asked.pop(), Some(wanted));
+            assert_eq!(core.settings.vietnamese, wanted.is_some());
+            assert_eq!(std::mem::take(&mut env.notices), [Notice::ModeChanged]);
+        }
+        // Another letter: there is nothing to take back
+        typed(&mut core, &mut env, b"A");
+        press(&mut core, &mut env, vk::F6, true, true);
+        assert!(env.asked.is_empty() && core.settings.vietnamese);
+        assert_eq!(env.notices, [Notice::NotConverted]);
+    }
+
+    #[test]
+    fn only_what_was_just_typed() {
+        type Step = fn(&mut HookCore, &mut Fake);
+        let steps: [(Step, Option<usize>); 9] = [
+            (|_, _| {}, Some(2)),
+            (|c, e| assert!(!press(c, e, vk::RETURN, false, false)), None),
+            (|c, e| assert!(!press(c, e, 0x25, false, false)), None),
+            (|c, e| assert!(!press(c, e, b'V', true, false)), None),
+            (|c, _| c.reset_word(), None),
+            (|c, _| c.set_app(App { hwnd: 2, text_service: true, ..App::default() }), None),
+            (|c, _| c.set_app(App { text_service: false, ..*c.app() }), None),
+            // The mode of the program is known a little later, or the user has switched
+            (|c, _| c.set_mode(true), Some(2)),
+            (|c, e| typed(c, e, &[vk::BACK; 5]), None),
+        ];
+        for (i, (step, wanted)) in steps.into_iter().enumerate() {
+            let (mut core, mut env) = (english(), Fake::default());
+            typed(&mut core, &mut env, b"AA");
+            step(&mut core, &mut env);
+            press(&mut core, &mut env, vk::F6, true, true);
+            assert_eq!(env.asked, wanted.map(Some).into_iter().collect::<Vec<_>>(), "step {i}");
+            assert!(core.settings.vietnamese, "in any case");
+            assert_eq!(env.notices.contains(&Notice::NotConverted), wanted.is_none());
+        }
+        let (mut core, mut env) = (english(), Fake::default());
+        typed(&mut core, &mut env, &[b'A'; 500]);
+        press(&mut core, &mut env, vk::F6, true, true);
+        assert_eq!(env.asked, [Some(MAX_PLAIN)]);
+    }
+
+    #[test]
+    fn a_program_that_refuses_and_a_game() {
+        let (mut core, mut env) = (english(), Fake { refuse: true, ..Fake::default() });
+        typed(&mut core, &mut env, b"AA");
+        press(&mut core, &mut env, vk::F6, true, true);
+        press(&mut core, &mut env, vk::F6, true, true);
+        assert_eq!(env.asked, [Some(2), Some(2)], "tried again, and nothing to take back");
+        core.set_app(App { is_game: true, ..*core.app() });
+        assert!(!press(&mut core, &mut env, vk::F6, true, true), "the key belongs to the game");
     }
 }

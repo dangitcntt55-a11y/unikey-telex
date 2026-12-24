@@ -34,6 +34,9 @@ const KEEP_SYMS: usize = 32;
 /// Keys remembered for a word. Only somebody who plays with the tone keys reaches this.
 const MAX_RAW: usize = 128;
 
+/// Letters of the longest word that can be continued. The longest syllable has 7: nghiêng.
+pub const LONGEST: usize = 10;
+
 /// What the program must do with the key.
 #[derive(Clone, Copy)]
 pub struct Output {
@@ -95,6 +98,28 @@ impl Default for Engine {
 impl Engine {
     pub fn reset(&mut self) {
         *self = Engine::default();
+    }
+
+    /// Goes on with a word that is already in the program. None if it has other characters.
+    pub fn resume(word: &[u16]) -> Option<Engine> {
+        let mut e = Engine::default();
+        if word.is_empty() || word.len() > LONGEST {
+            return None;
+        }
+        for &c in word {
+            e.syms.push(Sym::read(c)?);
+        }
+        // Without marks it may have been typed like this: "mo", then "re"
+        e.raw_valid = is_plain(&e.syms);
+        for &c in word.iter().filter(|_| e.raw_valid) {
+            e.raw.push(c as u8);
+        }
+        Some(e)
+    }
+
+    /// The last mark was typed twice, and taken away.
+    pub fn undone(&self) -> bool {
+        self.undo != Undo::No
     }
 
     pub fn in_word(&self) -> bool {

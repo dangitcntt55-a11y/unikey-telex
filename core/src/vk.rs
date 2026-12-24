@@ -15,6 +15,7 @@ pub const NUMPAD0: u8 = 0x60;
 pub const NUMPAD9: u8 = 0x69;
 pub const DIVIDE: u8 = 0x6F;
 pub const F5: u8 = 0x74;
+pub const F6: u8 = 0x75;
 pub const F7: u8 = 0x76;
 pub const F8: u8 = 0x77;
 pub const F9: u8 = 0x78;
@@ -51,6 +52,11 @@ pub fn is_alt(vk: u8) -> bool {
 
 pub fn is_modifier(vk: u8) -> bool {
     is_ctrl(vk) || is_shift(vk) || is_alt(vk) || matches!(vk, LWIN | RWIN | CAPITAL | NUMLOCK | SCROLL)
+}
+
+/// Writes a character, on the US keyboard.
+pub fn is_character(vk: u8) -> bool {
+    matches!(vk, SPACE | b'0'..=b'9' | b'A'..=b'Z' | NUMPAD0..=DIVIDE | 0xBA..=0xC0 | 0xDB..=0xDE | 0xE2)
 }
 
 pub fn is_letter(vk: u8) -> bool {

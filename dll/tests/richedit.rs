@@ -398,6 +398,31 @@ impl Bench {
         self.text()
     }
 
+    /// The user clicks in a text, where the | is.
+    fn click_in(&mut self, link: &LinkView, s: &str) {
+        self.clear();
+        let at = s.chars().position(|c| c == '|').unwrap();
+        self.set_text(&s.replace('|', ""));
+        self.message(0xB1, at, at as isize); // EM_SETSEL
+        link.clicks.fetch_add(1, SeqCst);
+    }
+
+    /// What follows a click there.
+    fn clicked(&mut self, link: &LinkView, s: &str, keys: &str) -> String {
+        self.click_in(link, s);
+        self.keys(keys);
+        self.press(0x27);
+        self.text()
+    }
+
+    /// Ctrl+Shift+F6 in the hook.
+    fn command(&self, link: &LinkView, what: i32) -> bool {
+        link.command.store(what, SeqCst);
+        self.offer(link::MARKER, 1 | (link::COMMAND as isize) << 16);
+        pump();
+        link.command.load(SeqCst) == link::DONE
+    }
+
     fn new_edit(&self, style: i32) -> HWND {
         let style = WS_CHILD | WS_VISIBLE | WINDOW_STYLE(style as u32);
         unsafe {
@@ -467,6 +492,13 @@ impl Env for Wire {
         }
     }
     fn notify(&mut self, _: Notice) {}
+    fn convert(&mut self, typed: Option<usize>) -> bool {
+        let ok = self.link.give_command(unsafe { GetCurrentProcessId() }, typed.map_or(link::REVERT, |n| n as i32));
+        if ok {
+            self.queue.push_back(Item::Marker(link::COMMAND));
+        }
+        ok
+    }
     fn words(&self) -> Option<&'static Words> {
         Some(&self.link.words)
     }
@@ -517,6 +549,15 @@ impl Joint {
         }
         e.down = false;
         self.core.on_key(&e, &mut self.wire);
+    }
+
+    /// Ctrl+Shift+F6
+    fn convert(&mut self, b: &mut Bench) {
+        for down in [true, false] {
+            self.core.on_key(&KeyEvent { vk: vk::F6, ctrl: true, shift: true, down, ..KeyEvent::default() }, &mut self.wire);
+        }
+        self.publish();
+        self.read(b, usize::MAX);
     }
 
     /// The program reads `n` items.
@@ -690,6 +731,224 @@ fn alone(b: &mut Bench, owner: i64) {
     eq(b.typed("mua car roi car. "), "mua car roi car. ", "from the file of the user");
     link.words.replace(&[]);
 
+    println!("words that are in the program already");
+    eq(b.clicked(link, "tiêng|", "s"), "tiếng", "a click after the word, and a tone");
+    eq(b.clicked(link, "một tiêng| Việt", "s"), "một tiếng Việt", "in the middle of a text");
+    eq(b.clicked(link, "Tiêng|\nhai", "s"), "Tiếng\nhai", "at the end of a line");
+    eq(b.clicked(link, "duoc|", "dwj"), "được", "several keys");
+    eq(b.clicked(link, "tieng|", "es viet| "), "tiếng viet| ", "and the next word");
+    eq(b.clicked(link, "tiếng|", "z"), "tiêng", "without a tone");
+    eq(b.clicked(link, "hoa|", "f\x08"), "hò", "and Backspace");
+    eq(b.clicked(link, "tiếng|", "s"), "tiếngs", "the same tone again is a letter");
+    eq(b.clicked(link, "ti|êng", "s"), "tisêng", "inside a word");
+    eq(b.clicked(link, "tiêng |", "s"), "tiêng s", "after a space");
+    eq(b.clicked(link, "window|", "s"), "windows", "a word that is not Vietnamese");
+    eq(b.clicked(link, "tiên|", "ge"), "tiênge", "keys that are no marks");
+    eq(b.clicked(link, "test |", "tieesng"), "test tiếng", "a new word");
+    b.click_in(link, "tiêng|");
+    b.message(0xB1, 3, 5);
+    b.keys("s");
+    b.press(0x27);
+    eq(b.text(), "tiês", "a selection is replaced");
+    b.click_in(link, "một tiêng|");
+    b.message(0xB1, 7, 9);
+    b.keys("s");
+    b.press(0x27);
+    eq(b.text(), "một tiês", "a selection in a longer text");
+    b.click_in(link, "một tiêng hai|");
+    b.message(0xB1, 9, 13);
+    b.keys("s");
+    b.press(0x27);
+    eq(b.text(), "một tiêngs", "a selection that begins with a space");
+    b.click_in(link, "aa tiêng ho x|");
+    b.message(0xB1, 8, 13);
+    b.keys("s");
+    b.press(0x27);
+    eq(b.text(), "aa tiêngs", "a selection with words in it");
+    b.clear();
+    b.keys("tieeng 1");
+    b.message(0xB1, 5, 5);
+    b.keys("s");
+    b.press(0x27);
+    eq(b.text(), "tiêngs 1", "the program has moved the caret");
+    b.clear();
+    b.keys("tieeng 1");
+    b.message(0xB1, 5, 5);
+    link.clicks.fetch_add(1, SeqCst);
+    b.keys("s");
+    b.press(0x27);
+    eq(b.text(), "tiếng 1", "the mouse has moved it");
+    b.click_in(link, "tiêng|");
+    b.press_with(b'G', false, true);
+    b.keys("s");
+    b.press(0x27);
+    eq(b.text(), "tiêngs", "a Ctrl shortcut is no letter");
+    b.click_in(link, "hai |");
+    check(!b.offer(vk::BACK, 1), "Backspace is for the program");
+    b.set_text("tiêng");
+    b.message(0xB1, 5, 5);
+    b.keys("s");
+    b.press(0x27);
+    eq(b.text(), "tiêngs", "it shows another text instead");
+    b.click_in(link, "tiêng|");
+    b.keys("s");
+    check(b.composing(), "the old word is being typed");
+    b.keys(" ");
+    check(!b.composing(), "and finished");
+
+    b.clear();
+    b.keys("tieeng ");
+    b.press(vk::BACK);
+    b.keys("s");
+    b.press(0x27);
+    eq(b.text(), "tiếng", "back over the space, then a tone");
+    b.clear();
+    b.keys("tieeng mootj");
+    for _ in 0..3 {
+        b.press(0x25);
+    }
+    b.keys("s");
+    b.press(0x27);
+    eq(b.text(), "tiêng smột", "arrows, but not to the end of a word");
+    b.clear();
+    b.keys("tieeng mootj");
+    for _ in 0..4 {
+        b.press(0x25);
+    }
+    b.keys("s");
+    b.press(0x27);
+    eq(b.text(), "tiếng một", "arrows, to the end of a word");
+
+    // The program did nothing with the key: maybe it only shows an old text
+    b.click_in(link, "tiêng|");
+    b.press(0x23); // End
+    b.keys("s");
+    b.press(0x27);
+    eq(b.text(), "tiêngs", "the caret has not moved");
+    b.click_in(link, "tiêng|");
+    check(!b.offer(b' ', 1), "a space that the program does not show");
+    b.keys("s");
+    b.press(0x27);
+    eq(b.text(), "tiêngs", "it is a new word");
+    eq(b.clicked(link, "tiêng|", "s"), "tiêngs", "nor after a click");
+    b.click_in(link, "tieengs|");
+    check(!b.command(link, 7) && b.text() == "tieengs", "nor converted");
+    b.typed("a b ");
+    eq(b.clicked(link, "tiêng|", "s"), "tiếng", "until the text is right again");
+
+    // Anywhere in a text: only the word before the caret may change
+    let words = ["tiêng", "viêt", "hoa", "đang", "window", "toi", "Nguyên", "quyêt", "a", "x", "123", "được", "test"];
+    let mut state = std::time::SystemTime::UNIX_EPOCH.elapsed().unwrap().as_millis() as u64;
+    let seed = state;
+    let mut rnd = |n: usize| {
+        state = state.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        (state >> 33) as usize % n
+    };
+    let (mut bad, mut changed) = (0, 0);
+    for _ in 0..400 {
+        let text: Vec<u16> = (0..4).map(|_| format!("{}{}", words[rnd(words.len())], [" ", ", ", "\n", " ("][rnd(4)])).collect::<String>().encode_utf16().collect();
+        let ends: Vec<usize> = (1..text.len()).filter(|&i| ukcore::around::in_word(text[i - 1])).collect();
+        let at = ends[rnd(ends.len())];
+        let key = b"sfrxjzdaeow"[rnd(11)];
+        let (before, after) = text.split_at(at);
+        let mut want = before.to_vec();
+        match ukcore::around::resume(before, after.first().copied(), key, true) {
+            Some((n, word)) => {
+                want.truncate(at - n);
+                want.extend_from_slice(word.text());
+                changed += 1;
+            }
+            None => want.extend(if key == b'w' { "ư".encode_utf16().next() } else { Some(key as u16) }),
+        }
+        want.extend_from_slice(after);
+        let string = |t: &[u16]| String::from_utf16_lossy(t);
+        let got = b.clicked(link, &format!("{}|{}", string(before), string(after)), &(key as char).to_string());
+        if got != string(&want) {
+            bad += 1;
+            if bad == 1 {
+                println!("  seed {seed}: {:?} + {} -> {got:?}", format!("{}|{}", string(before), string(after)), key as char);
+            }
+        }
+    }
+    check(bad == 0 && changed > 10, &format!("random places: {bad} texts are wrong, {changed} words were changed"));
+
+    link.state.store(link::ENABLED, SeqCst);
+    b.click_in(link, "tiêng|");
+    b.press(0x23);
+    link.state.store(link::ENABLED | link::VIETNAMESE | link::SPELL_CHECK, SeqCst);
+    b.keys("s");
+    b.press(0x27);
+    eq(b.text(), "tiêngs", "nothing is known about a key in English mode");
+
+    println!("typed in English mode by mistake");
+    let mode = |v: i32| link.state.store(link::ENABLED | link::SPELL_CHECK | v, SeqCst);
+    mode(0);
+    link.words.replace(&[pack(b"test").unwrap()]);
+    let (raw, good) = ("tooi gox test tieengs Vieetj, window ", "tôi gõ test tiếng Việt, window ");
+    for (before, after) in [("", ""), ("đã có ", " và sau"), ("xin ", "\nchào")] {
+        b.click_in(link, &format!("{before}|{after}"));
+        b.keys(raw);
+        check(b.command(link, raw.len() as i32), "converted");
+        eq(b.text(), &format!("{before}{good}{after}"), "the text is converted");
+        check(!b.composing(), "nothing is left open");
+        check(b.command(link, link::REVERT), "taken back");
+        eq(b.text(), &format!("{before}{raw}{after}"), "the old text");
+        check(!b.command(link, link::REVERT), "only once");
+        check(b.command(link, raw.len() as i32), "converted again");
+        eq(b.text(), &format!("{before}{good}{after}"), "the text is converted again");
+    }
+    eq(learned(link).join(" "), "test", "nothing is learned from it");
+    link.words.replace(&[]);
+    b.click_in(link, "|");
+    b.keys("tieengs vie");
+    check(b.command(link, 11), "the last word is not finished");
+    mode(link::VIETNAMESE);
+    b.keys("etj nam");
+    b.press(0x27);
+    eq(b.text(), "tiếng việt nam", "it goes on in Vietnamese");
+    b.click_in(link, "tieengs|");
+    check(b.command(link, 7), "converted before a change");
+    b.set_text("khác hẳn");
+    b.message(0xB1, 8, 8);
+    check(!b.command(link, link::REVERT), "another text is not touched");
+    eq(b.text(), "khác hẳn", "another text");
+    b.click_in(link, "|");
+    mode(0);
+    b.keys("mootj hoaf");
+    check(b.command(link, 10), "the last key was a mark");
+    mode(link::VIETNAMESE);
+    b.keys("s");
+    b.press(0x27);
+    eq(b.text(), "một hóa", "it can be changed");
+    b.click_in(link, "window|");
+    check(!b.command(link, 6), "nothing to convert");
+    b.click_in(link, "tieengs|");
+    b.message(0xB1, 0, 3);
+    check(!b.command(link, 7) && b.text() == "tieengs", "something is selected");
+    b.click_in(link, "tieengs|");
+    link.state.store(0, SeqCst);
+    check(!b.command(link, 7) && b.text() == "tieengs", "UniKeyGame does not want the service");
+    mode(link::VIETNAMESE);
+    b.click_in(link, "tieengs|");
+    unsafe {
+        let ctx: ITfContext = Scoped { real: b.context(), scope: IS_PASSWORD }.into();
+        link.command.store(7, SeqCst);
+        let _ = sink.OnKeyDown(&ctx, WPARAM(link::MARKER as usize), LPARAM(1 | (link::COMMAND as isize) << 16));
+        check(b.text() == "tieengs" && link.command.load(SeqCst) == 7, "a password is not converted");
+        for (scope, wanted) in [(IS_PASSWORD, false), (IS_DEFAULT, true)] {
+            b.click_in(link, "tiêng|");
+            let ctx: ITfContext = Scoped { real: b.context(), scope }.into();
+            let taken = sink.OnKeyDown(&ctx, WPARAM(b'S' as usize), LPARAM(1)).unwrap().as_bool();
+            // The false context cannot do more: the old text stays as it is
+            check(!taken || wanted, &format!("a word in a field with scope {}", scope.0));
+            eq(b.text().replace("s", ""), "tiêng", "text in that field");
+        }
+    }
+    b.clear();
+    b.click_in(link, &format!("{}|", "cacs banj ".repeat(60)));
+    check(b.command(link, 300), "a long text");
+    eq(b.text(), &format!("{}{}", "cacs banj ".repeat(30), "các bạn ".repeat(30)), "300 characters");
+
     // what UniKeyGame says
     link.state.store(link::ENABLED | link::VIETNAMESE, SeqCst);
     eq(b.typed("text "), "tẽt ", "without spelling check");
@@ -743,6 +1002,41 @@ fn together(b: &mut Bench, tip: &ITfTextInputProcessor) {
     eq(j.typed(b, "a text "), "a tẽt ", "without spelling check");
     j.core.settings.spell_check = true;
 
+    // Typed in the wrong mode, seen by both
+    j.core.settings.vietnamese = false;
+    j.typed(b, "");
+    for (keys, want) in [("tieengs vieetj ", "tiếng việt "), ("nam", "tiếng việt nam")] {
+        j.enter(b, keys);
+        if keys.len() > 3 {
+            j.convert(b);
+        }
+        eq(b.text(), want, "converted with Ctrl+Shift+F6");
+    }
+    check(j.core.settings.vietnamese, "and Vietnamese from now on");
+    eq(j.typed(b, "ddax xong "), "đã xong ", "Vietnamese goes on");
+    j.core.settings.vietnamese = false;
+    j.typed(b, "");
+    j.enter(b, "ddax");
+    j.convert(b);
+    j.convert(b);
+    eq(b.text(), "ddax", "pressed twice");
+    check(!j.core.settings.vietnamese, "and English again");
+    j.convert(b);
+    j.enter(b, " xong");
+    eq(b.text(), "đã xong", "three times");
+    j.core.settings.vietnamese = true;
+    // The first letter comes with a hand-over
+    j.service(false);
+    j.typed(b, "ddax ");
+    j.service(true);
+    b.click_in(j.wire.link, "tiêng|");
+    j.enter(b, "s mootj");
+    b.press(0x27);
+    eq(b.text(), "tiếng một", "a tone for an old word, with the hook");
+    j.service(false);
+    eq(j.typed(b, "tieeng \x08s"), "tiếng", "the hook remembers the last word itself");
+    j.service(true);
+
     // The focus goes to a place without text and comes back. TSF never moves the focus on the
     // test desktop: the notifications are sent by hand
     unsafe {
@@ -756,6 +1050,20 @@ fn together(b: &mut Bench, tip: &ITfTextInputProcessor) {
         text.OnSetFocus(&doc, None).unwrap();
         let owner = || j.wire.link.owner.load(SeqCst);
         check(owner() != 0, "text field: claimed");
+        for strange in [false, true] {
+            j.typed(b, "");
+            j.enter(b, "tieeng");
+            if strange {
+                b.press(0x23);
+                check(!b.offer(b' ', 1), "a space that is not shown");
+                j.enter(b, "a\x08");
+            }
+            text.OnSetFocus(&doc, None).unwrap();
+            j.core.reset_word();
+            j.enter(b, "s");
+            b.press(0x27);
+            eq(b.text(), "tiếng", "the focus comes back after a word");
+        }
         thread.OnKillThreadFocus().unwrap();
         check(owner() == 0, "another window is active");
         thread.OnSetThreadFocus().unwrap();

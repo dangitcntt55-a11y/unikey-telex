@@ -121,6 +121,16 @@ impl Learner {
     }
 }
 
+/// For the engine, without learning anything.
+pub struct Known<'a>(pub Option<&'a Words>);
+
+impl Vocabulary for Known<'_> {
+    fn is_english(&mut self, keys: u64) -> bool {
+        self.0.is_some_and(|w| w.is_learned(keys))
+    }
+    fn corrected(&mut self, _: u64) {}
+}
+
 /// For the engine.
 pub struct Teacher<'a> {
     learner: &'a mut Learner,

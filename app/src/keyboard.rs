@@ -4,6 +4,7 @@
 //! whole system while it is working, so it must never wait for the windows, the disk or the
 //! shell. Everything it uses belongs to this thread. The others send it commands.
 
+use crate::prefs::foreground;
 use crate::trace::{kind_of, Item, Trace};
 use std::cell::{Cell, RefCell};
 use std::panic::{catch_unwind, AssertUnwindSafe};
@@ -31,7 +32,7 @@ use windows::Win32::UI::WindowsAndMessaging::*;
 const SENT_BY_UNIKEY: usize = 0x554B4731;
 const WM_COMMANDS: u32 = WM_APP + 1;
 
-/// Sent to the main window. wParam is one of the values below.
+/// Sent to the main window. wParam is one of the values below, lParam is a window or 0.
 pub const WM_NOTICE: u32 = WM_APP + 2;
 pub const MODE_CHANGED: usize = 0;
 /// Same, but not with the keyboard
@@ -46,6 +47,12 @@ pub const NO_ANSWER: usize = 6;
 pub const SERVICE_TYPES: usize = 7;
 pub const HOOK_TYPES: usize = 8;
 pub const REPORTED: usize = 9;
+/// The mode of the program that has become active was set
+pub const MODE_APPLIED: usize = 10;
+/// Ctrl+Shift+F6 cannot work here
+pub const NOT_CONVERTED: usize = 11;
+/// The text service was asked to do it, see `Keyboard::converted`
+pub const CONVERTING: usize = 12;
 
 /// Written by the thread of the hook only.
 static VIETNAMESE: AtomicBool = AtomicBool::new(false);
@@ -56,6 +63,8 @@ pub fn vietnamese() -> bool {
 
 pub enum Command {
     App(App),
+    /// Vietnamese or not, in this window
+    Mode(isize, bool),
     /// `vietnamese` is ignored
     Settings { hook: Settings, service: bool },
     SwitchMode,
@@ -143,6 +152,8 @@ struct WinEnv {
     window: isize,
     link: Option<&'static LinkView>,
     service: bool,
+    /// The active window, and whether it is a game
+    active: isize,
     in_game: bool,
     back_scan: u16,
     timeout: u32,
@@ -221,7 +232,7 @@ impl Env for WinEnv {
         let mut state = [0u8; 256];
         let mut buf = [0u16; 8];
         unsafe {
-            let layout = GetKeyboardLayout(GetWindowThreadProcessId(GetForegroundWindow(), None));
+            let layout = GetKeyboardLayout(GetWindowThreadProcessId(foreground(), None));
             let layout = if layout.is_invalid() { GetKeyboardLayout(0) } else { layout };
             let caps = GetKeyState(vk::CAPITAL as i32) & 1 != 0;
             for (on, keys) in [(e.shift, [vk::SHIFT, vk::LSHIFT]), (e.ctrl, [vk::CONTROL, vk::LCONTROL]), (e.alt, [vk::MENU, vk::RMENU])] {
@@ -270,7 +281,7 @@ impl Env for WinEnv {
 
     fn ask_service(&mut self, e: &KeyEvent, wanted: bool, may_start: bool) -> Service {
         let Some(link) = self.link else { return Service::No };
-        let window = unsafe { GetForegroundWindow() };
+        let window = foreground();
         let troubles = (link.ended_by_program.load(SeqCst), link.failed.load(SeqCst));
         let old = std::mem::replace(&mut self.troubles, troubles);
         if old != troubles {
@@ -303,19 +314,34 @@ impl Env for WinEnv {
         Service::No
     }
 
+    fn convert(&mut self, typed: Option<usize>) -> bool {
+        let Some(link) = self.link.filter(|_| self.service) else { return false };
+        let program = process_of(foreground());
+        let marker = |flags| input(link::MARKER, link::COMMAND, flags);
+        let done = link.give_command(program, typed.map_or(link::REVERT, |n| n as i32))
+            && send(&[marker(Default::default()), marker(KEYEVENTF_KEYUP)]);
+        self.note(Item::Convert { back: typed.is_none(), ok: done });
+        if done {
+            self.post(CONVERTING);
+        }
+        done
+    }
+
     fn notify(&mut self, n: Notice) {
         if n == Notice::Report {
             let text = self.trace.text(unsafe { GetTickCount() });
             *REPORT.lock().unwrap_or_else(|e| e.into_inner()) = text;
         }
-        self.post(match n {
+        let what = match n {
             Notice::Report => REPORTED,
             Notice::ModeChanged => MODE_CHANGED,
+            Notice::NotConverted => NOT_CONVERTED,
             Notice::ShowPanel => SHOW_PANEL,
             Notice::ToggleGame => TOGGLE_GAME,
             Notice::ChatToggled(true) => CHAT_OPENED,
             Notice::ChatToggled(false) => CHAT_CLOSED,
-        });
+        };
+        self.post_about(what, self.active);
     }
 }
 
@@ -326,6 +352,8 @@ struct Hook {
     commands: Receiver<Command>,
     /// The last program identified by the main thread
     current: App,
+    /// The mode of a window that is not active yet
+    mode: Option<(isize, bool)>,
 }
 
 thread_local! {
@@ -344,9 +372,13 @@ impl Hook {
             match c {
                 Command::App(app) => {
                     self.current = app;
-                    if app.hwnd == unsafe { GetForegroundWindow() }.0 as isize {
+                    if app.hwnd == foreground().0 as isize {
                         self.core.set_app(app);
                     }
+                }
+                Command::Mode(window, vietnamese) => {
+                    self.mode = Some((window, vietnamese));
+                    self.apply_mode(foreground().0 as isize);
                 }
                 Command::Settings { hook, service } => {
                     self.core.settings = Settings { vietnamese: self.core.settings.vietnamese, ..hook };
@@ -363,6 +395,16 @@ impl Hook {
         }
         self.publish();
         reinstall
+    }
+
+    fn apply_mode(&mut self, active: isize) {
+        if let Some((_, vietnamese)) = self.mode.take_if(|m| m.0 == active) {
+            if vietnamese != self.core.settings.vietnamese {
+                self.core.set_mode(vietnamese);
+                self.publish();
+                self.env.post(MODE_APPLIED);
+            }
+        }
     }
 
     /// The text service must know the settings before it receives the key.
@@ -384,15 +426,20 @@ impl Hook {
         self.commands();
         if CLICKED.take() {
             self.core.reset_word();
+            if let Some(l) = self.env.link {
+                l.clicks.fetch_add(1, SeqCst);
+            }
             self.env.note(Item::Click);
         }
-        let window = unsafe { GetForegroundWindow() }.0 as isize;
+        let window = foreground().0 as isize;
         if window != self.core.app().hwnd {
             // the main thread may not have identified this window yet
             let app = if window == self.current.hwnd { self.current } else { App { hwnd: window, ..App::default() } };
             self.core.set_app(app);
             self.env.note(Item::Window { is_game: app.is_game, pace: app.pace, service: app.text_service });
         }
+        self.apply_mode(window);
+        self.env.active = window;
         self.env.in_game = self.core.app().is_game;
         let pressed = |key: u8| unsafe { GetAsyncKeyState(key as i32) < 0 };
         let e = KeyEvent {
@@ -531,6 +578,7 @@ impl Keyboard {
             window: window.0 as isize,
             link,
             service,
+            active: 0,
             in_game: false,
             back_scan: unsafe { MapVirtualKeyW(vk::BACK as u32, MAPVK_VK_TO_VSC) } as u16,
             timeout: hook_timeout(),
@@ -541,7 +589,7 @@ impl Keyboard {
         let (commands, receiver) = channel();
         let mut core = HookCore::default();
         core.settings = settings;
-        let hook = Hook { core, env, commands: receiver, current: App::default() };
+        let hook = Hook { core, env, commands: receiver, current: App::default(), mode: None };
         let (ready, answer) = channel();
         let thread = std::thread::Builder::new().spawn(move || run(hook, ready)).ok()?;
         let id = answer.recv_timeout(Duration::from_secs(5)).ok()??;
@@ -554,6 +602,11 @@ impl Keyboard {
 
     pub fn words(&self) -> Option<&'static Words> {
         self.link.map(|l| &l.words)
+    }
+
+    /// Has the text service done what Ctrl+Shift+F6 asked? If not it must not do it any more.
+    pub fn converted(&self) -> bool {
+        self.link.is_some_and(|l| l.command.swap(link::DONE, SeqCst) == link::DONE)
     }
 
     pub fn tell(&self, c: Command) {
@@ -613,7 +666,7 @@ mod tests {
         let env = test_env();
         // The window that is really active while the test runs
         let app = App { hwnd: unsafe { GetForegroundWindow() }.0 as isize, ..app };
-        HOOK.set(Some(Hook { core: HookCore::default(), env, commands, current: App::default() }));
+        HOOK.set(Some(Hook { core: HookCore::default(), env, commands, current: App::default(), mode: None }));
         tell.send(Command::App(app)).unwrap();
         tell
     }
@@ -623,6 +676,7 @@ mod tests {
             window: 0,
             link: None,
             service: false,
+            active: 0,
             in_game: false,
             back_scan: 14,
             timeout: 300,
@@ -709,6 +763,16 @@ mod tests {
         let hook = Settings { spell_check: false, vietnamese: false, ..Settings::default() };
         tell.send(Command::Settings { hook, service: false }).unwrap();
         assert_eq!(typed(" text "), " tẽt ", "the settings of the window do not change the mode");
+        // the mode of a window waits until it is active
+        let hook = Settings::default();
+        tell.send(Command::Settings { hook, service: false }).unwrap();
+        let active = unsafe { GetForegroundWindow() }.0 as isize;
+        tell.send(Command::Mode(active + 1, false)).unwrap();
+        assert_eq!(typed(" as"), " á");
+        tell.send(Command::Mode(active, false)).unwrap();
+        assert_eq!(typed(" as"), " as");
+        tell.send(Command::Mode(active, true)).unwrap();
+        assert_eq!(typed(" as"), " á");
         // playing, and chatting
         let app = App { is_game: true, ..App { chat_keys: [b'Y', 0, 0, 0, 0, 0, 0, 0], ..App::default() } };
         let _tell = start(app);

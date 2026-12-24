@@ -20,11 +20,12 @@ pub const GAME_LIST: usize = 105;
 pub const SERVICE: usize = 106;
 pub const AUTO_START: usize = 107;
 pub const DEFAULTS: usize = 108;
+pub const PER_PROGRAM: usize = 109;
 
 const CLASS: PCWSTR = w!("UniKeyGame Panel");
 const TITLE: PCWSTR = w!("UniKey Telex");
 const WIDTH: i32 = 330;
-const HEIGHT: i32 = 218;
+const HEIGHT: i32 = 246;
 
 pub struct Panel {
     window: Cell<HWND>,
@@ -111,9 +112,10 @@ impl Panel {
             add(button, "Chế độ game", check, GAME, [16, 74, 180, 20]);
             add(button, "Danh sách...", tab, GAME_LIST, [222, 71, 92, 26]);
             add(button, "Dùng TSF chống double chữ (trừ game)", check, SERVICE, [16, 102, 298, 20]);
-            add(button, "Chạy cùng Windows", check, AUTO_START, [16, 130, 298, 20]);
-            add(button, "Mặc định", tab, DEFAULTS, [122, 174, 92, 28]);
-            add(button, "Đóng", tab | BS_DEFPUSHBUTTON, CLOSE, [222, 174, 92, 28]);
+            add(button, "Nhớ chế độ Việt – Anh theo từng chương trình", check, PER_PROGRAM, [16, 130, 298, 20]);
+            add(button, "Chạy cùng Windows", check, AUTO_START, [16, 158, 298, 20]);
+            add(button, "Mặc định", tab, DEFAULTS, [122, 202, 92, 28]);
+            add(button, "Đóng", tab | BS_DEFPUSHBUTTON, CLOSE, [222, 202, 92, 28]);
             self.window.set(window);
         }
         Ok(())
@@ -153,6 +155,7 @@ impl Panel {
         self.check(SPELL, p.hook.spell_check);
         self.check(GAME, p.hook.game_mode);
         self.check(SERVICE, p.service);
+        self.check(PER_PROGRAM, p.per_program);
         self.check(AUTO_START, auto_start);
     }
 
@@ -164,7 +167,7 @@ impl Panel {
             game_mode: self.checked(GAME),
             switch_key: if self.checked(ALT_Z) { SwitchKey::AltZ } else { SwitchKey::CtrlShift },
         };
-        (Prefs { hook, service: self.checked(SERVICE) }, self.checked(AUTO_START))
+        (Prefs { hook, service: self.checked(SERVICE), per_program: self.checked(PER_PROGRAM) }, self.checked(AUTO_START))
     }
 }
 

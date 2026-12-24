@@ -32,6 +32,30 @@ impl Sym {
         Sym { base: c.to_ascii_lowercase(), upper: c.is_ascii_uppercase(), ..Sym::default() }
     }
 
+    /// The opposite of `to_utf16`. None: not a letter of Vietnamese or English.
+    pub fn read(c: u16) -> Option<Sym> {
+        if let Some(s) = u8::try_from(c).ok().filter(u8::is_ascii_alphabetic) {
+            return Some(Sym::typed(s));
+        }
+        let c = char::from_u32(c as u32)?;
+        let lower = c.to_lowercase().next()?;
+        let upper = lower != c;
+        if lower == 'đ' {
+            return Some(Sym { base: b'd', mark: Mark::Dbar, tone: 0, upper });
+        }
+        let (code, tone) = VOWELS.iter().find_map(|v| Some((v.0, v.1.iter().position(|&x| x == lower)?)))?;
+        let (base, mark) = match code {
+            b'A' => (b'a', Mark::Circumflex),
+            b'W' => (b'a', Mark::Breve),
+            b'E' => (b'e', Mark::Circumflex),
+            b'O' => (b'o', Mark::Circumflex),
+            b'P' => (b'o', Mark::Horn),
+            b'U' => (b'u', Mark::Horn),
+            base => (base, Mark::None),
+        };
+        Some(Sym { base, mark, tone: tone as u8, upper })
+    }
+
     pub fn is_letter(&self) -> bool {
         self.base.is_ascii_lowercase()
     }

@@ -35,6 +35,8 @@ DLL Rust có mã định danh (GUID) khác DLL C++, vì DLL cũ có thể còn n
 | Lớp gửi phím của hook, với phím giả | cuối `app/src/keyboard.rs` |
 | Bộ xử lý Telex, 442 từ tiếng Anh, mọi âm tiết trong danh sách | `engine/src/tests.rs` |
 | Nhớ từ tiếng Anh, file danh sách | cuối `core/src/learned.rs` và `app/src/words.rs` |
+| Sửa từ đã gõ, đổi đoạn gõ quên bật tiếng Việt | `core/src/around.rs`, cuối `core/src/hook.rs`, và `dll/tests/richedit.rs` với TSF thật |
+| Nhớ chế độ theo chương trình | cuối `core/src/modes.rs` |
 
 Chạy tất cả: `build.bat test`.
 
@@ -52,7 +54,7 @@ Chạy tất cả: `build.bat test`.
 
 # Kế hoạch phát triển (24/12/2026)
 
-Giai đoạn 1 và 2 đã được duyệt và làm xong phần mã. Giai đoạn 3 trở đi chờ duyệt.
+Giai đoạn 1, 2 và 3 đã được duyệt và làm xong phần mã. Giai đoạn 4 chờ duyệt.
 
 Hướng đi: **bộ gõ Telex nhẹ, không bao giờ gõ sai, không cần chỉnh gì.** Mỗi việc mới phải giảm lỗi hoặc giảm thao tác. Không thêm nút nếu chương trình tự làm được.
 
@@ -110,7 +112,7 @@ Cách làm:
 
 Nguồn đối chiếu: từ điển chính tả của LibreOffice, danh sách từ Viet74K, bảng tần suất từ phụ đề FrequencyWords.
 
-Sửa cùng đợt: TSF đã cài và đang bật nhưng không chương trình nào dùng. UniKey ghi là đã chọn bàn phím TSF cả khi Windows từ chối hoặc bỏ chọn ngay sau đó, rồi không thử lại. Giờ nó kiểm tra lại mỗi lần chuyển chương trình. Chưa xác nhận trên máy thật.
+Sửa cùng đợt: TSF đã cài và đang bật nhưng không chương trình nào dùng. UniKey ghi là đã chọn bàn phím TSF cả khi Windows từ chối hoặc bỏ chọn ngay sau đó, rồi không thử lại. Giờ nó kiểm tra lại mỗi lần chuyển chương trình. Người dùng xác nhận Brave đã gõ bằng TSF (24/12/2026).
 
 ## Giai đoạn 3: những thứ chỉ TSF mới làm được
 
@@ -119,6 +121,26 @@ Sửa cùng đợt: TSF đã cài và đang bật nhưng không chương trình 
 3. Nhớ chế độ Việt/Anh theo từng chương trình.
 
 Chương trình không cho đọc chữ quanh con trỏ thì mục 1 và 2 không hoạt động ở đó. Phải thử từng chương trình trước khi làm chính thức.
+
+Đã làm ở bản 4.3.0:
+
+| Việc | Cách làm |
+|---|---|
+| Sửa dấu | DLL đọc tối đa 11 ký tự trước con trỏ, chỉ khi bắt đầu một từ bằng phím dấu. Chỉ nhận từ đó nếu phím thật sự đổi được dấu, sau con trỏ không có chữ, không phải ô mật khẩu, không có vùng chọn |
+| Đổi đoạn vừa gõ | Ctrl+Shift+F6. Hook chỉ đếm số ký tự, không giữ chữ. DLL đọc đúng số đó trong chương trình rồi thay |
+| Nhớ chế độ | Registry `Software\PkLong\UniKeyGame\Modes`: tên chương trình và 0 hoặc 1. Có ô tắt trong bảng cài đặt |
+
+Chỗ dễ sai nhất: chữ mà chương trình đưa cho TSF có thể đến trễ, hoặc không phải chữ trên màn hình (cửa sổ dòng lệnh trong VS Code). Vì vậy DLL so chữ đọc được với phím vừa bấm: vừa gõ dấu cách mà trước con trỏ vẫn là chữ, hoặc vừa xoá mà chữ không đổi, thì không sửa từ cũ.
+
+Đã thử tự động với TSF thật trong ô RichEdit. **Chưa gõ thử ở chương trình thật nào**, còn phải thử:
+
+| Chương trình | Sửa dấu | Ctrl+Shift+F6 |
+|---|---|---|
+| Brave: ô nhập, thanh địa chỉ | chưa | chưa |
+| Discord | chưa | chưa |
+| VS Code: file, cửa sổ dòng lệnh (không được mất chữ) | chưa | chưa |
+| ONLYOFFICE, Google Docs | chưa | chưa |
+| Notepad, Word | chưa | chưa |
 
 ## Giai đoạn 4: chỉ làm khi cần
 

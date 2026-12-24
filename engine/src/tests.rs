@@ -170,8 +170,42 @@ fn backspace_forgets_one_character() {
     assert_eq!(typed("offer\x08 toans\x08 tex\x08ext "), "ofe toá tẽt ");
 }
 
+const VOWEL_LETTERS: &str = "áàảãạâấầẩẫậăắằẳẵặéèẻẽẹêếềểễệíìỉĩịóòỏõọôốồổỗộơớờởỡợúùủũụưứừửữựýỳỷỹỵ";
+
+/// The caret is put back after a word, or the word is there already.
+#[test]
+fn a_word_in_the_program() {
+    let go_on = |word: &str, keys: &str| {
+        let mut text: Vec<u16> = word.encode_utf16().collect();
+        let mut e = Engine::resume(&text)?;
+        for c in keys.bytes() {
+            let out = e.key(c, true, &mut ());
+            text.truncate(text.len() - out.backs);
+            text.extend_from_slice(&out.text);
+            if !out.handled || out.resend {
+                text.push(c as u16);
+            }
+        }
+        Some(String::from_utf16(&text).unwrap())
+    };
+    for (word, keys, want) in [
+        ("tiêng", "s ", "tiếng "), ("TIÊNG", "s", "TIẾNG"), ("dang", "d", "đang"), ("Nguyên", "x ", "Nguyễn "),
+        ("tiên", "gs", "tiếng"), ("mo", "re ", "more "), ("tiếng", "f", "tiềng"), ("nguoi", "wf", "người"),
+        ("đương", "f", "đường"), ("tiếng", "s", "tiêngs"), ("tiếng", "z", "tiêng"),
+    ] {
+        assert_eq!(go_on(word, keys).as_deref(), Some(want), "{word} {keys}");
+    }
+    assert!(go_on("ab1", "s").is_none() && go_on("", "s").is_none() && go_on("abcdefghijk", "s").is_none());
+}
+
 #[test]
 fn capitals_are_single_characters() {
+    for s in "aZđĐ".encode_utf16().chain(VOWEL_LETTERS.encode_utf16()) {
+        assert_eq!(Sym::read(s).unwrap().to_utf16(), s);
+        let up = char::from_u32(s as u32).unwrap().to_uppercase().next().unwrap() as u16;
+        assert_eq!(Sym::read(up).unwrap().to_utf16(), up);
+    }
+    assert!("1 .ñçßдı_".encode_utf16().all(|c| Sym::read(c).is_none()));
     for base in *b"aeiouyd" {
         for mark in [Mark::None, Mark::Circumflex, Mark::Horn, Mark::Breve, Mark::Dbar] {
             for tone in 0..6 {

@@ -12,6 +12,7 @@
 
 #![deny(unsafe_code)]
 
+pub mod around;
 pub mod composer;
 pub mod games;
 pub mod hook;
@@ -19,6 +20,7 @@ pub mod learned;
 pub mod link;
 #[allow(unsafe_code)]
 pub mod mapping;
+pub mod modes;
 pub mod vk;
 
 /// Names of the text service in Windows: its class, and its entry in the list of keyboards.

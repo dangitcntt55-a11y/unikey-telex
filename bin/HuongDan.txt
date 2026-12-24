@@ -1,4 +1,4 @@
-﻿UNIKEY TELEX 4.2 - HƯỚNG DẪN SỬ DỤNG
+﻿UNIKEY TELEX 4.3 - HƯỚNG DẪN SỬ DỤNG
 
 Bộ gõ tiếng Việt chỉ dùng kiểu gõ Telex và bảng mã Unicode.
 Đây là bản viết lại (năm 2026) từ mã nguồn mở UniKey 3.62 của tác giả Phạm Kim Long,
@@ -15,6 +15,10 @@ giấy phép GNU GPL. Đây không phải bản phát hành chính thức của 
 - Đóng rồi mở lại các chương trình đang mở (trình duyệt, Discord, ONLYOFFICE...).
 - Chuyển Việt/Anh: Ctrl+Shift (hoặc Alt+Z), hay bấm vào biểu tượng ở góc màn hình.
 - Mở bảng cài đặt: bấm đúp vào biểu tượng, hoặc chạy UniKeyGame.exe lần nữa.
+- UniKey nhớ chế độ Việt/Anh của từng chương trình: tắt tiếng Việt trong VS Code thì lần sau
+  vào VS Code vẫn là tiếng Anh, còn trình duyệt vẫn là tiếng Việt. Chương trình bạn chưa đổi
+  bao giờ thì dùng tiếng Việt. Không thích thì bỏ chọn ô "Nhớ chế độ Việt – Anh theo từng
+  chương trình". Nút "Mặc định" xoá những gì đã nhớ.
 
 
 2. TSF: GÕ KHÔNG BỊ DOUBLE CHỮ
@@ -68,6 +72,7 @@ Sửa danh sách game: bảng cài đặt -> "Danh sách...". Mỗi dòng một 
 4. PHÍM TẮT
 
   Ctrl+Shift+F5   mở bảng cài đặt (ngoài game)
+  Ctrl+Shift+F6   thêm dấu cho đoạn vừa gõ quên bật tiếng Việt (ngoài game), xem mục 5
   Ctrl+Shift+F7   trong game: bật hoặc tắt gõ dấu cho khung chat bằng tay
   Ctrl+Shift+F8   đánh dấu chương trình này là game, hoặc bỏ đánh dấu
   Ctrl+Shift+F9   ghi lại lỗi gõ vừa xảy ra
@@ -81,6 +86,19 @@ Sửa danh sách game: bảng cài đặt -> "Danh sách...". Mỗi dòng một 
 - Gõ dấu ở đâu trong từ cũng được: "toans", "tosan" và "toasn" đều ra "toán".
 - Gõ phím dấu hai lần để bỏ dấu: "ass" ra "as".
 
+Sửa từ đã gõ xong: đưa con trỏ về ngay sau chữ cuối của từ rồi bấm phím dấu. Ví dụ "tiêng",
+bấm s ra "tiếng". Muốn gõ thêm đúng chữ s ở đó thì bấm s hai lần.
+
+Quên bật tiếng Việt: bấm Ctrl+Shift+F6. "tieengs vieetj" thành "tiếng việt", và UniKey chuyển
+sang tiếng Việt để gõ tiếp. Bấm lần nữa để đổi lại như cũ.
+- Chỉ đổi phần vừa gõ liền một mạch, tối đa 300 ký tự. Bấm chuột, phím mũi tên, Enter hay Tab
+  thì phần trước đó không được đổi nữa.
+- Nghe tiếng báo lỗi: không có gì để đổi, hoặc chương trình đó không cho đổi.
+
+Hai việc trên cần TSF, nên không dùng được ở chương trình gõ kiểu cũ và trong game. Có chương
+trình gõ được bằng TSF nhưng không cho đọc chữ quanh con trỏ (như cửa sổ dòng lệnh); ở đó phím
+dấu vẫn gõ ra chữ như trước.
+
 Gõ lẫn tiếng Anh, khi "Kiểm tra chính tả" đang bật:
 - Khi bạn gõ xong một từ (dấu cách, Enter, dấu chấm...), từ nào không phải tiếng Việt sẽ trở
   lại đúng như đã gõ: "window", "error", "password", "keep", "more".
@@ -91,7 +109,8 @@ Gõ lẫn tiếng Anh, khi "Kiểm tra chính tả" đang bật:
 - Cần chữ Việt của một từ đã nhớ, như bánh "tét": xoá từ đó rồi gõ lại y như vậy, hoặc đặt
   phím dấu ở chỗ khác ("tets").
 - Xem, thêm, xoá từ: chuột phải vào biểu tượng, chọn "Từ tiếng Anh đã nhớ...". Danh sách chỉ
-  nằm trên máy này. Ngoài các từ đó, UniKey không lưu chữ bạn gõ.
+  nằm trên máy này. Ngoài các từ đó, UniKey không lưu chữ bạn gõ. Tên các chương trình đã đổi
+  chế độ Việt/Anh cũng chỉ lưu trên máy này.
 
 
 6. NẾU GẶP TRỤC TRẶC
