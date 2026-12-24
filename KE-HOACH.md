@@ -1,0 +1,98 @@
+# Kế hoạch và tình trạng bộ gõ
+
+Mục tiêu, theo thứ tự ưu tiên:
+
+1. Không double chữ, không mất chữ.
+2. Không cản trở game, vẫn chat được có dấu.
+3. Không treo, không mất bộ gõ sau khi máy ngủ.
+4. Mã dễ sửa, có kiểm thử tự động cho mọi lỗi từng gặp.
+
+## Đã quyết định
+
+- Chỉ giữ Telex và Unicode. Bỏ VNI, VIQR, các bảng mã khác, gõ tắt, công cụ chuyển mã, tuỳ chọn kiểu đặt dấu.
+- Toàn bộ viết bằng Rust.
+- Chống double: dùng TSF ở mọi chương trình, trừ game.
+- Mã C++ đã xoá ngày 24/12/2026, sau khi người dùng gõ thử bản Rust và xác nhận ổn. Bản sao: `Uk362-cpp-truoc-khi-chuyen-rust.zip` ở thư mục Downloads.
+
+## Chống double chữ
+
+| Nơi gõ | Cách làm |
+|---|---|
+| Chương trình thường | TSF thay thẳng chữ trong chương trình, không có phím xoá |
+| Chương trình không nhận TSF (32-bit, ứng dụng Store) | Kiểu cũ. Trình duyệt và ứng dụng Electron: gửi phím xoá, chờ 6 ms rồi mới gửi chữ |
+| Khung chat trong game | Kiểu cũ, chờ 15 ms. Thêm chữ `cham` trong `ukgame.txt` thì mỗi phím xoá được giữ 20 ms |
+
+Hook và TSF không bao giờ cùng gõ một từ: `core/src/link.rs` mô tả cách chia phím. TSF không làm gì nếu UniKeyGame không chạy.
+
+DLL Rust có mã định danh (GUID) khác DLL C++, vì DLL cũ có thể còn nằm trong chương trình đang mở và tự gõ.
+
+## Kiểm thử
+
+| Kiểm thử | Cách chạy |
+|---|---|
+| So với bản ghi của bản C++: hook, khung chat, chia phím với TSF, nhận biết game | `core/tests/replay.rs` |
+| TSF thật của Windows trong ô RichEdit, chuyển qua lại với hook lúc ngẫu nhiên | `dll/tests/richedit.rs` |
+| Lớp gửi phím của hook, với phím giả | cuối `app/src/keyboard.rs` |
+| Bộ xử lý Telex | `engine/src/tests.rs` |
+
+Chạy tất cả: `build.bat test`.
+
+## Gõ thật
+
+- Người dùng đã gõ thử bản Rust và báo ổn (24/12/2026), chưa ghi lại từng chương trình đã thử.
+- VS Code: khi gõ bằng TSF, gợi ý lệnh có thể chỉ hiện sau khi gõ xong từ.
+
+## Việc còn lại
+
+1. Sửa lỗi phát hiện được khi dùng hằng ngày.
+2. Nếu cần: DLL 32-bit cho chương trình 32-bit, chữ ký số.
+
+---
+
+# Đề xuất phát triển (24/12/2026, chờ duyệt)
+
+Hướng đi: **bộ gõ Telex nhẹ, không bao giờ gõ sai, không cần chỉnh gì.** Mỗi việc mới phải giảm lỗi hoặc giảm thao tác. Không thêm nút nếu chương trình tự làm được.
+
+## Số đo làm căn cứ
+
+| Đo | Kết quả |
+|---|---|
+| Bộ nhớ riêng | 5,2 MB |
+| CPU khi không gõ | 0,23 giây trong 20 giây, khoảng 1% của một nhân. Nghi do quét danh sách chương trình mỗi 2 giây để tìm game |
+| Từ tiếng Anh hay dùng bị gõ sai khi đang bật tiếng Việt | 103 trong 442 từ thử |
+| TSF trên máy đang dùng | Cài đặt ghi là bật, nhưng Windows không còn TSF. UniKey không báo gì |
+
+## Giai đoạn 1: chắc chắn hết double
+
+1. TSF tự kiểm tra: mất hoặc hỏng thì báo và đề nghị cài lại. Hiện chương trình chỉ kiểm tra lúc khởi động.
+2. Cho biết chương trình đang mở được gõ bằng TSF hay kiểu cũ, ngay ở biểu tượng UniKey.
+3. Phím ghi lỗi: khi gặp double, bấm một phím để lưu tên chương trình và các thao tác gửi đi trong vài giây gần nhất. Không lưu chữ đã gõ, chỉ lưu trên máy.
+4. Chỉ xem chương trình mới mở thay vì quét lại tất cả.
+5. Đưa mã nguồn vào git, để mỗi lần sửa đều quay lại được.
+
+Xong khi: Brave, Discord, VS Code, ONLYOFFICE đều thấy gõ bằng TSF; dùng một tuần không double; CPU khi không gõ dưới 0,1% của một nhân.
+
+## Giai đoạn 2: gõ lẫn tiếng Anh không cần chuyển chế độ
+
+1. Từ có chữ đôi bị mất chữ (`error` ra `eror`, `password` ra `pasword`, `office` ra `ofice`): trả lại đúng phím đã gõ khi kết quả không phải tiếng Việt. Nhóm này là 22 trong 103 từ.
+2. Danh sách âm tiết tiếng Việt có thật, để không tạo ra những chữ như `mỏe` (more), `dóe` (does), `kêp` (keep).
+3. Từ trùng với tiếng Việt thật (`test` ra `tét`, `car` ra `cả`): không đoán. Nếu người dùng nhiều lần sửa lại cùng một từ thì nhớ từ đó, chỉ lưu trên máy.
+
+Xong khi: không từ tiếng Việt nào trong bộ kiểm thử bị ảnh hưởng, và số từ tiếng Anh sai giảm ít nhất một nửa.
+
+## Giai đoạn 3: những thứ chỉ TSF mới làm được
+
+1. Sửa dấu ở từ đã gõ xong: đưa con trỏ về cuối từ `tiêng`, bấm `s` ra `tiếng`.
+2. Quên bật tiếng Việt: bấm một phím để đổi `tieengs vieetj` thành `tiếng việt`, bấm lần nữa để đổi lại.
+3. Nhớ chế độ Việt/Anh theo từng chương trình.
+
+Chương trình không cho đọc chữ quanh con trỏ thì mục 1 và 2 không hoạt động ở đó. Phải thử từng chương trình trước khi làm chính thức.
+
+## Giai đoạn 4: chỉ làm khi cần
+
+- Khung soạn chat riêng cho game chặn chữ do bộ gõ gửi vào. Có rủi ro với hệ thống chống gian lận, phải tìm hiểu quy định từng game trước.
+- DLL 32-bit, chữ ký số, bộ cài đặt: khi chia sẻ cho người khác dùng.
+
+## Không nên làm
+
+VNI, VIQR, bảng mã khác, gõ tắt, giao diện nhiều kiểu, đoán từ bằng AI, đồng bộ qua mạng. Chúng làm chương trình nặng, rối, hoặc gửi chữ người dùng gõ ra ngoài.

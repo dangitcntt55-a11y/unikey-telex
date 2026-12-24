@@ -1,0 +1,21 @@
+[package]
+name = "ukcore"
+version = "4.0.0"
+edition = "2021"
+license = "GPL-2.0-or-later"
+description = "UniKey: decides what to do with each key. Used by the program and by its text service"
+
+[dependencies]
+ukengine = { path = "../engine" }
+
+# Only for opening the shared memory, see src/mapping.rs
+[dependencies.windows]
+version = "0.62.2"
+features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_System_Memory",
+    "Win32_System_StationsAndDesktops",
+    "Win32_System_Threading",
+]

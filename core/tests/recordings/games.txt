@@ -1,0 +1,2029 @@
+I	c:\x\league of legends.exe	league of legends.exe	UnityWndClass	0	foo.exe=;foo.exe=54;	1	0d	0	1
+I	c:\x\league of legends.exe	league of legends.exe	UnityWndClass	7		1	0d	0	1
+I	c:\x\league of legends.exe	league of legends.exe	Valve001	4	tên game.exe=5955bf;foo.exe=0d09c03541424344;	1	0d	0	1
+I	c:\x\league of legends.exe	league of legends.exe	RiotWindowClass	6	tên game.exe=5955bf;tên game.exe=5955bf;	1	0d	0	1
+I	c:\x\league of legends.exe	league of legends.exe	grcWindow	0	tên game.exe=5955bf;	1	0d	0	1
+I	c:\x\league of legends.exe	league of legends.exe	CryENGINE	1	foo.exe=54;foo.exe=55;	1	0d	0	1
+I	c:\x\league of legends.exe	league of legends.exe	SDL_app	0	foo.exe=55;	1	0d	0	1
+I	c:\x\league of legends.exe	league of legends.exe	GLFW30	1	foo.exe=55;	1	0d	0	1
+I	c:\x\league of legends.exe	league of legends.exe	SunAwtFrame	2	foo.exe=55;!cs2.exe=;	1	0d	0	1
+I	c:\x\league of legends.exe	league of legends.exe	Notepad	0	foo.exe=54;!cs2.exe=;	1	0d	0	1
+I	c:\x\league of legends.exe	league of legends.exe		2	foo.exe=;	1	0d	0	1
+I	d:\steamapps\common\foo\league of legends.exe	league of legends.exe	UnrealWindow	4	foo.exe=;	1	0d	0	1
+I	d:\steamapps\common\foo\league of legends.exe	league of legends.exe	UnityWndClass	1	foo.exe=54;	1	0d	0	1
+I	d:\steamapps\common\foo\league of legends.exe	league of legends.exe	Valve001	3		1	0d	0	1
+I	d:\steamapps\common\foo\league of legends.exe	league of legends.exe	RiotWindowClass	5	!cs2.exe=;	1	0d	0	1
+I	d:\steamapps\common\foo\league of legends.exe	league of legends.exe	LWJGL	2	foo.exe=55;	1	0d	0	1
+I	d:\steamapps\common\foo\league of legends.exe	league of legends.exe	grcWindow	1		1	0d	0	1
+I	d:\steamapps\common\foo\league of legends.exe	league of legends.exe	CryENGINE	0		1	0d	0	1
+I	d:\steamapps\common\foo\league of legends.exe	league of legends.exe	SDL_app	0	tên game.exe=5955bf;	1	0d	0	1
+I	d:\steamapps\common\foo\league of legends.exe	league of legends.exe	SDL_app	7		1	0d	0	1
+I	d:\steamapps\common\foo\league of legends.exe	league of legends.exe	SunAwtFrame	1	!foo.exe=54;	1	0d	0	1
+I	d:\steamapps\common\foo\league of legends.exe	league of legends.exe	Notepad	2		1	0d	0	1
+I	d:\steamapps\common\foo\league of legends.exe	league of legends.exe		4	foo.exe=;	1	0d	0	1
+I	c:\xboxgames\a\league of legends.exe	league of legends.exe	UnrealWindow	7	foo.exe=54;!cs2.exe=;	1	0d	0	1
+I	c:\xboxgames\a\league of legends.exe	league of legends.exe	UnityWndClass	6	foo.exe=55;	1	0d	0	1
+I	c:\xboxgames\a\league of legends.exe	league of legends.exe	Valve001	5		1	0d	0	1
+I	c:\xboxgames\a\league of legends.exe	league of legends.exe	RiotWindowClass	5	foo.exe=54;foo.exe=;	1	0d	0	1
+I	c:\xboxgames\a\league of legends.exe	league of legends.exe	LWJGL	3	foo.exe=55;foo.exe=;	1	0d	0	1
+I	c:\xboxgames\a\league of legends.exe	league of legends.exe	grcWindow	4		1	0d	0	1
+I	c:\xboxgames\a\league of legends.exe	league of legends.exe	CryENGINE	6		1	0d	0	1
+I	c:\xboxgames\a\league of legends.exe	league of legends.exe	SDL_app	4	!foo.exe=54;	1	0d	0	1
+I	c:\xboxgames\a\league of legends.exe	league of legends.exe	GLFW30	5	!foo.exe=54;!foo.exe=54;	1	0d	0	1
+I	c:\xboxgames\a\league of legends.exe	league of legends.exe	SunAwtFrame	5		1	0d	0	1
+I	c:\xboxgames\a\league of legends.exe	league of legends.exe	Notepad	6		1	0d	0	1
+I	c:\xboxgames\a\league of legends.exe	league of legends.exe		3	!cs2.exe=;	1	0d	0	1
+I	c:\epic games\league of legends.exe	league of legends.exe	UnrealWindow	5	foo.exe=55;	1	0d	0	1
+I	c:\epic games\league of legends.exe	league of legends.exe	UnityWndClass	5	!cs2.exe=;	1	0d	0	1
+I	c:\epic games\league of legends.exe	league of legends.exe	Valve001	4		1	0d	0	1
+I	c:\epic games\league of legends.exe	league of legends.exe	RiotWindowClass	6		1	0d	0	1
+I	c:\epic games\league of legends.exe	league of legends.exe	LWJGL	4	!foo.exe=54;!foo.exe=54;	1	0d	0	1
+I	c:\epic games\league of legends.exe	league of legends.exe	grcWindow	1	tên game.exe=5955bf;	1	0d	0	1
+I	c:\epic games\league of legends.exe	league of legends.exe	CryENGINE	1		1	0d	0	1
+I	c:\epic games\league of legends.exe	league of legends.exe	SDL_app	0	foo.exe=54;!cs2.exe=;	1	0d	0	1
+I	c:\epic games\league of legends.exe	league of legends.exe	GLFW30	0	foo.exe=0d09c03541424344;tên game.exe=5955bf;	1	0d	0	1
+I	c:\epic games\league of legends.exe	league of legends.exe	SunAwtFrame	2	foo.exe=0d09c03541424344;foo.exe=54;	1	0d	0	1
+I	c:\epic games\league of legends.exe	league of legends.exe	Notepad	2	!cs2.exe=;	1	0d	0	1
+I	c:\epic games\league of legends.exe	league of legends.exe		3	foo.exe=0d09c03541424344;tên game.exe=5955bf;	1	0d	0	1
+I	c:\riot games\league of legends.exe	league of legends.exe	UnrealWindow	0	foo.exe=;	1	0d	0	1
+I	c:\riot games\league of legends.exe	league of legends.exe	UnityWndClass	2	tên game.exe=5955bf;	1	0d	0	1
+I	c:\riot games\league of legends.exe	league of legends.exe	Valve001	1	foo.exe=;	1	0d	0	1
+I	c:\riot games\league of legends.exe	league of legends.exe	RiotWindowClass	1	!cs2.exe=;foo.exe=55;	1	0d	0	1
+I	c:\riot games\league of legends.exe	league of legends.exe	RiotWindowClass	5	!cs2.exe=;	1	0d	0	1
+I	c:\riot games\league of legends.exe	league of legends.exe	LWJGL	3	tên game.exe=5955bf;	1	0d	0	1
+I	c:\riot games\league of legends.exe	league of legends.exe	grcWindow	1		1	0d	0	1
+I	c:\riot games\league of legends.exe	league of legends.exe	grcWindow	7	tên game.exe=5955bf;	1	0d	0	1
+I	c:\riot games\league of legends.exe	league of legends.exe	SDL_app	0		1	0d	0	1
+I	c:\riot games\league of legends.exe	league of legends.exe	GLFW30	1	!foo.exe=54;foo.exe=;	1	0d	0	1
+I	c:\riot games\league of legends.exe	league of legends.exe	SunAwtFrame	3	foo.exe=0d09c03541424344;!foo.exe=54;	1	0d	0	1
+I	c:\riot games\league of legends.exe	league of legends.exe	Notepad	1		1	0d	0	1
+I	c:\riot games\league of legends.exe	league of legends.exe		0	foo.exe=54;	1	0d	0	1
+I	c:\garena\league of legends.exe	league of legends.exe	UnrealWindow	0	foo.exe=55;	1	0d	0	1
+I	c:\garena\league of legends.exe	league of legends.exe	UnrealWindow	7		1	0d	0	1
+I	c:\garena\league of legends.exe	league of legends.exe	Valve001	2	foo.exe=55;	1	0d	0	1
+I	c:\garena\league of legends.exe	league of legends.exe	RiotWindowClass	2		1	0d	0	1
+I	c:\garena\league of legends.exe	league of legends.exe	LWJGL	4	foo.exe=;	1	0d	0	1
+I	c:\garena\league of legends.exe	league of legends.exe	grcWindow	1	foo.exe=;	1	0d	0	1
+I	c:\garena\league of legends.exe	league of legends.exe	CryENGINE	2		1	0d	0	1
+I	c:\garena\league of legends.exe	league of legends.exe	SDL_app	0	foo.exe=0d09c03541424344;	1	0d	0	1
+I	c:\garena\league of legends.exe	league of legends.exe	GLFW30	0	foo.exe=0d09c03541424344;	1	0d	0	1
+I	c:\garena\league of legends.exe	league of legends.exe	GLFW30	6		1	0d	0	1
+I	c:\garena\league of legends.exe	league of legends.exe	SunAwtFrame	6	tên game.exe=5955bf;	1	0d	0	1
+I	c:\garena\league of legends.exe	league of legends.exe	Notepad	4	foo.exe=55;foo.exe=55;	1	0d	0	1
+I	c:\garena\league of legends.exe	league of legends.exe		7	foo.exe=55;foo.exe=54;	1	0d	0	1
+I	c:\x\valorant-win64-shipping.exe	valorant-win64-shipping.exe	UnrealWindow	4	!foo.exe=54;foo.exe=54;	1	0d	0	1
+I	c:\x\valorant-win64-shipping.exe	valorant-win64-shipping.exe	UnityWndClass	5	!cs2.exe=;	1	0d	0	1
+I	c:\x\valorant-win64-shipping.exe	valorant-win64-shipping.exe	Valve001	4	foo.exe=0d09c03541424344;foo.exe=;	1	0d	0	1
+I	c:\x\valorant-win64-shipping.exe	valorant-win64-shipping.exe	RiotWindowClass	4	foo.exe=;	1	0d	0	1
+I	c:\x\valorant-win64-shipping.exe	valorant-win64-shipping.exe	LWJGL	3	foo.exe=;	1	0d	0	1
+I	c:\x\valorant-win64-shipping.exe	valorant-win64-shipping.exe	grcWindow	0	!foo.exe=54;	1	0d	0	1
+I	c:\x\valorant-win64-shipping.exe	valorant-win64-shipping.exe	grcWindow	5	!foo.exe=54;tên game.exe=5955bf;	1	0d	0	1
+I	c:\x\valorant-win64-shipping.exe	valorant-win64-shipping.exe	CryENGINE	5	foo.exe=0d09c03541424344;	1	0d	0	1
+I	c:\x\valorant-win64-shipping.exe	valorant-win64-shipping.exe	SDL_app	3	tên game.exe=5955bf;	1	0d	0	1
+I	c:\x\valorant-win64-shipping.exe	valorant-win64-shipping.exe	GLFW30	1	!foo.exe=54;	1	0d	0	1
+I	c:\x\valorant-win64-shipping.exe	valorant-win64-shipping.exe	SunAwtFrame	3	foo.exe=;	1	0d	0	1
+I	c:\x\valorant-win64-shipping.exe	valorant-win64-shipping.exe	Notepad	3		1	0d	0	1
+I	c:\x\valorant-win64-shipping.exe	valorant-win64-shipping.exe		0		1	0d	0	1
+I	d:\steamapps\common\foo\valorant-win64-shipping.exe	valorant-win64-shipping.exe	UnrealWindow	1		1	0d	0	1
+I	d:\steamapps\common\foo\valorant-win64-shipping.exe	valorant-win64-shipping.exe	UnityWndClass	3		1	0d	0	1
+I	d:\steamapps\common\foo\valorant-win64-shipping.exe	valorant-win64-shipping.exe	UnityWndClass	7	!foo.exe=54;	1	0d	0	1
+I	d:\steamapps\common\foo\valorant-win64-shipping.exe	valorant-win64-shipping.exe	Valve001	7		1	0d	0	1
+I	d:\steamapps\common\foo\valorant-win64-shipping.exe	valorant-win64-shipping.exe	RiotWindowClass	7		1	0d	0	1
+I	d:\steamapps\common\foo\valorant-win64-shipping.exe	valorant-win64-shipping.exe	LWJGL	6	!cs2.exe=;	1	0d	0	1
+I	d:\steamapps\common\foo\valorant-win64-shipping.exe	valorant-win64-shipping.exe	grcWindow	5	foo.exe=54;	1	0d	0	1
+I	d:\steamapps\common\foo\valorant-win64-shipping.exe	valorant-win64-shipping.exe	CryENGINE	6	foo.exe=0d09c03541424344;	1	0d	0	1
+I	d:\steamapps\common\foo\valorant-win64-shipping.exe	valorant-win64-shipping.exe	SDL_app	5	!foo.exe=54;	1	0d	0	1
+I	d:\steamapps\common\foo\valorant-win64-shipping.exe	valorant-win64-shipping.exe	GLFW30	7	foo.exe=;	1	0d	0	1
+I	d:\steamapps\common\foo\valorant-win64-shipping.exe	valorant-win64-shipping.exe	SunAwtFrame	7	foo.exe=55;	1	0d	0	1
+I	d:\steamapps\common\foo\valorant-win64-shipping.exe	valorant-win64-shipping.exe	Notepad	6	foo.exe=;	1	0d	0	1
+I	d:\steamapps\common\foo\valorant-win64-shipping.exe	valorant-win64-shipping.exe		3	foo.exe=54;	1	0d	0	1
+I	c:\xboxgames\a\valorant-win64-shipping.exe	valorant-win64-shipping.exe	UnrealWindow	6	!cs2.exe=;	1	0d	0	1
+I	c:\xboxgames\a\valorant-win64-shipping.exe	valorant-win64-shipping.exe	UnityWndClass	7	tên game.exe=5955bf;	1	0d	0	1
+I	c:\xboxgames\a\valorant-win64-shipping.exe	valorant-win64-shipping.exe	Valve001	5	!foo.exe=54;	1	0d	0	1
+I	c:\xboxgames\a\valorant-win64-shipping.exe	valorant-win64-shipping.exe	RiotWindowClass	4		1	0d	0	1
+I	c:\xboxgames\a\valorant-win64-shipping.exe	valorant-win64-shipping.exe	LWJGL	6	foo.exe=;	1	0d	0	1
+I	c:\xboxgames\a\valorant-win64-shipping.exe	valorant-win64-shipping.exe	grcWindow	7		1	0d	0	1
+I	c:\xboxgames\a\valorant-win64-shipping.exe	valorant-win64-shipping.exe	CryENGINE	6		1	0d	0	1
+I	c:\xboxgames\a\valorant-win64-shipping.exe	valorant-win64-shipping.exe	SDL_app	5	foo.exe=55;	1	0d	0	1
+I	c:\xboxgames\a\valorant-win64-shipping.exe	valorant-win64-shipping.exe	GLFW30	5	!cs2.exe=;	1	0d	0	1
+I	c:\xboxgames\a\valorant-win64-shipping.exe	valorant-win64-shipping.exe	Notepad	0	!foo.exe=54;foo.exe=0d09c03541424344;	1	0d	0	1
+I	c:\xboxgames\a\valorant-win64-shipping.exe	valorant-win64-shipping.exe		2	foo.exe=;	1	0d	0	1
+I	c:\epic games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	UnrealWindow	2	!foo.exe=54;	1	0d	0	1
+I	c:\epic games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	UnrealWindow	7	foo.exe=0d09c03541424344;foo.exe=0d09c03541424344;	1	0d	0	1
+I	c:\epic games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	Valve001	0	foo.exe=;	1	0d	0	1
+I	c:\epic games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	Valve001	7	!foo.exe=54;	1	0d	0	1
+I	c:\epic games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	RiotWindowClass	6	foo.exe=0d09c03541424344;	1	0d	0	1
+I	c:\epic games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	LWJGL	7		1	0d	0	1
+I	c:\epic games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	CryENGINE	1	tên game.exe=5955bf;	1	0d	0	1
+I	c:\epic games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	SDL_app	4		1	0d	0	1
+I	c:\epic games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	GLFW30	3	!foo.exe=54;	1	0d	0	1
+I	c:\epic games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	SunAwtFrame	0	foo.exe=54;	1	0d	0	1
+I	c:\epic games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	SunAwtFrame	7	foo.exe=0d09c03541424344;	1	0d	0	1
+I	c:\epic games\valorant-win64-shipping.exe	valorant-win64-shipping.exe		1	foo.exe=54;!cs2.exe=;	1	0d	0	1
+I	c:\epic games\valorant-win64-shipping.exe	valorant-win64-shipping.exe		7	foo.exe=55;	1	0d	0	1
+I	c:\riot games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	UnrealWindow	7	foo.exe=;	1	0d	0	1
+I	c:\riot games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	UnityWndClass	5	foo.exe=54;	1	0d	0	1
+I	c:\riot games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	Valve001	5	!foo.exe=54;	1	0d	0	1
+I	c:\riot games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	RiotWindowClass	7		1	0d	0	1
+I	c:\riot games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	LWJGL	6	foo.exe=;	1	0d	0	1
+I	c:\riot games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	grcWindow	6		1	0d	0	1
+I	c:\riot games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	CryENGINE	4	foo.exe=54;foo.exe=55;	1	0d	0	1
+I	c:\riot games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	SDL_app	4	!foo.exe=54;foo.exe=0d09c03541424344;	1	0d	0	1
+I	c:\riot games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	GLFW30	5		1	0d	0	1
+I	c:\riot games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	SunAwtFrame	7	!foo.exe=54;	1	0d	0	1
+I	c:\riot games\valorant-win64-shipping.exe	valorant-win64-shipping.exe	Notepad	6		1	0d	0	1
+I	c:\riot games\valorant-win64-shipping.exe	valorant-win64-shipping.exe		6	foo.exe=;foo.exe=0d09c03541424344;	1	0d	0	1
+I	c:\garena\valorant-win64-shipping.exe	valorant-win64-shipping.exe	UnrealWindow	2	foo.exe=;	1	0d	0	1
+I	c:\garena\valorant-win64-shipping.exe	valorant-win64-shipping.exe	UnityWndClass	6	foo.exe=55;	1	0d	0	1
+I	c:\garena\valorant-win64-shipping.exe	valorant-win64-shipping.exe	Valve001	5	foo.exe=54;	1	0d	0	1
+I	c:\garena\valorant-win64-shipping.exe	valorant-win64-shipping.exe	RiotWindowClass	6	foo.exe=55;	1	0d	0	1
+I	c:\garena\valorant-win64-shipping.exe	valorant-win64-shipping.exe	LWJGL	6		1	0d	0	1
+I	c:\garena\valorant-win64-shipping.exe	valorant-win64-shipping.exe	grcWindow	7	foo.exe=0d09c03541424344;	1	0d	0	1
+I	c:\garena\valorant-win64-shipping.exe	valorant-win64-shipping.exe	CryENGINE	4	!foo.exe=54;	1	0d	0	1
+I	c:\garena\valorant-win64-shipping.exe	valorant-win64-shipping.exe	SDL_app	3		1	0d	0	1
+I	c:\garena\valorant-win64-shipping.exe	valorant-win64-shipping.exe	GLFW30	2	tên game.exe=5955bf;	1	0d	0	1
+I	c:\garena\valorant-win64-shipping.exe	valorant-win64-shipping.exe	SunAwtFrame	3		1	0d	0	1
+I	c:\garena\valorant-win64-shipping.exe	valorant-win64-shipping.exe	Notepad	2	tên game.exe=5955bf;foo.exe=54;	1	0d	0	1
+I	c:\garena\valorant-win64-shipping.exe	valorant-win64-shipping.exe		1	tên game.exe=5955bf;	1	0d	0	1
+I	c:\x\dota2.exe	dota2.exe	UnrealWindow	2	tên game.exe=5955bf;	1	0d	0	1
+I	c:\x\dota2.exe	dota2.exe	UnityWndClass	1	!foo.exe=54;	1	0d	0	1
+I	c:\x\dota2.exe	dota2.exe	UnityWndClass	7		1	0d	0	1
+I	c:\x\dota2.exe	dota2.exe	Valve001	7	tên game.exe=5955bf;!cs2.exe=;	1	0d	0	1
+I	c:\x\dota2.exe	dota2.exe	RiotWindowClass	7	tên game.exe=5955bf;	1	0d	0	1
+I	c:\x\dota2.exe	dota2.exe	LWJGL	5	foo.exe=55;	1	0d	0	1
+I	c:\x\dota2.exe	dota2.exe	grcWindow	3		1	0d	0	1
+I	c:\x\dota2.exe	dota2.exe	CryENGINE	2	tên game.exe=5955bf;	1	0d	0	1
+I	c:\x\dota2.exe	dota2.exe	SDL_app	1	tên game.exe=5955bf;	1	0d	0	1
+I	c:\x\dota2.exe	dota2.exe	SDL_app	7		1	0d	0	1
+I	c:\x\dota2.exe	dota2.exe	GLFW30	5		1	0d	0	1
+I	c:\x\dota2.exe	dota2.exe	SunAwtFrame	6	foo.exe=0d09c03541424344;	1	0d	0	1
+I	c:\x\dota2.exe	dota2.exe	Notepad	7		1	0d	0	1
+I	d:\steamapps\common\foo\dota2.exe	dota2.exe	UnrealWindow	0	!foo.exe=54;	1	0d	0	1
+I	d:\steamapps\common\foo\dota2.exe	dota2.exe	UnrealWindow	6	foo.exe=0d09c03541424344;foo.exe=54;	1	0d	0	1
+I	d:\steamapps\common\foo\dota2.exe	dota2.exe	UnityWndClass	3	!cs2.exe=;	1	0d	0	1
+I	d:\steamapps\common\foo\dota2.exe	dota2.exe	Valve001	1	foo.exe=55;	1	0d	0	1
+I	d:\steamapps\common\foo\dota2.exe	dota2.exe	Valve001	6	foo.exe=54;!cs2.exe=;	1	0d	0	1
+I	d:\steamapps\common\foo\dota2.exe	dota2.exe	LWJGL	0	foo.exe=55;	1	0d	0	1
+I	d:\steamapps\common\foo\dota2.exe	dota2.exe	grcWindow	1	tên game.exe=5955bf;	1	0d	0	1
+I	d:\steamapps\common\foo\dota2.exe	dota2.exe	CryENGINE	2		1	0d	0	1
+I	d:\steamapps\common\foo\dota2.exe	dota2.exe	SDL_app	0	foo.exe=54;	1	0d	0	1
+I	d:\steamapps\common\foo\dota2.exe	dota2.exe	GLFW30	0	foo.exe=55;foo.exe=55;	1	0d	0	1
+I	d:\steamapps\common\foo\dota2.exe	dota2.exe	GLFW30	7		1	0d	0	1
+I	d:\steamapps\common\foo\dota2.exe	dota2.exe	SunAwtFrame	7	foo.exe=55;	1	0d	0	1
+I	d:\steamapps\common\foo\dota2.exe	dota2.exe	Notepad	7		1	0d	0	1
+I	c:\xboxgames\a\dota2.exe	dota2.exe	UnrealWindow	0		1	0d	0	1
+I	c:\xboxgames\a\dota2.exe	dota2.exe	UnityWndClass	0	foo.exe=;	1	0d	0	1
+I	c:\xboxgames\a\dota2.exe	dota2.exe	Valve001	1	tên game.exe=5955bf;	1	0d	0	1
+I	c:\xboxgames\a\dota2.exe	dota2.exe	RiotWindowClass	2		1	0d	0	1
+I	c:\xboxgames\a\dota2.exe	dota2.exe	LWJGL	1	foo.exe=55;	1	0d	0	1
+I	c:\xboxgames\a\dota2.exe	dota2.exe	grcWindow	3	foo.exe=54;foo.exe=55;	1	0d	0	1
+I	c:\xboxgames\a\dota2.exe	dota2.exe	CryENGINE	5	tên game.exe=5955bf;	1	0d	0	1
+I	c:\xboxgames\a\dota2.exe	dota2.exe	SDL_app	7	foo.exe=;	1	0d	0	1
+I	c:\xboxgames\a\dota2.exe	dota2.exe	SunAwtFrame	0	foo.exe=;tên game.exe=5955bf;	1	0d	0	1
+I	c:\xboxgames\a\dota2.exe	dota2.exe	SunAwtFrame	5	foo.exe=54;	1	0d	0	1
+I	c:\xboxgames\a\dota2.exe	dota2.exe	Notepad	4		1	0d	0	1
+I	c:\xboxgames\a\dota2.exe	dota2.exe		3		1	0d	0	1
+I	c:\epic games\dota2.exe	dota2.exe	UnrealWindow	3		1	0d	0	1
+I	c:\epic games\dota2.exe	dota2.exe	UnityWndClass	2	foo.exe=;foo.exe=54;	1	0d	0	1
+I	c:\epic games\dota2.exe	dota2.exe	Valve001	2	tên game.exe=5955bf;	1	0d	0	1
+I	c:\epic games\dota2.exe	dota2.exe	RiotWindowClass	3	!foo.exe=54;	1	0d	0	1
+I	c:\epic games\dota2.exe	dota2.exe	LWJGL	1	!foo.exe=54;	1	0d	0	1
+I	c:\epic games\dota2.exe	dota2.exe	grcWindow	2	!foo.exe=54;	1	0d	0	1
+I	c:\epic games\dota2.exe	dota2.exe	grcWindow	7	foo.exe=;	1	0d	0	1
+I	c:\epic games\dota2.exe	dota2.exe	CryENGINE	7		1	0d	0	1
+I	c:\epic games\dota2.exe	dota2.exe	SDL_app	6	!cs2.exe=;	1	0d	0	1
+I	c:\epic games\dota2.exe	dota2.exe	SunAwtFrame	2	foo.exe=0d09c03541424344;	1	0d	0	1
+I	c:\epic games\dota2.exe	dota2.exe	Notepad	1	!foo.exe=54;	1	0d	0	1
+I	c:\epic games\dota2.exe	dota2.exe		3	foo.exe=;foo.exe=54;	1	0d	0	1
+I	c:\riot games\dota2.exe	dota2.exe	UnrealWindow	0	!foo.exe=54;	1	0d	0	1
+I	c:\riot games\dota2.exe	dota2.exe	UnityWndClass	3	foo.exe=;foo.exe=54;	1	0d	0	1
+I	c:\riot games\dota2.exe	dota2.exe	Valve001	2	!cs2.exe=;	1	0d	0	1
+I	c:\riot games\dota2.exe	dota2.exe	RiotWindowClass	3	foo.exe=;	1	0d	0	1
+I	c:\riot games\dota2.exe	dota2.exe	LWJGL	5	tên game.exe=5955bf;	1	0d	0	1
+I	c:\riot games\dota2.exe	dota2.exe	grcWindow	3	!cs2.exe=;	1	0d	0	1
+I	c:\riot games\dota2.exe	dota2.exe	CryENGINE	6		1	0d	0	1
+I	c:\riot games\dota2.exe	dota2.exe	SDL_app	5	foo.exe=55;	1	0d	0	1
+I	c:\riot games\dota2.exe	dota2.exe	GLFW30	5	foo.exe=55;	1	0d	0	1
+I	c:\riot games\dota2.exe	dota2.exe	SunAwtFrame	7	!foo.exe=54;	1	0d	0	1
+I	c:\riot games\dota2.exe	dota2.exe	Notepad	6	!cs2.exe=;	1	0d	0	1
+I	c:\garena\dota2.exe	dota2.exe	UnrealWindow	0		1	0d	0	1
+I	c:\garena\dota2.exe	dota2.exe	UnityWndClass	1		1	0d	0	1
+I	c:\garena\dota2.exe	dota2.exe	Valve001	3	foo.exe=55;	1	0d	0	1
+I	c:\garena\dota2.exe	dota2.exe	RiotWindowClass	3	!cs2.exe=;	1	0d	0	1
+I	c:\garena\dota2.exe	dota2.exe	LWJGL	4	!foo.exe=54;foo.exe=54;	1	0d	0	1
+I	c:\garena\dota2.exe	dota2.exe	grcWindow	4	foo.exe=55;	1	0d	0	1
+I	c:\garena\dota2.exe	dota2.exe	CryENGINE	3		1	0d	0	1
+I	c:\garena\dota2.exe	dota2.exe	SDL_app	3		1	0d	0	1
+I	c:\garena\dota2.exe	dota2.exe	GLFW30	0	foo.exe=0d09c03541424344;	1	0d	0	1
+I	c:\garena\dota2.exe	dota2.exe	SunAwtFrame	2	!foo.exe=54;	1	0d	0	1
+I	c:\garena\dota2.exe	dota2.exe	Notepad	3		1	0d	0	1
+I	c:\garena\dota2.exe	dota2.exe		5	tên game.exe=5955bf;	1	0d	0	1
+I	c:\x\cs2.exe	cs2.exe	UnrealWindow	4	foo.exe=55;foo.exe=54;	1	5955	0	1
+I	c:\x\cs2.exe	cs2.exe	UnityWndClass	4	!cs2.exe=;	0	5955	0	0
+I	c:\x\cs2.exe	cs2.exe	Valve001	3	tên game.exe=5955bf;	1	5955	0	1
+I	c:\x\cs2.exe	cs2.exe	Valve001	7	!foo.exe=54;	1	5955	0	1
+I	c:\x\cs2.exe	cs2.exe	RiotWindowClass	4	foo.exe=;!foo.exe=54;	1	5955	0	1
+I	c:\x\cs2.exe	cs2.exe	LWJGL	7	!cs2.exe=;	0	5955	0	0
+I	c:\x\cs2.exe	cs2.exe	grcWindow	5		1	5955	0	1
+I	c:\x\cs2.exe	cs2.exe	CryENGINE	2	foo.exe=54;	1	5955	0	1
+I	c:\x\cs2.exe	cs2.exe	SDL_app	1	!cs2.exe=;!cs2.exe=;	0	5955	0	0
+I	c:\x\cs2.exe	cs2.exe	GLFW30	1	tên game.exe=5955bf;	1	5955	0	1
+I	c:\x\cs2.exe	cs2.exe	SunAwtFrame	1		1	5955	0	1
+I	c:\x\cs2.exe	cs2.exe	SunAwtFrame	7		1	5955	0	1
+I	c:\x\cs2.exe	cs2.exe		2		1	5955	0	1
+I	d:\steamapps\common\foo\cs2.exe	cs2.exe	UnrealWindow	0	foo.exe=;foo.exe=55;	1	5955	0	1
+I	d:\steamapps\common\foo\cs2.exe	cs2.exe	UnrealWindow	4	foo.exe=54;!foo.exe=54;	1	5955	0	1
+I	d:\steamapps\common\foo\cs2.exe	cs2.exe	UnityWndClass	4		1	5955	0	1
+I	d:\steamapps\common\foo\cs2.exe	cs2.exe	Valve001	4	!foo.exe=54;	1	5955	0	1
+I	d:\steamapps\common\foo\cs2.exe	cs2.exe	RiotWindowClass	4	foo.exe=0d09c03541424344;	1	5955	0	1
+I	d:\steamapps\common\foo\cs2.exe	cs2.exe	LWJGL	5	foo.exe=;	1	5955	0	1
+I	d:\steamapps\common\foo\cs2.exe	cs2.exe	grcWindow	5	foo.exe=0d09c03541424344;	1	5955	0	1
+I	d:\steamapps\common\foo\cs2.exe	cs2.exe	CryENGINE	4	tên game.exe=5955bf;foo.exe=54;	1	5955	0	1
+I	d:\steamapps\common\foo\cs2.exe	cs2.exe	SDL_app	3	tên game.exe=5955bf;	1	5955	0	1
+I	d:\steamapps\common\foo\cs2.exe	cs2.exe	GLFW30	1	!foo.exe=54;foo.exe=;	1	5955	0	1
+I	d:\steamapps\common\foo\cs2.exe	cs2.exe	SunAwtFrame	1	foo.exe=55;	1	5955	0	1
+I	d:\steamapps\common\foo\cs2.exe	cs2.exe	Notepad	0	foo.exe=55;tên game.exe=5955bf;	1	5955	0	1
+I	d:\steamapps\common\foo\cs2.exe	cs2.exe		1	foo.exe=;	1	5955	0	1
+I	d:\steamapps\common\foo\cs2.exe	cs2.exe		7	foo.exe=54;	1	5955	0	1
+I	c:\xboxgames\a\cs2.exe	cs2.exe	UnityWndClass	0		1	5955	0	1
+I	c:\xboxgames\a\cs2.exe	cs2.exe	Valve001	1	foo.exe=55;	1	5955	0	1
+I	c:\xboxgames\a\cs2.exe	cs2.exe	RiotWindowClass	2	foo.exe=55;	1	5955	0	1
+I	c:\xboxgames\a\cs2.exe	cs2.exe	LWJGL	3	!foo.exe=54;!cs2.exe=;	0	5955	0	0
+I	c:\xboxgames\a\cs2.exe	cs2.exe	grcWindow	2		1	5955	0	1
+I	c:\xboxgames\a\cs2.exe	cs2.exe	CryENGINE	1	tên game.exe=5955bf;	1	5955	0	1
+I	c:\xboxgames\a\cs2.exe	cs2.exe	CryENGINE	6	!foo.exe=54;	1	5955	0	1
+I	c:\xboxgames\a\cs2.exe	cs2.exe	SDL_app	6	foo.exe=0d09c03541424344;foo.exe=0d09c03541424344;	1	5955	0	1
+I	c:\xboxgames\a\cs2.exe	cs2.exe	GLFW30	6	foo.exe=0d09c03541424344;foo.exe=54;	1	5955	0	1
+I	c:\xboxgames\a\cs2.exe	cs2.exe	SunAwtFrame	4	foo.exe=0d09c03541424344;	1	5955	0	1
+I	c:\xboxgames\a\cs2.exe	cs2.exe	Notepad	1	!cs2.exe=;	0	5955	0	0
+I	c:\xboxgames\a\cs2.exe	cs2.exe	Notepad	6	foo.exe=55;	1	5955	0	1
+I	c:\epic games\cs2.exe	cs2.exe	UnrealWindow	1	tên game.exe=5955bf;foo.exe=0d09c03541424344;	1	5955	0	1
+I	c:\epic games\cs2.exe	cs2.exe	UnrealWindow	6	!foo.exe=54;foo.exe=54;	1	5955	0	1
+I	c:\epic games\cs2.exe	cs2.exe	UnityWndClass	6	foo.exe=55;foo.exe=0d09c03541424344;	1	5955	0	1
+I	c:\epic games\cs2.exe	cs2.exe	Valve001	5	!cs2.exe=;	0	5955	0	0
+I	c:\epic games\cs2.exe	cs2.exe	LWJGL	0	foo.exe=0d09c03541424344;foo.exe=54;	1	5955	0	1
+I	c:\epic games\cs2.exe	cs2.exe	grcWindow	4		1	5955	0	1
+I	c:\epic games\cs2.exe	cs2.exe	CryENGINE	4		1	5955	0	1
+I	c:\epic games\cs2.exe	cs2.exe	GLFW30	0	tên game.exe=5955bf;	1	5955	0	1
+I	c:\epic games\cs2.exe	cs2.exe	GLFW30	4	!foo.exe=54;tên game.exe=5955bf;	1	5955	0	1
+I	c:\epic games\cs2.exe	cs2.exe	SunAwtFrame	3	!cs2.exe=;	0	5955	0	0
+I	c:\epic games\cs2.exe	cs2.exe	Notepad	3	foo.exe=54;	1	5955	0	1
+I	c:\epic games\cs2.exe	cs2.exe		4	foo.exe=0d09c03541424344;	1	5955	0	1
+I	c:\riot games\cs2.exe	cs2.exe	UnrealWindow	5	tên game.exe=5955bf;	1	5955	0	1
+I	c:\riot games\cs2.exe	cs2.exe	UnityWndClass	7	foo.exe=55;	1	5955	0	1
+I	c:\riot games\cs2.exe	cs2.exe	RiotWindowClass	1	foo.exe=54;	1	5955	0	1
+I	c:\riot games\cs2.exe	cs2.exe	RiotWindowClass	7	!foo.exe=54;	1	5955	0	1
+I	c:\riot games\cs2.exe	cs2.exe	LWJGL	7	foo.exe=;foo.exe=0d09c03541424344;	1	5955	0	1
+I	c:\riot games\cs2.exe	cs2.exe	grcWindow	6	foo.exe=54;foo.exe=54;	1	5955	0	1
+I	c:\riot games\cs2.exe	cs2.exe	CryENGINE	5		1	5955	0	1
+I	c:\riot games\cs2.exe	cs2.exe	SDL_app	5	!cs2.exe=;foo.exe=0d09c03541424344;	0	5955	0	0
+I	c:\riot games\cs2.exe	cs2.exe	GLFW30	6	tên game.exe=5955bf;	1	5955	0	1
+I	c:\riot games\cs2.exe	cs2.exe	SunAwtFrame	2	foo.exe=54;foo.exe=0d09c03541424344;	1	5955	0	1
+I	c:\riot games\cs2.exe	cs2.exe	Notepad	2		1	5955	0	1
+I	c:\riot games\cs2.exe	cs2.exe		4	!foo.exe=54;	1	5955	0	1
+I	c:\garena\cs2.exe	cs2.exe	UnrealWindow	3	tên game.exe=5955bf;	1	5955	0	1
+I	c:\garena\cs2.exe	cs2.exe	UnityWndClass	3		1	5955	0	1
+I	c:\garena\cs2.exe	cs2.exe	Valve001	5	tên game.exe=5955bf;	1	5955	0	1
+I	c:\garena\cs2.exe	cs2.exe	RiotWindowClass	6	foo.exe=54;	1	5955	0	1
+I	c:\garena\cs2.exe	cs2.exe	LWJGL	6	tên game.exe=5955bf;	1	5955	0	1
+I	c:\garena\cs2.exe	cs2.exe	grcWindow	6	!cs2.exe=;	0	5955	0	0
+I	c:\garena\cs2.exe	cs2.exe	CryENGINE	3		1	5955	0	1
+I	c:\garena\cs2.exe	cs2.exe	SDL_app	2	foo.exe=55;foo.exe=0d09c03541424344;	1	5955	0	1
+I	c:\garena\cs2.exe	cs2.exe	GLFW30	3	!foo.exe=54;!foo.exe=54;	1	5955	0	1
+I	c:\garena\cs2.exe	cs2.exe	SunAwtFrame	3	!cs2.exe=;foo.exe=54;	0	5955	0	0
+I	c:\garena\cs2.exe	cs2.exe	Notepad	1		1	5955	0	1
+I	c:\garena\cs2.exe	cs2.exe		1		1	5955	0	1
+I	c:\x\gta5.exe	gta5.exe	UnrealWindow	1	!foo.exe=54;	1	5459	0	1
+I	c:\x\gta5.exe	gta5.exe	UnrealWindow	6	foo.exe=55;foo.exe=54;	1	5459	0	1
+I	c:\x\gta5.exe	gta5.exe	UnityWndClass	4	foo.exe=0d09c03541424344;	1	5459	0	1
+I	c:\x\gta5.exe	gta5.exe	Valve001	6	tên game.exe=5955bf;!cs2.exe=;	1	5459	0	1
+I	c:\x\gta5.exe	gta5.exe	RiotWindowClass	3		1	5459	0	1
+I	c:\x\gta5.exe	gta5.exe	LWJGL	3	foo.exe=0d09c03541424344;!cs2.exe=;	1	5459	0	1
+I	c:\x\gta5.exe	gta5.exe	grcWindow	1		1	5459	0	1
+I	c:\x\gta5.exe	gta5.exe	grcWindow	7		1	5459	0	1
+I	c:\x\gta5.exe	gta5.exe	SDL_app	0		1	5459	0	1
+I	c:\x\gta5.exe	gta5.exe	SDL_app	5		1	5459	0	1
+I	c:\x\gta5.exe	gta5.exe	GLFW30	4	foo.exe=54;foo.exe=54;	1	5459	0	1
+I	c:\x\gta5.exe	gta5.exe	SunAwtFrame	3	foo.exe=;	1	5459	0	1
+I	c:\x\gta5.exe	gta5.exe	Notepad	3	!foo.exe=54;	1	5459	0	1
+I	c:\x\gta5.exe	gta5.exe		4	foo.exe=55;	1	5459	0	1
+I	d:\steamapps\common\foo\gta5.exe	gta5.exe	UnrealWindow	4	!cs2.exe=;!foo.exe=54;	1	5459	0	1
+I	d:\steamapps\common\foo\gta5.exe	gta5.exe	UnityWndClass	2	tên game.exe=5955bf;	1	5459	0	1
+I	d:\steamapps\common\foo\gta5.exe	gta5.exe	UnityWndClass	7	!cs2.exe=;foo.exe=0d09c03541424344;	1	5459	0	1
+I	d:\steamapps\common\foo\gta5.exe	gta5.exe	RiotWindowClass	1	tên game.exe=5955bf;	1	5459	0	1
+I	d:\steamapps\common\foo\gta5.exe	gta5.exe	LWJGL	1		1	5459	0	1
+I	d:\steamapps\common\foo\gta5.exe	gta5.exe	grcWindow	0		1	5459	0	1
+I	d:\steamapps\common\foo\gta5.exe	gta5.exe	CryENGINE	0	tên game.exe=5955bf;	1	5459	0	1
+I	d:\steamapps\common\foo\gta5.exe	gta5.exe	CryENGINE	7	foo.exe=55;	1	5459	0	1
+I	d:\steamapps\common\foo\gta5.exe	gta5.exe	GLFW30	1	!cs2.exe=;!cs2.exe=;	1	5459	0	1
+I	d:\steamapps\common\foo\gta5.exe	gta5.exe	GLFW30	7	foo.exe=;foo.exe=54;	1	5459	0	1
+I	d:\steamapps\common\foo\gta5.exe	gta5.exe	Notepad	3		1	5459	0	1
+I	d:\steamapps\common\foo\gta5.exe	gta5.exe		0	!cs2.exe=;	1	5459	0	1
+I	c:\xboxgames\a\gta5.exe	gta5.exe	UnrealWindow	0		1	5459	0	1
+I	c:\xboxgames\a\gta5.exe	gta5.exe	UnrealWindow	4	tên game.exe=5955bf;	1	5459	0	1
+I	c:\xboxgames\a\gta5.exe	gta5.exe	UnityWndClass	3		1	5459	0	1
+I	c:\xboxgames\a\gta5.exe	gta5.exe	Valve001	3	foo.exe=0d09c03541424344;	1	5459	0	1
+I	c:\xboxgames\a\gta5.exe	gta5.exe	RiotWindowClass	4	tên game.exe=5955bf;	1	5459	0	1
+I	c:\xboxgames\a\gta5.exe	gta5.exe	LWJGL	2	!foo.exe=54;	1	5459	0	1
+I	c:\xboxgames\a\gta5.exe	gta5.exe	grcWindow	3		1	5459	0	1
+I	c:\xboxgames\a\gta5.exe	gta5.exe	CryENGINE	2	foo.exe=54;	1	5459	0	1
+I	c:\xboxgames\a\gta5.exe	gta5.exe	SDL_app	1	foo.exe=55;	1	5459	0	1
+I	c:\xboxgames\a\gta5.exe	gta5.exe	GLFW30	1		1	5459	0	1
+I	c:\xboxgames\a\gta5.exe	gta5.exe	SunAwtFrame	2		1	5459	0	1
+I	c:\xboxgames\a\gta5.exe	gta5.exe	Notepad	4	foo.exe=54;	1	5459	0	1
+I	c:\xboxgames\a\gta5.exe	gta5.exe		5	tên game.exe=5955bf;foo.exe=55;	1	5459	0	1
+I	c:\epic games\gta5.exe	gta5.exe	UnrealWindow	3	foo.exe=55;	1	5459	0	1
+I	c:\epic games\gta5.exe	gta5.exe	UnityWndClass	4	foo.exe=;	1	5459	0	1
+I	c:\epic games\gta5.exe	gta5.exe	Valve001	6		1	5459	0	1
+I	c:\epic games\gta5.exe	gta5.exe	RiotWindowClass	4		1	5459	0	1
+I	c:\epic games\gta5.exe	gta5.exe	LWJGL	4	foo.exe=54;foo.exe=55;	1	5459	0	1
+I	c:\epic games\gta5.exe	gta5.exe	grcWindow	5	foo.exe=0d09c03541424344;	1	5459	0	1
+I	c:\epic games\gta5.exe	gta5.exe	CryENGINE	6	!cs2.exe=;!foo.exe=54;	1	5459	0	1
+I	c:\epic games\gta5.exe	gta5.exe	SDL_app	6	tên game.exe=5955bf;	1	5459	0	1
+I	c:\epic games\gta5.exe	gta5.exe	GLFW30	3	foo.exe=0d09c03541424344;	1	5459	0	1
+I	c:\epic games\gta5.exe	gta5.exe	SunAwtFrame	0		1	5459	0	1
+I	c:\epic games\gta5.exe	gta5.exe	Notepad	2		1	5459	0	1
+I	c:\epic games\gta5.exe	gta5.exe	Notepad	6	!foo.exe=54;foo.exe=0d09c03541424344;	1	5459	0	1
+I	c:\epic games\gta5.exe	gta5.exe		7		1	5459	0	1
+I	c:\riot games\gta5.exe	gta5.exe	UnrealWindow	5		1	5459	0	1
+I	c:\riot games\gta5.exe	gta5.exe	UnityWndClass	7		1	5459	0	1
+I	c:\riot games\gta5.exe	gta5.exe	Valve001	6	tên game.exe=5955bf;	1	5459	0	1
+I	c:\riot games\gta5.exe	gta5.exe	RiotWindowClass	5	foo.exe=54;	1	5459	0	1
+I	c:\riot games\gta5.exe	gta5.exe	grcWindow	0	foo.exe=0d09c03541424344;foo.exe=54;	1	5459	0	1
+I	c:\riot games\gta5.exe	gta5.exe	CryENGINE	1	!foo.exe=54;	1	5459	0	1
+I	c:\riot games\gta5.exe	gta5.exe	SDL_app	3	foo.exe=0d09c03541424344;foo.exe=55;	1	5459	0	1
+I	c:\riot games\gta5.exe	gta5.exe	GLFW30	7	foo.exe=;	1	5459	0	1
+I	c:\riot games\gta5.exe	gta5.exe	SunAwtFrame	6	foo.exe=54;foo.exe=;	1	5459	0	1
+I	c:\riot games\gta5.exe	gta5.exe		2		1	5459	0	1
+I	c:\garena\gta5.exe	gta5.exe	UnrealWindow	2		1	5459	0	1
+I	c:\garena\gta5.exe	gta5.exe	UnityWndClass	3		1	5459	0	1
+I	c:\garena\gta5.exe	gta5.exe	Valve001	5	foo.exe=;	1	5459	0	1
+I	c:\garena\gta5.exe	gta5.exe	RiotWindowClass	4	!cs2.exe=;	1	5459	0	1
+I	c:\garena\gta5.exe	gta5.exe	LWJGL	3	tên game.exe=5955bf;	1	5459	0	1
+I	c:\garena\gta5.exe	gta5.exe	grcWindow	4	tên game.exe=5955bf;	1	5459	0	1
+I	c:\garena\gta5.exe	gta5.exe	CryENGINE	5	!cs2.exe=;	1	5459	0	1
+I	c:\garena\gta5.exe	gta5.exe	SDL_app	3	tên game.exe=5955bf;	1	5459	0	1
+I	c:\garena\gta5.exe	gta5.exe	GLFW30	4		1	5459	0	1
+I	c:\garena\gta5.exe	gta5.exe	SunAwtFrame	6	!cs2.exe=;	1	5459	0	1
+I	c:\garena\gta5.exe	gta5.exe	Notepad	4	foo.exe=55;	1	5459	0	1
+I	c:\garena\gta5.exe	gta5.exe		5	foo.exe=0d09c03541424344;	1	5459	0	1
+I	c:\x\robloxplayerbeta.exe	robloxplayerbeta.exe	UnrealWindow	1	!foo.exe=54;foo.exe=55;	1	bf	0	1
+I	c:\x\robloxplayerbeta.exe	robloxplayerbeta.exe	UnityWndClass	4	tên game.exe=5955bf;	1	bf	0	1
+I	c:\x\robloxplayerbeta.exe	robloxplayerbeta.exe	Valve001	6		1	bf	0	1
+I	c:\x\robloxplayerbeta.exe	robloxplayerbeta.exe	RiotWindowClass	6		1	bf	0	1
+I	c:\x\robloxplayerbeta.exe	robloxplayerbeta.exe	LWJGL	6	!cs2.exe=;	1	bf	0	1
+I	c:\x\robloxplayerbeta.exe	robloxplayerbeta.exe	grcWindow	7	tên game.exe=5955bf;!cs2.exe=;	1	bf	0	1
+I	c:\x\robloxplayerbeta.exe	robloxplayerbeta.exe	SDL_app	0		1	bf	0	1
+I	c:\x\robloxplayerbeta.exe	robloxplayerbeta.exe	SDL_app	6	!foo.exe=54;foo.exe=55;	1	bf	0	1
+I	c:\x\robloxplayerbeta.exe	robloxplayerbeta.exe	SunAwtFrame	0	foo.exe=54;	1	bf	0	1
+I	c:\x\robloxplayerbeta.exe	robloxplayerbeta.exe	SunAwtFrame	5		1	bf	0	1
+I	c:\x\robloxplayerbeta.exe	robloxplayerbeta.exe	Notepad	5	foo.exe=;	1	bf	0	1
+I	c:\x\robloxplayerbeta.exe	robloxplayerbeta.exe		7	!foo.exe=54;foo.exe=0d09c03541424344;	1	bf	0	1
+I	d:\steamapps\common\foo\robloxplayerbeta.exe	robloxplayerbeta.exe	UnrealWindow	6		1	bf	0	1
+I	d:\steamapps\common\foo\robloxplayerbeta.exe	robloxplayerbeta.exe	Valve001	0	foo.exe=54;tên game.exe=5955bf;	1	bf	0	1
+I	d:\steamapps\common\foo\robloxplayerbeta.exe	robloxplayerbeta.exe	Valve001	7		1	bf	0	1
+I	d:\steamapps\common\foo\robloxplayerbeta.exe	robloxplayerbeta.exe	LWJGL	1	foo.exe=54;	1	bf	0	1
+I	d:\steamapps\common\foo\robloxplayerbeta.exe	robloxplayerbeta.exe	grcWindow	3	!cs2.exe=;!foo.exe=54;	1	bf	0	1
+I	d:\steamapps\common\foo\robloxplayerbeta.exe	robloxplayerbeta.exe	CryENGINE	1	foo.exe=0d09c03541424344;	1	bf	0	1
+I	d:\steamapps\common\foo\robloxplayerbeta.exe	robloxplayerbeta.exe	SDL_app	0	!foo.exe=54;	1	bf	0	1
+I	d:\steamapps\common\foo\robloxplayerbeta.exe	robloxplayerbeta.exe	SDL_app	6	tên game.exe=5955bf;	1	bf	0	1
+I	d:\steamapps\common\foo\robloxplayerbeta.exe	robloxplayerbeta.exe	GLFW30	7	foo.exe=;	1	bf	0	1
+I	d:\steamapps\common\foo\robloxplayerbeta.exe	robloxplayerbeta.exe	SunAwtFrame	6	tên game.exe=5955bf;foo.exe=54;	1	bf	0	1
+I	d:\steamapps\common\foo\robloxplayerbeta.exe	robloxplayerbeta.exe	Notepad	5	foo.exe=;foo.exe=;	1	bf	0	1
+I	d:\steamapps\common\foo\robloxplayerbeta.exe	robloxplayerbeta.exe		4	!cs2.exe=;	1	bf	0	1
+I	c:\xboxgames\a\robloxplayerbeta.exe	robloxplayerbeta.exe	UnrealWindow	1	foo.exe=;!foo.exe=54;	1	bf	0	1
+I	c:\xboxgames\a\robloxplayerbeta.exe	robloxplayerbeta.exe	UnityWndClass	0	foo.exe=55;foo.exe=55;	1	bf	0	1
+I	c:\xboxgames\a\robloxplayerbeta.exe	robloxplayerbeta.exe	Valve001	1		1	bf	0	1
+I	c:\xboxgames\a\robloxplayerbeta.exe	robloxplayerbeta.exe	RiotWindowClass	1	tên game.exe=5955bf;	1	bf	0	1
+I	c:\xboxgames\a\robloxplayerbeta.exe	robloxplayerbeta.exe	RiotWindowClass	7		1	bf	0	1
+I	c:\xboxgames\a\robloxplayerbeta.exe	robloxplayerbeta.exe	grcWindow	0	foo.exe=55;!foo.exe=54;	1	bf	0	1
+I	c:\xboxgames\a\robloxplayerbeta.exe	robloxplayerbeta.exe	CryENGINE	1		1	bf	0	1
+I	c:\xboxgames\a\robloxplayerbeta.exe	robloxplayerbeta.exe	SDL_app	2	!cs2.exe=;	1	bf	0	1
+I	c:\xboxgames\a\robloxplayerbeta.exe	robloxplayerbeta.exe	GLFW30	2		1	bf	0	1
+I	c:\xboxgames\a\robloxplayerbeta.exe	robloxplayerbeta.exe	GLFW30	6	foo.exe=55;foo.exe=54;	1	bf	0	1
+I	c:\xboxgames\a\robloxplayerbeta.exe	robloxplayerbeta.exe	SunAwtFrame	5	tên game.exe=5955bf;	1	bf	0	1
+I	c:\xboxgames\a\robloxplayerbeta.exe	robloxplayerbeta.exe	Notepad	1		1	bf	0	1
+I	c:\xboxgames\a\robloxplayerbeta.exe	robloxplayerbeta.exe		1	foo.exe=;foo.exe=;	1	bf	0	1
+I	c:\epic games\robloxplayerbeta.exe	robloxplayerbeta.exe	UnrealWindow	0	foo.exe=;!foo.exe=54;	1	bf	0	1
+I	c:\epic games\robloxplayerbeta.exe	robloxplayerbeta.exe	UnrealWindow	7	!cs2.exe=;	1	bf	0	1
+I	c:\epic games\robloxplayerbeta.exe	robloxplayerbeta.exe	Valve001	3	!foo.exe=54;foo.exe=54;	1	bf	0	1
+I	c:\epic games\robloxplayerbeta.exe	robloxplayerbeta.exe	RiotWindowClass	5		1	bf	0	1
+I	c:\epic games\robloxplayerbeta.exe	robloxplayerbeta.exe	LWJGL	5		1	bf	0	1
+I	c:\epic games\robloxplayerbeta.exe	robloxplayerbeta.exe	grcWindow	5	foo.exe=0d09c03541424344;	1	bf	0	1
+I	c:\epic games\robloxplayerbeta.exe	robloxplayerbeta.exe	CryENGINE	4		1	bf	0	1
+I	c:\epic games\robloxplayerbeta.exe	robloxplayerbeta.exe	SDL_app	4	foo.exe=54;	1	bf	0	1
+I	c:\epic games\robloxplayerbeta.exe	robloxplayerbeta.exe	GLFW30	7		1	bf	0	1
+I	c:\epic games\robloxplayerbeta.exe	robloxplayerbeta.exe	SunAwtFrame	7	foo.exe=;!foo.exe=54;	1	bf	0	1
+I	c:\epic games\robloxplayerbeta.exe	robloxplayerbeta.exe	Notepad	4	!foo.exe=54;	1	bf	0	1
+I	c:\epic games\robloxplayerbeta.exe	robloxplayerbeta.exe		6	tên game.exe=5955bf;	1	bf	0	1
+I	c:\riot games\robloxplayerbeta.exe	robloxplayerbeta.exe	UnrealWindow	3		1	bf	0	1
+I	c:\riot games\robloxplayerbeta.exe	robloxplayerbeta.exe	UnityWndClass	7		1	bf	0	1
+I	c:\riot games\robloxplayerbeta.exe	robloxplayerbeta.exe	Valve001	4	foo.exe=54;	1	bf	0	1
+I	c:\riot games\robloxplayerbeta.exe	robloxplayerbeta.exe	RiotWindowClass	3		1	bf	0	1
+I	c:\riot games\robloxplayerbeta.exe	robloxplayerbeta.exe	LWJGL	2	foo.exe=;	1	bf	0	1
+I	c:\riot games\robloxplayerbeta.exe	robloxplayerbeta.exe	grcWindow	2	foo.exe=;	1	bf	0	1
+I	c:\riot games\robloxplayerbeta.exe	robloxplayerbeta.exe	CryENGINE	0	foo.exe=;	1	bf	0	1
+I	c:\riot games\robloxplayerbeta.exe	robloxplayerbeta.exe	SDL_app	1	foo.exe=55;!foo.exe=54;	1	bf	0	1
+I	c:\riot games\robloxplayerbeta.exe	robloxplayerbeta.exe	GLFW30	2	foo.exe=55;foo.exe=0d09c03541424344;	1	bf	0	1
+I	c:\riot games\robloxplayerbeta.exe	robloxplayerbeta.exe	SunAwtFrame	5		1	bf	0	1
+I	c:\riot games\robloxplayerbeta.exe	robloxplayerbeta.exe	Notepad	4	foo.exe=55;tên game.exe=5955bf;	1	bf	0	1
+I	c:\riot games\robloxplayerbeta.exe	robloxplayerbeta.exe		5		1	bf	0	1
+I	c:\garena\robloxplayerbeta.exe	robloxplayerbeta.exe	UnrealWindow	5	!cs2.exe=;	1	bf	0	1
+I	c:\garena\robloxplayerbeta.exe	robloxplayerbeta.exe	UnityWndClass	6	foo.exe=;	1	bf	0	1
+I	c:\garena\robloxplayerbeta.exe	robloxplayerbeta.exe	Valve001	4	tên game.exe=5955bf;	1	bf	0	1
+I	c:\garena\robloxplayerbeta.exe	robloxplayerbeta.exe	RiotWindowClass	2	foo.exe=;	1	bf	0	1
+I	c:\garena\robloxplayerbeta.exe	robloxplayerbeta.exe	LWJGL	2		1	bf	0	1
+I	c:\garena\robloxplayerbeta.exe	robloxplayerbeta.exe	LWJGL	7	foo.exe=55;foo.exe=0d09c03541424344;	1	bf	0	1
+I	c:\garena\robloxplayerbeta.exe	robloxplayerbeta.exe	CryENGINE	1		1	bf	0	1
+I	c:\garena\robloxplayerbeta.exe	robloxplayerbeta.exe	CryENGINE	6		1	bf	0	1
+I	c:\garena\robloxplayerbeta.exe	robloxplayerbeta.exe	SDL_app	4		1	bf	0	1
+I	c:\garena\robloxplayerbeta.exe	robloxplayerbeta.exe	GLFW30	5	foo.exe=54;	1	bf	0	1
+I	c:\garena\robloxplayerbeta.exe	robloxplayerbeta.exe	SunAwtFrame	1	foo.exe=0d09c03541424344;	1	bf	0	1
+I	c:\garena\robloxplayerbeta.exe	robloxplayerbeta.exe	Notepad	1		1	bf	0	1
+I	c:\garena\robloxplayerbeta.exe	robloxplayerbeta.exe		2		1	bf	0	1
+I	c:\x\minecraft.windows.exe	minecraft.windows.exe	UnrealWindow	2	!cs2.exe=;	1	540dbf	0	1
+I	c:\x\minecraft.windows.exe	minecraft.windows.exe	UnityWndClass	4	foo.exe=54;	1	540dbf	0	1
+I	c:\x\minecraft.windows.exe	minecraft.windows.exe	Valve001	4		1	540dbf	0	1
+I	c:\x\minecraft.windows.exe	minecraft.windows.exe	RiotWindowClass	4	foo.exe=0d09c03541424344;	1	540dbf	0	1
+I	c:\x\minecraft.windows.exe	minecraft.windows.exe	LWJGL	4	tên game.exe=5955bf;	1	540dbf	0	1
+I	c:\x\minecraft.windows.exe	minecraft.windows.exe	grcWindow	7	foo.exe=;foo.exe=0d09c03541424344;	1	540dbf	0	1
+I	c:\x\minecraft.windows.exe	minecraft.windows.exe	CryENGINE	6	!foo.exe=54;foo.exe=0d09c03541424344;	1	540dbf	0	1
+I	c:\x\minecraft.windows.exe	minecraft.windows.exe	GLFW30	0	!cs2.exe=;	1	540dbf	0	1
+I	c:\x\minecraft.windows.exe	minecraft.windows.exe	SunAwtFrame	1		1	540dbf	0	1
+I	c:\x\minecraft.windows.exe	minecraft.windows.exe	SunAwtFrame	7	foo.exe=0d09c03541424344;	1	540dbf	0	1
+I	c:\x\minecraft.windows.exe	minecraft.windows.exe	Notepad	3	foo.exe=0d09c03541424344;!cs2.exe=;	1	540dbf	0	1
+I	c:\x\minecraft.windows.exe	minecraft.windows.exe		2	foo.exe=54;	1	540dbf	0	1
+I	d:\steamapps\common\foo\minecraft.windows.exe	minecraft.windows.exe	UnrealWindow	1	!cs2.exe=;tên game.exe=5955bf;	1	540dbf	0	1
+I	d:\steamapps\common\foo\minecraft.windows.exe	minecraft.windows.exe	UnityWndClass	2	foo.exe=0d09c03541424344;	1	540dbf	0	1
+I	d:\steamapps\common\foo\minecraft.windows.exe	minecraft.windows.exe	Valve001	1	!cs2.exe=;!foo.exe=54;	1	540dbf	0	1
+I	d:\steamapps\common\foo\minecraft.windows.exe	minecraft.windows.exe	RiotWindowClass	0	!cs2.exe=;	1	540dbf	0	1
+I	d:\steamapps\common\foo\minecraft.windows.exe	minecraft.windows.exe	RiotWindowClass	4		1	540dbf	0	1
+I	d:\steamapps\common\foo\minecraft.windows.exe	minecraft.windows.exe	LWJGL	2	foo.exe=0d09c03541424344;	1	540dbf	0	1
+I	d:\steamapps\common\foo\minecraft.windows.exe	minecraft.windows.exe	grcWindow	2	!foo.exe=54;	1	540dbf	0	1
+I	d:\steamapps\common\foo\minecraft.windows.exe	minecraft.windows.exe	grcWindow	7	!foo.exe=54;tên game.exe=5955bf;	1	540dbf	0	1
+I	d:\steamapps\common\foo\minecraft.windows.exe	minecraft.windows.exe	CryENGINE	6	foo.exe=54;	1	540dbf	0	1
+I	d:\steamapps\common\foo\minecraft.windows.exe	minecraft.windows.exe	GLFW30	0	foo.exe=;tên game.exe=5955bf;	1	540dbf	0	1
+I	d:\steamapps\common\foo\minecraft.windows.exe	minecraft.windows.exe	SunAwtFrame	0	tên game.exe=5955bf;	1	540dbf	0	1
+I	d:\steamapps\common\foo\minecraft.windows.exe	minecraft.windows.exe	SunAwtFrame	6		1	540dbf	0	1
+I	d:\steamapps\common\foo\minecraft.windows.exe	minecraft.windows.exe	Notepad	6	foo.exe=0d09c03541424344;	1	540dbf	0	1
+I	d:\steamapps\common\foo\minecraft.windows.exe	minecraft.windows.exe		6		1	540dbf	0	1
+I	c:\xboxgames\a\minecraft.windows.exe	minecraft.windows.exe	UnrealWindow	3	foo.exe=55;	1	540dbf	0	1
+I	c:\xboxgames\a\minecraft.windows.exe	minecraft.windows.exe	UnityWndClass	1	!foo.exe=54;	1	540dbf	0	1
+I	c:\xboxgames\a\minecraft.windows.exe	minecraft.windows.exe	Valve001	3		1	540dbf	0	1
+I	c:\xboxgames\a\minecraft.windows.exe	minecraft.windows.exe	RiotWindowClass	4	foo.exe=0d09c03541424344;	1	540dbf	0	1
+I	c:\xboxgames\a\minecraft.windows.exe	minecraft.windows.exe	LWJGL	3	foo.exe=0d09c03541424344;	1	540dbf	0	1
+I	c:\xboxgames\a\minecraft.windows.exe	minecraft.windows.exe	grcWindow	4	!foo.exe=54;	1	540dbf	0	1
+I	c:\xboxgames\a\minecraft.windows.exe	minecraft.windows.exe	SDL_app	0	!cs2.exe=;	1	540dbf	0	1
+I	c:\xboxgames\a\minecraft.windows.exe	minecraft.windows.exe	GLFW30	4	!cs2.exe=;	1	540dbf	0	1
+I	c:\xboxgames\a\minecraft.windows.exe	minecraft.windows.exe	SunAwtFrame	4	tên game.exe=5955bf;	1	540dbf	0	1
+I	c:\xboxgames\a\minecraft.windows.exe	minecraft.windows.exe	Notepad	3		1	540dbf	0	1
+I	c:\xboxgames\a\minecraft.windows.exe	minecraft.windows.exe		4	foo.exe=55;tên game.exe=5955bf;	1	540dbf	0	1
+I	c:\epic games\minecraft.windows.exe	minecraft.windows.exe	UnrealWindow	5	foo.exe=;	1	540dbf	0	1
+I	c:\epic games\minecraft.windows.exe	minecraft.windows.exe	UnityWndClass	4		1	540dbf	0	1
+I	c:\epic games\minecraft.windows.exe	minecraft.windows.exe	Valve001	5	!cs2.exe=;!foo.exe=54;	1	540dbf	0	1
+I	c:\epic games\minecraft.windows.exe	minecraft.windows.exe	RiotWindowClass	3	!cs2.exe=;	1	540dbf	0	1
+I	c:\epic games\minecraft.windows.exe	minecraft.windows.exe	LWJGL	6	!cs2.exe=;	1	540dbf	0	1
+I	c:\epic games\minecraft.windows.exe	minecraft.windows.exe	grcWindow	4	foo.exe=54;	1	540dbf	0	1
+I	c:\epic games\minecraft.windows.exe	minecraft.windows.exe	CryENGINE	0		1	540dbf	0	1
+I	c:\epic games\minecraft.windows.exe	minecraft.windows.exe	SDL_app	1		1	540dbf	0	1
+I	c:\epic games\minecraft.windows.exe	minecraft.windows.exe	GLFW30	4	foo.exe=54;	1	540dbf	0	1
+I	c:\epic games\minecraft.windows.exe	minecraft.windows.exe	SunAwtFrame	4		1	540dbf	0	1
+I	c:\epic games\minecraft.windows.exe	minecraft.windows.exe	Notepad	6		1	540dbf	0	1
+I	c:\epic games\minecraft.windows.exe	minecraft.windows.exe		6		1	540dbf	0	1
+I	c:\riot games\minecraft.windows.exe	minecraft.windows.exe	UnrealWindow	6		1	540dbf	0	1
+I	c:\riot games\minecraft.windows.exe	minecraft.windows.exe	Valve001	0	foo.exe=54;	1	540dbf	0	1
+I	c:\riot games\minecraft.windows.exe	minecraft.windows.exe	Valve001	7	tên game.exe=5955bf;	1	540dbf	0	1
+I	c:\riot games\minecraft.windows.exe	minecraft.windows.exe	RiotWindowClass	6	!foo.exe=54;	1	540dbf	0	1
+I	c:\riot games\minecraft.windows.exe	minecraft.windows.exe	LWJGL	7	foo.exe=0d09c03541424344;foo.exe=55;	1	540dbf	0	1
+I	c:\riot games\minecraft.windows.exe	minecraft.windows.exe	grcWindow	4	foo.exe=54;	1	540dbf	0	1
+I	c:\riot games\minecraft.windows.exe	minecraft.windows.exe	CryENGINE	2	!foo.exe=54;	1	540dbf	0	1
+I	c:\riot games\minecraft.windows.exe	minecraft.windows.exe	SDL_app	3	foo.exe=0d09c03541424344;	1	540dbf	0	1
+I	c:\riot games\minecraft.windows.exe	minecraft.windows.exe	GLFW30	1	tên game.exe=5955bf;!foo.exe=54;	1	540dbf	0	1
+I	c:\riot games\minecraft.windows.exe	minecraft.windows.exe	SunAwtFrame	0	foo.exe=55;	1	540dbf	0	1
+I	c:\riot games\minecraft.windows.exe	minecraft.windows.exe	SunAwtFrame	7	foo.exe=55;foo.exe=55;	1	540dbf	0	1
+I	c:\riot games\minecraft.windows.exe	minecraft.windows.exe	Notepad	6	foo.exe=54;tên game.exe=5955bf;	1	540dbf	0	1
+I	c:\riot games\minecraft.windows.exe	minecraft.windows.exe		3		1	540dbf	0	1
+I	c:\garena\minecraft.windows.exe	minecraft.windows.exe	UnrealWindow	2	!cs2.exe=;foo.exe=55;	1	540dbf	0	1
+I	c:\garena\minecraft.windows.exe	minecraft.windows.exe	UnityWndClass	3		1	540dbf	0	1
+I	c:\garena\minecraft.windows.exe	minecraft.windows.exe	Valve001	1	foo.exe=0d09c03541424344;	1	540dbf	0	1
+I	c:\garena\minecraft.windows.exe	minecraft.windows.exe	RiotWindowClass	2		1	540dbf	0	1
+I	c:\garena\minecraft.windows.exe	minecraft.windows.exe	LWJGL	1	foo.exe=55;foo.exe=0d09c03541424344;	1	540dbf	0	1
+I	c:\garena\minecraft.windows.exe	minecraft.windows.exe	grcWindow	2	foo.exe=0d09c03541424344;	1	540dbf	0	1
+I	c:\garena\minecraft.windows.exe	minecraft.windows.exe	CryENGINE	0	!foo.exe=54;	1	540dbf	0	1
+I	c:\garena\minecraft.windows.exe	minecraft.windows.exe	SDL_app	0		1	540dbf	0	1
+I	c:\garena\minecraft.windows.exe	minecraft.windows.exe	GLFW30	2	foo.exe=;	1	540dbf	0	1
+I	c:\garena\minecraft.windows.exe	minecraft.windows.exe	SunAwtFrame	2	tên game.exe=5955bf;!foo.exe=54;	1	540dbf	0	1
+I	c:\garena\minecraft.windows.exe	minecraft.windows.exe	Notepad	3	!foo.exe=54;	1	540dbf	0	1
+I	c:\garena\minecraft.windows.exe	minecraft.windows.exe		4		1	540dbf	0	1
+I	c:\x\factorio.exe	factorio.exe	UnrealWindow	5	foo.exe=55;	1	0dc0	0	1
+I	c:\x\factorio.exe	factorio.exe	UnityWndClass	4	foo.exe=;foo.exe=0d09c03541424344;	1	0dc0	0	1
+I	c:\x\factorio.exe	factorio.exe	Valve001	3		1	0dc0	0	1
+I	c:\x\factorio.exe	factorio.exe	RiotWindowClass	1	foo.exe=;	1	0dc0	0	1
+I	c:\x\factorio.exe	factorio.exe	LWJGL	1	foo.exe=55;	1	0dc0	0	1
+I	c:\x\factorio.exe	factorio.exe	grcWindow	0		1	0dc0	0	1
+I	c:\x\factorio.exe	factorio.exe	grcWindow	5	!foo.exe=54;	1	0dc0	0	1
+I	c:\x\factorio.exe	factorio.exe	CryENGINE	4	foo.exe=55;!cs2.exe=;	1	0dc0	0	1
+I	c:\x\factorio.exe	factorio.exe	SDL_app	3		1	0dc0	0	1
+I	c:\x\factorio.exe	factorio.exe	GLFW30	2	tên game.exe=5955bf;	1	0dc0	0	1
+I	c:\x\factorio.exe	factorio.exe	SunAwtFrame	3	foo.exe=55;tên game.exe=5955bf;	1	0dc0	0	1
+I	c:\x\factorio.exe	factorio.exe	Notepad	3		1	0dc0	0	1
+I	c:\x\factorio.exe	factorio.exe		3	foo.exe=55;	1	0dc0	0	1
+I	d:\steamapps\common\foo\factorio.exe	factorio.exe	UnrealWindow	2		1	0dc0	0	1
+I	d:\steamapps\common\foo\factorio.exe	factorio.exe	UnrealWindow	7	!cs2.exe=;	1	0dc0	0	1
+I	d:\steamapps\common\foo\factorio.exe	factorio.exe	UnityWndClass	6	foo.exe=0d09c03541424344;	1	0dc0	0	1
+I	d:\steamapps\common\foo\factorio.exe	factorio.exe	RiotWindowClass	2		1	0dc0	0	1
+I	d:\steamapps\common\foo\factorio.exe	factorio.exe	LWJGL	0		1	0dc0	0	1
+I	d:\steamapps\common\foo\factorio.exe	factorio.exe	LWJGL	5	foo.exe=55;	1	0dc0	0	1
+I	d:\steamapps\common\foo\factorio.exe	factorio.exe	grcWindow	4	foo.exe=54;	1	0dc0	0	1
+I	d:\steamapps\common\foo\factorio.exe	factorio.exe	CryENGINE	3	!foo.exe=54;	1	0dc0	0	1
+I	d:\steamapps\common\foo\factorio.exe	factorio.exe	SDL_app	5	!foo.exe=54;	1	0dc0	0	1
+I	d:\steamapps\common\foo\factorio.exe	factorio.exe	GLFW30	4	foo.exe=0d09c03541424344;	1	0dc0	0	1
+I	d:\steamapps\common\foo\factorio.exe	factorio.exe	Notepad	3	tên game.exe=5955bf;	1	0dc0	0	1
+I	d:\steamapps\common\foo\factorio.exe	factorio.exe		2		1	0dc0	0	1
+I	c:\xboxgames\a\factorio.exe	factorio.exe	UnrealWindow	0		1	0dc0	0	1
+I	c:\xboxgames\a\factorio.exe	factorio.exe	UnrealWindow	5	foo.exe=0d09c03541424344;	1	0dc0	0	1
+I	c:\xboxgames\a\factorio.exe	factorio.exe	UnityWndClass	3	tên game.exe=5955bf;foo.exe=54;	1	0dc0	0	1
+I	c:\xboxgames\a\factorio.exe	factorio.exe	Valve001	1	foo.exe=0d09c03541424344;	1	0dc0	0	1
+I	c:\xboxgames\a\factorio.exe	factorio.exe	RiotWindowClass	0	foo.exe=;foo.exe=0d09c03541424344;	1	0dc0	0	1
+I	c:\xboxgames\a\factorio.exe	factorio.exe	LWJGL	0	foo.exe=;	1	0dc0	0	1
+I	c:\xboxgames\a\factorio.exe	factorio.exe	grcWindow	1	foo.exe=55;	1	0dc0	0	1
+I	c:\xboxgames\a\factorio.exe	factorio.exe	CryENGINE	3		1	0dc0	0	1
+I	c:\xboxgames\a\factorio.exe	factorio.exe	SDL_app	3	foo.exe=;foo.exe=55;	1	0dc0	0	1
+I	c:\xboxgames\a\factorio.exe	factorio.exe	GLFW30	3	!cs2.exe=;	1	0dc0	0	1
+I	c:\xboxgames\a\factorio.exe	factorio.exe	SunAwtFrame	4	foo.exe=54;	1	0dc0	0	1
+I	c:\xboxgames\a\factorio.exe	factorio.exe	Notepad	2	foo.exe=54;	1	0dc0	0	1
+I	c:\xboxgames\a\factorio.exe	factorio.exe		1	foo.exe=55;	1	0dc0	0	1
+I	c:\epic games\factorio.exe	factorio.exe	UnrealWindow	0	foo.exe=;	1	0dc0	0	1
+I	c:\epic games\factorio.exe	factorio.exe	UnrealWindow	6	!cs2.exe=;foo.exe=54;	1	0dc0	0	1
+I	c:\epic games\factorio.exe	factorio.exe	UnityWndClass	6	!cs2.exe=;	1	0dc0	0	1
+I	c:\epic games\factorio.exe	factorio.exe	Valve001	3	foo.exe=54;foo.exe=55;	1	0dc0	0	1
+I	c:\epic games\factorio.exe	factorio.exe	RiotWindowClass	3	foo.exe=0d09c03541424344;	1	0dc0	0	1
+I	c:\epic games\factorio.exe	factorio.exe	LWJGL	4	foo.exe=;foo.exe=54;	1	0dc0	0	1
+I	c:\epic games\factorio.exe	factorio.exe	grcWindow	4	foo.exe=0d09c03541424344;	1	0dc0	0	1
+I	c:\epic games\factorio.exe	factorio.exe	CryENGINE	3	!foo.exe=54;	1	0dc0	0	1
+I	c:\epic games\factorio.exe	factorio.exe	SDL_app	2	foo.exe=;!cs2.exe=;	1	0dc0	0	1
+I	c:\epic games\factorio.exe	factorio.exe	SDL_app	7	!cs2.exe=;	1	0dc0	0	1
+I	c:\epic games\factorio.exe	factorio.exe	GLFW30	5	!foo.exe=54;!foo.exe=54;	1	0dc0	0	1
+I	c:\epic games\factorio.exe	factorio.exe	SunAwtFrame	4	tên game.exe=5955bf;	1	0dc0	0	1
+I	c:\epic games\factorio.exe	factorio.exe	Notepad	2	tên game.exe=5955bf;foo.exe=55;	1	0dc0	0	1
+I	c:\epic games\factorio.exe	factorio.exe		3		1	0dc0	0	1
+I	c:\riot games\factorio.exe	factorio.exe	UnrealWindow	2	foo.exe=54;	1	0dc0	0	1
+I	c:\riot games\factorio.exe	factorio.exe	UnityWndClass	3		1	0dc0	0	1
+I	c:\riot games\factorio.exe	factorio.exe	RiotWindowClass	2	!cs2.exe=;tên game.exe=5955bf;	1	0dc0	0	1
+I	c:\riot games\factorio.exe	factorio.exe	RiotWindowClass	6		1	0dc0	0	1
+I	c:\riot games\factorio.exe	factorio.exe	LWJGL	5		1	0dc0	0	1
+I	c:\riot games\factorio.exe	factorio.exe	grcWindow	4	foo.exe=;	1	0dc0	0	1
+I	c:\riot games\factorio.exe	factorio.exe	CryENGINE	6	foo.exe=54;	1	0dc0	0	1
+I	c:\riot games\factorio.exe	factorio.exe	SDL_app	4	foo.exe=;	1	0dc0	0	1
+I	c:\riot games\factorio.exe	factorio.exe	GLFW30	2		1	0dc0	0	1
+I	c:\riot games\factorio.exe	factorio.exe	SunAwtFrame	1	foo.exe=0d09c03541424344;	1	0dc0	0	1
+I	c:\riot games\factorio.exe	factorio.exe	SunAwtFrame	7		1	0dc0	0	1
+I	c:\riot games\factorio.exe	factorio.exe		1		1	0dc0	0	1
+I	c:\garena\factorio.exe	factorio.exe	UnrealWindow	2	foo.exe=0d09c03541424344;	1	0dc0	0	1
+I	c:\garena\factorio.exe	factorio.exe	UnityWndClass	6	tên game.exe=5955bf;tên game.exe=5955bf;	1	0dc0	0	1
+I	c:\garena\factorio.exe	factorio.exe	Valve001	6	!foo.exe=54;foo.exe=54;	1	0dc0	0	1
+I	c:\garena\factorio.exe	factorio.exe	RiotWindowClass	6	foo.exe=54;	1	0dc0	0	1
+I	c:\garena\factorio.exe	factorio.exe	LWJGL	7	foo.exe=54;	1	0dc0	0	1
+I	c:\garena\factorio.exe	factorio.exe	CryENGINE	0		1	0dc0	0	1
+I	c:\garena\factorio.exe	factorio.exe	CryENGINE	6		1	0dc0	0	1
+I	c:\garena\factorio.exe	factorio.exe	SDL_app	6	!foo.exe=54;	1	0dc0	0	1
+I	c:\garena\factorio.exe	factorio.exe	GLFW30	6	!cs2.exe=;	1	0dc0	0	1
+I	c:\garena\factorio.exe	factorio.exe	SunAwtFrame	6	foo.exe=54;	1	0dc0	0	1
+I	c:\garena\factorio.exe	factorio.exe	Notepad	7	foo.exe=0d09c03541424344;	1	0dc0	0	1
+I	c:\garena\factorio.exe	factorio.exe		4	foo.exe=0d09c03541424344;foo.exe=;	1	0dc0	0	1
+I	c:\x\wow.exe	wow.exe	UnrealWindow	5	tên game.exe=5955bf;	1	0dbf	0	1
+I	c:\x\wow.exe	wow.exe	UnityWndClass	3	tên game.exe=5955bf;	1	0dbf	0	1
+I	c:\x\wow.exe	wow.exe	Valve001	0	!foo.exe=54;	1	0dbf	0	1
+I	c:\x\wow.exe	wow.exe	Valve001	7	foo.exe=54;foo.exe=55;	1	0dbf	0	1
+I	c:\x\wow.exe	wow.exe	RiotWindowClass	6	!cs2.exe=;tên game.exe=5955bf;	1	0dbf	0	1
+I	c:\x\wow.exe	wow.exe	LWJGL	5	foo.exe=55;	1	0dbf	0	1
+I	c:\x\wow.exe	wow.exe	grcWindow	2	!cs2.exe=;	1	0dbf	0	1
+I	c:\x\wow.exe	wow.exe	grcWindow	7	foo.exe=55;foo.exe=0d09c03541424344;	1	0dbf	0	1
+I	c:\x\wow.exe	wow.exe	SDL_app	1		1	0dbf	0	1
+I	c:\x\wow.exe	wow.exe	GLFW30	1	tên game.exe=5955bf;foo.exe=0d09c03541424344;	1	0dbf	0	1
+I	c:\x\wow.exe	wow.exe	SunAwtFrame	2	!foo.exe=54;	1	0dbf	0	1
+I	c:\x\wow.exe	wow.exe	Notepad	2	foo.exe=55;	1	0dbf	0	1
+I	c:\x\wow.exe	wow.exe		2		1	0dbf	0	1
+I	d:\steamapps\common\foo\wow.exe	wow.exe	UnrealWindow	3	tên game.exe=5955bf;foo.exe=;	1	0dbf	0	1
+I	d:\steamapps\common\foo\wow.exe	wow.exe	UnityWndClass	4	foo.exe=55;	1	0dbf	0	1
+I	d:\steamapps\common\foo\wow.exe	wow.exe	Valve001	3	foo.exe=54;foo.exe=0d09c03541424344;	1	0dbf	0	1
+I	d:\steamapps\common\foo\wow.exe	wow.exe	RiotWindowClass	2	foo.exe=55;	1	0dbf	0	1
+I	d:\steamapps\common\foo\wow.exe	wow.exe	LWJGL	3		1	0dbf	0	1
+I	d:\steamapps\common\foo\wow.exe	wow.exe	grcWindow	1	foo.exe=55;	1	0dbf	0	1
+I	d:\steamapps\common\foo\wow.exe	wow.exe	CryENGINE	1	foo.exe=0d09c03541424344;!foo.exe=54;	1	0dbf	0	1
+I	d:\steamapps\common\foo\wow.exe	wow.exe	SDL_app	0	foo.exe=;	1	0dbf	0	1
+I	d:\steamapps\common\foo\wow.exe	wow.exe	GLFW30	1		1	0dbf	0	1
+I	d:\steamapps\common\foo\wow.exe	wow.exe	SunAwtFrame	1		1	0dbf	0	1
+I	d:\steamapps\common\foo\wow.exe	wow.exe	Notepad	1	foo.exe=;	1	0dbf	0	1
+I	d:\steamapps\common\foo\wow.exe	wow.exe		1		1	0dbf	0	1
+I	c:\xboxgames\a\wow.exe	wow.exe	UnrealWindow	0		1	0dbf	0	1
+I	c:\xboxgames\a\wow.exe	wow.exe	UnrealWindow	5	foo.exe=0d09c03541424344;foo.exe=55;	1	0dbf	0	1
+I	c:\xboxgames\a\wow.exe	wow.exe	UnityWndClass	1	foo.exe=55;foo.exe=55;	1	0dbf	0	1
+I	c:\xboxgames\a\wow.exe	wow.exe	Valve001	3	tên game.exe=5955bf;foo.exe=;	1	0dbf	0	1
+I	c:\xboxgames\a\wow.exe	wow.exe	RiotWindowClass	3		1	0dbf	0	1
+I	c:\xboxgames\a\wow.exe	wow.exe	grcWindow	0	foo.exe=0d09c03541424344;	1	0dbf	0	1
+I	c:\xboxgames\a\wow.exe	wow.exe	grcWindow	6	foo.exe=55;	1	0dbf	0	1
+I	c:\xboxgames\a\wow.exe	wow.exe	CryENGINE	6	foo.exe=0d09c03541424344;	1	0dbf	0	1
+I	c:\xboxgames\a\wow.exe	wow.exe	SDL_app	5		1	0dbf	0	1
+I	c:\xboxgames\a\wow.exe	wow.exe	GLFW30	5		1	0dbf	0	1
+I	c:\xboxgames\a\wow.exe	wow.exe	SunAwtFrame	2	tên game.exe=5955bf;	1	0dbf	0	1
+I	c:\xboxgames\a\wow.exe	wow.exe	Notepad	5	!cs2.exe=;	1	0dbf	0	1
+I	c:\xboxgames\a\wow.exe	wow.exe		5	!foo.exe=54;	1	0dbf	0	1
+I	c:\epic games\wow.exe	wow.exe	UnrealWindow	5	foo.exe=54;	1	0dbf	0	1
+I	c:\epic games\wow.exe	wow.exe	UnityWndClass	7	foo.exe=0d09c03541424344;	1	0dbf	0	1
+I	c:\epic games\wow.exe	wow.exe	Valve001	6		1	0dbf	0	1
+I	c:\epic games\wow.exe	wow.exe	RiotWindowClass	7	tên game.exe=5955bf;	1	0dbf	0	1
+I	c:\epic games\wow.exe	wow.exe	LWJGL	6	foo.exe=0d09c03541424344;	1	0dbf	0	1
+I	c:\epic games\wow.exe	wow.exe	CryENGINE	2	!foo.exe=54;	1	0dbf	0	1
+I	c:\epic games\wow.exe	wow.exe	SDL_app	3	foo.exe=55;	1	0dbf	0	1
+I	c:\epic games\wow.exe	wow.exe	GLFW30	3	!foo.exe=54;	1	0dbf	0	1
+I	c:\epic games\wow.exe	wow.exe	SunAwtFrame	6	!cs2.exe=;tên game.exe=5955bf;	1	0dbf	0	1
+I	c:\epic games\wow.exe	wow.exe	Notepad	4	!cs2.exe=;	1	0dbf	0	1
+I	c:\epic games\wow.exe	wow.exe		0	foo.exe=55;	1	0dbf	0	1
+I	c:\epic games\wow.exe	wow.exe		6	foo.exe=;	1	0dbf	0	1
+I	c:\riot games\wow.exe	wow.exe	UnrealWindow	6	!cs2.exe=;	1	0dbf	0	1
+I	c:\riot games\wow.exe	wow.exe	UnityWndClass	6	foo.exe=55;	1	0dbf	0	1
+I	c:\riot games\wow.exe	wow.exe	Valve001	4		1	0dbf	0	1
+I	c:\riot games\wow.exe	wow.exe	RiotWindowClass	4	!foo.exe=54;	1	0dbf	0	1
+I	c:\riot games\wow.exe	wow.exe	LWJGL	5	foo.exe=55;	1	0dbf	0	1
+I	c:\riot games\wow.exe	wow.exe	grcWindow	3	foo.exe=55;	1	0dbf	0	1
+I	c:\riot games\wow.exe	wow.exe	CryENGINE	4	foo.exe=0d09c03541424344;	1	0dbf	0	1
+I	c:\riot games\wow.exe	wow.exe	SDL_app	6	foo.exe=;foo.exe=;	1	0dbf	0	1
+I	c:\riot games\wow.exe	wow.exe	GLFW30	7	foo.exe=;	1	0dbf	0	1
+I	c:\riot games\wow.exe	wow.exe	Notepad	0	!foo.exe=54;foo.exe=55;	1	0dbf	0	1
+I	c:\riot games\wow.exe	wow.exe	Notepad	6	!foo.exe=54;tên game.exe=5955bf;	1	0dbf	0	1
+I	c:\riot games\wow.exe	wow.exe		5	foo.exe=54;	1	0dbf	0	1
+I	c:\garena\wow.exe	wow.exe	UnrealWindow	5	foo.exe=;	1	0dbf	0	1
+I	c:\garena\wow.exe	wow.exe	UnityWndClass	5	foo.exe=0d09c03541424344;	1	0dbf	0	1
+I	c:\garena\wow.exe	wow.exe	Valve001	6	foo.exe=55;	1	0dbf	0	1
+I	c:\garena\wow.exe	wow.exe	RiotWindowClass	5	foo.exe=55;!cs2.exe=;	1	0dbf	0	1
+I	c:\garena\wow.exe	wow.exe	grcWindow	0		1	0dbf	0	1
+I	c:\garena\wow.exe	wow.exe	CryENGINE	1	foo.exe=55;	1	0dbf	0	1
+I	c:\garena\wow.exe	wow.exe	SDL_app	2	tên game.exe=5955bf;	1	0dbf	0	1
+I	c:\garena\wow.exe	wow.exe	GLFW30	1		1	0dbf	0	1
+I	c:\garena\wow.exe	wow.exe	SunAwtFrame	2	foo.exe=54;	1	0dbf	0	1
+I	c:\garena\wow.exe	wow.exe	Notepad	1	foo.exe=55;	1	0dbf	0	1
+I	c:\garena\wow.exe	wow.exe		3	foo.exe=55;	1	0dbf	0	1
+I	c:\x\steam.exe	steam.exe	UnrealWindow	0	foo.exe=0d09c03541424344;!cs2.exe=;	0	0d	0	0
+I	c:\x\steam.exe	steam.exe	UnityWndClass	2		0	0d	0	0
+I	c:\x\steam.exe	steam.exe	Valve001	0	foo.exe=54;foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\x\steam.exe	steam.exe	Valve001	5		0	0d	0	0
+I	c:\x\steam.exe	steam.exe	RiotWindowClass	4	foo.exe=55;	0	0d	0	0
+I	c:\x\steam.exe	steam.exe	LWJGL	1	foo.exe=;	0	0d	0	0
+I	c:\x\steam.exe	steam.exe	grcWindow	0	!cs2.exe=;	0	0d	0	0
+I	c:\x\steam.exe	steam.exe	grcWindow	4	tên game.exe=5955bf;tên game.exe=5955bf;	0	0d	0	0
+I	c:\x\steam.exe	steam.exe	CryENGINE	5	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\x\steam.exe	steam.exe	SDL_app	5	foo.exe=54;	0	0d	0	0
+I	c:\x\steam.exe	steam.exe	GLFW30	3	foo.exe=;	0	0d	0	0
+I	c:\x\steam.exe	steam.exe	SunAwtFrame	4	foo.exe=;foo.exe=55;	0	0d	0	0
+I	c:\x\steam.exe	steam.exe	Notepad	3	foo.exe=54;foo.exe=55;	0	0d	0	0
+I	c:\x\steam.exe	steam.exe		4	foo.exe=55;	0	0d	0	0
+I	d:\steamapps\common\foo\steam.exe	steam.exe	UnrealWindow	7		0	0d	0	0
+I	d:\steamapps\common\foo\steam.exe	steam.exe	UnityWndClass	7		0	0d	0	0
+I	d:\steamapps\common\foo\steam.exe	steam.exe	Valve001	5	foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\steam.exe	steam.exe	RiotWindowClass	3	foo.exe=0d09c03541424344;	0	0d	0	0
+I	d:\steamapps\common\foo\steam.exe	steam.exe	grcWindow	0		0	0d	0	0
+I	d:\steamapps\common\foo\steam.exe	steam.exe	grcWindow	7	foo.exe=55;foo.exe=55;	0	0d	0	0
+I	d:\steamapps\common\foo\steam.exe	steam.exe	SDL_app	3	!cs2.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\steam.exe	steam.exe	GLFW30	0	tên game.exe=5955bf;	0	0d	0	0
+I	d:\steamapps\common\foo\steam.exe	steam.exe	GLFW30	6	!foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\steam.exe	steam.exe	SunAwtFrame	7	!foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\steam.exe	steam.exe	Notepad	6	foo.exe=;foo.exe=0d09c03541424344;	0	0d	0	0
+I	d:\steamapps\common\foo\steam.exe	steam.exe		3	tên game.exe=5955bf;foo.exe=54;	0	0d	0	0
+I	c:\xboxgames\a\steam.exe	steam.exe	UnrealWindow	7		0	0d	0	0
+I	c:\xboxgames\a\steam.exe	steam.exe	UnityWndClass	6		0	0d	0	0
+I	c:\xboxgames\a\steam.exe	steam.exe	Valve001	7		0	0d	0	0
+I	c:\xboxgames\a\steam.exe	steam.exe	RiotWindowClass	5	tên game.exe=5955bf;	0	0d	0	0
+I	c:\xboxgames\a\steam.exe	steam.exe	LWJGL	3	!cs2.exe=;!cs2.exe=;	0	0d	0	0
+I	c:\xboxgames\a\steam.exe	steam.exe	grcWindow	1	!cs2.exe=;	0	0d	0	0
+I	c:\xboxgames\a\steam.exe	steam.exe	CryENGINE	0	!foo.exe=54;	0	0d	0	0
+I	c:\xboxgames\a\steam.exe	steam.exe	CryENGINE	7		0	0d	0	0
+I	c:\xboxgames\a\steam.exe	steam.exe	SDL_app	6	tên game.exe=5955bf;	0	0d	0	0
+I	c:\xboxgames\a\steam.exe	steam.exe	SunAwtFrame	0	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\xboxgames\a\steam.exe	steam.exe	SunAwtFrame	6	foo.exe=55;foo.exe=55;	0	0d	0	0
+I	c:\xboxgames\a\steam.exe	steam.exe	Notepad	4	foo.exe=54;foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\xboxgames\a\steam.exe	steam.exe		2	foo.exe=0d09c03541424344;foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\xboxgames\a\steam.exe	steam.exe		7	foo.exe=;foo.exe=54;	0	0d	0	0
+I	c:\epic games\steam.exe	steam.exe	UnityWndClass	0		0	0d	0	0
+I	c:\epic games\steam.exe	steam.exe	UnityWndClass	6	foo.exe=55;	0	0d	0	0
+I	c:\epic games\steam.exe	steam.exe	Valve001	4	tên game.exe=5955bf;!foo.exe=54;	0	0d	0	0
+I	c:\epic games\steam.exe	steam.exe	RiotWindowClass	1	foo.exe=54;	0	0d	0	0
+I	c:\epic games\steam.exe	steam.exe	LWJGL	1	foo.exe=54;	0	0d	0	0
+I	c:\epic games\steam.exe	steam.exe	grcWindow	0		0	0d	0	0
+I	c:\epic games\steam.exe	steam.exe	CryENGINE	0		0	0d	0	0
+I	c:\epic games\steam.exe	steam.exe	SDL_app	1	foo.exe=55;	0	0d	0	0
+I	c:\epic games\steam.exe	steam.exe	GLFW30	2	foo.exe=0d09c03541424344;foo.exe=54;	0	0d	0	0
+I	c:\epic games\steam.exe	steam.exe	SunAwtFrame	4	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\epic games\steam.exe	steam.exe	Notepad	3	tên game.exe=5955bf;	0	0d	0	0
+I	c:\epic games\steam.exe	steam.exe	Notepad	7	foo.exe=54;	0	0d	0	0
+I	c:\epic games\steam.exe	steam.exe		7	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\riot games\steam.exe	steam.exe	UnrealWindow	5	tên game.exe=5955bf;foo.exe=54;	0	0d	0	0
+I	c:\riot games\steam.exe	steam.exe	UnityWndClass	2	!foo.exe=54;	0	0d	0	0
+I	c:\riot games\steam.exe	steam.exe	Valve001	0		0	0d	0	0
+I	c:\riot games\steam.exe	steam.exe	Valve001	3		0	0d	0	0
+I	c:\riot games\steam.exe	steam.exe	LWJGL	4	foo.exe=55;	0	0d	0	0
+I	c:\riot games\steam.exe	steam.exe	grcWindow	4	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\riot games\steam.exe	steam.exe	CryENGINE	3	foo.exe=;	0	0d	0	0
+I	c:\riot games\steam.exe	steam.exe	SDL_app	0		0	0d	0	0
+I	c:\riot games\steam.exe	steam.exe	SDL_app	7	tên game.exe=5955bf;	0	0d	0	0
+I	c:\riot games\steam.exe	steam.exe	SunAwtFrame	1	foo.exe=55;	0	0d	0	0
+I	c:\riot games\steam.exe	steam.exe	Notepad	1	tên game.exe=5955bf;	0	0d	0	0
+I	c:\riot games\steam.exe	steam.exe		0		0	0d	0	0
+I	c:\riot games\steam.exe	steam.exe		7	!cs2.exe=;	0	0d	0	0
+I	c:\garena\steam.exe	steam.exe	UnityWndClass	0	!cs2.exe=;	0	0d	0	0
+I	c:\garena\steam.exe	steam.exe	Valve001	3	foo.exe=;tên game.exe=5955bf;	0	0d	0	0
+I	c:\garena\steam.exe	steam.exe	RiotWindowClass	0	tên game.exe=5955bf;	0	0d	0	0
+I	c:\garena\steam.exe	steam.exe	RiotWindowClass	7	!cs2.exe=;	0	0d	0	0
+I	c:\garena\steam.exe	steam.exe	LWJGL	6	foo.exe=54;	0	0d	0	0
+I	c:\garena\steam.exe	steam.exe	grcWindow	7	!cs2.exe=;!cs2.exe=;	0	0d	0	0
+I	c:\garena\steam.exe	steam.exe	CryENGINE	7	foo.exe=;	0	0d	0	0
+I	c:\garena\steam.exe	steam.exe	SDL_app	4	foo.exe=55;	0	0d	0	0
+I	c:\garena\steam.exe	steam.exe	GLFW30	1	tên game.exe=5955bf;	0	0d	0	0
+I	c:\garena\steam.exe	steam.exe	GLFW30	7	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\garena\steam.exe	steam.exe	SunAwtFrame	6	!cs2.exe=;	0	0d	0	0
+I	c:\garena\steam.exe	steam.exe	Notepad	3	foo.exe=55;	0	0d	0	0
+I	c:\garena\steam.exe	steam.exe		5	tên game.exe=5955bf;foo.exe=55;	0	0d	0	0
+I	c:\x\leagueclientux.exe	leagueclientux.exe	UnrealWindow	4	foo.exe=55;	0	0d	0	0
+I	c:\x\leagueclientux.exe	leagueclientux.exe	UnityWndClass	4	!foo.exe=54;	0	0d	0	0
+I	c:\x\leagueclientux.exe	leagueclientux.exe	Valve001	3	foo.exe=54;	0	0d	0	0
+I	c:\x\leagueclientux.exe	leagueclientux.exe	RiotWindowClass	3		0	0d	0	0
+I	c:\x\leagueclientux.exe	leagueclientux.exe	LWJGL	1		0	0d	0	0
+I	c:\x\leagueclientux.exe	leagueclientux.exe	grcWindow	0	foo.exe=55;	0	0d	0	0
+I	c:\x\leagueclientux.exe	leagueclientux.exe	grcWindow	6		0	0d	0	0
+I	c:\x\leagueclientux.exe	leagueclientux.exe	CryENGINE	3	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\x\leagueclientux.exe	leagueclientux.exe	SDL_app	3	foo.exe=54;	0	0d	0	0
+I	c:\x\leagueclientux.exe	leagueclientux.exe	GLFW30	1	!cs2.exe=;foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\x\leagueclientux.exe	leagueclientux.exe	GLFW30	6	tên game.exe=5955bf;foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\x\leagueclientux.exe	leagueclientux.exe	SunAwtFrame	4	foo.exe=54;	0	0d	0	0
+I	c:\x\leagueclientux.exe	leagueclientux.exe	Notepad	6	foo.exe=54;	0	0d	0	0
+I	c:\x\leagueclientux.exe	leagueclientux.exe		7	foo.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\leagueclientux.exe	leagueclientux.exe	UnrealWindow	5	foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\leagueclientux.exe	leagueclientux.exe	UnityWndClass	7		0	0d	0	0
+I	d:\steamapps\common\foo\leagueclientux.exe	leagueclientux.exe	Valve001	5		0	0d	0	0
+I	d:\steamapps\common\foo\leagueclientux.exe	leagueclientux.exe	RiotWindowClass	4	!cs2.exe=;foo.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\leagueclientux.exe	leagueclientux.exe	LWJGL	3	foo.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\leagueclientux.exe	leagueclientux.exe	grcWindow	0	tên game.exe=5955bf;	0	0d	0	0
+I	d:\steamapps\common\foo\leagueclientux.exe	leagueclientux.exe	grcWindow	5	foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\leagueclientux.exe	leagueclientux.exe	CryENGINE	3	!cs2.exe=;tên game.exe=5955bf;	0	0d	0	0
+I	d:\steamapps\common\foo\leagueclientux.exe	leagueclientux.exe	SDL_app	1	foo.exe=0d09c03541424344;!foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\leagueclientux.exe	leagueclientux.exe	GLFW30	1	foo.exe=0d09c03541424344;	0	0d	0	0
+I	d:\steamapps\common\foo\leagueclientux.exe	leagueclientux.exe	Notepad	3	foo.exe=0d09c03541424344;	0	0d	0	0
+I	d:\steamapps\common\foo\leagueclientux.exe	leagueclientux.exe		4		0	0d	0	0
+I	c:\xboxgames\a\leagueclientux.exe	leagueclientux.exe	UnrealWindow	1		0	0d	0	0
+I	c:\xboxgames\a\leagueclientux.exe	leagueclientux.exe	UnityWndClass	0	tên game.exe=5955bf;	0	0d	0	0
+I	c:\xboxgames\a\leagueclientux.exe	leagueclientux.exe	UnityWndClass	7		0	0d	0	0
+I	c:\xboxgames\a\leagueclientux.exe	leagueclientux.exe	Valve001	7		0	0d	0	0
+I	c:\xboxgames\a\leagueclientux.exe	leagueclientux.exe	LWJGL	1	foo.exe=;	0	0d	0	0
+I	c:\xboxgames\a\leagueclientux.exe	leagueclientux.exe	grcWindow	2	foo.exe=54;	0	0d	0	0
+I	c:\xboxgames\a\leagueclientux.exe	leagueclientux.exe	CryENGINE	1	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\xboxgames\a\leagueclientux.exe	leagueclientux.exe	SDL_app	1	foo.exe=55;	0	0d	0	0
+I	c:\xboxgames\a\leagueclientux.exe	leagueclientux.exe	GLFW30	0	foo.exe=;	0	0d	0	0
+I	c:\xboxgames\a\leagueclientux.exe	leagueclientux.exe	GLFW30	6	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\xboxgames\a\leagueclientux.exe	leagueclientux.exe	Notepad	0	foo.exe=;	0	0d	0	0
+I	c:\xboxgames\a\leagueclientux.exe	leagueclientux.exe		1	tên game.exe=5955bf;	0	0d	0	0
+I	c:\xboxgames\a\leagueclientux.exe	leagueclientux.exe		7		0	0d	0	0
+I	c:\epic games\leagueclientux.exe	leagueclientux.exe	UnrealWindow	6	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\epic games\leagueclientux.exe	leagueclientux.exe	UnityWndClass	6	foo.exe=55;	0	0d	0	0
+I	c:\epic games\leagueclientux.exe	leagueclientux.exe	Valve001	4		0	0d	0	0
+I	c:\epic games\leagueclientux.exe	leagueclientux.exe	RiotWindowClass	4	foo.exe=;	0	0d	0	0
+I	c:\epic games\leagueclientux.exe	leagueclientux.exe	LWJGL	6	!foo.exe=54;tên game.exe=5955bf;	0	0d	0	0
+I	c:\epic games\leagueclientux.exe	leagueclientux.exe	grcWindow	5	foo.exe=;foo.exe=55;	0	0d	0	0
+I	c:\epic games\leagueclientux.exe	leagueclientux.exe	CryENGINE	4		0	0d	0	0
+I	c:\epic games\leagueclientux.exe	leagueclientux.exe	SDL_app	4		0	0d	0	0
+I	c:\epic games\leagueclientux.exe	leagueclientux.exe	GLFW30	5	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\epic games\leagueclientux.exe	leagueclientux.exe	SunAwtFrame	5	tên game.exe=5955bf;	0	0d	0	0
+I	c:\epic games\leagueclientux.exe	leagueclientux.exe	Notepad	4		0	0d	0	0
+I	c:\epic games\leagueclientux.exe	leagueclientux.exe		5	!foo.exe=54;	0	0d	0	0
+I	c:\riot games\leagueclientux.exe	leagueclientux.exe	UnrealWindow	5		0	0d	0	0
+I	c:\riot games\leagueclientux.exe	leagueclientux.exe	UnityWndClass	2		0	0d	0	0
+I	c:\riot games\leagueclientux.exe	leagueclientux.exe	Valve001	2		0	0d	0	0
+I	c:\riot games\leagueclientux.exe	leagueclientux.exe	Valve001	7	!cs2.exe=;!cs2.exe=;	0	0d	0	0
+I	c:\riot games\leagueclientux.exe	leagueclientux.exe	RiotWindowClass	4		0	0d	0	0
+I	c:\riot games\leagueclientux.exe	leagueclientux.exe	LWJGL	3	foo.exe=54;	0	0d	0	0
+I	c:\riot games\leagueclientux.exe	leagueclientux.exe	grcWindow	3	!foo.exe=54;!cs2.exe=;	0	0d	0	0
+I	c:\riot games\leagueclientux.exe	leagueclientux.exe	CryENGINE	4		0	0d	0	0
+I	c:\riot games\leagueclientux.exe	leagueclientux.exe	SDL_app	5		0	0d	0	0
+I	c:\riot games\leagueclientux.exe	leagueclientux.exe	GLFW30	4	foo.exe=55;	0	0d	0	0
+I	c:\riot games\leagueclientux.exe	leagueclientux.exe	SunAwtFrame	6	!cs2.exe=;foo.exe=54;	0	0d	0	0
+I	c:\riot games\leagueclientux.exe	leagueclientux.exe	Notepad	6	foo.exe=;	0	0d	0	0
+I	c:\riot games\leagueclientux.exe	leagueclientux.exe		4	foo.exe=54;	0	0d	0	0
+I	c:\garena\leagueclientux.exe	leagueclientux.exe	UnrealWindow	2		0	0d	0	0
+I	c:\garena\leagueclientux.exe	leagueclientux.exe	UnityWndClass	5	foo.exe=54;	0	0d	0	0
+I	c:\garena\leagueclientux.exe	leagueclientux.exe	Valve001	5	!cs2.exe=;	0	0d	0	0
+I	c:\garena\leagueclientux.exe	leagueclientux.exe	RiotWindowClass	3		0	0d	0	0
+I	c:\garena\leagueclientux.exe	leagueclientux.exe	LWJGL	1	foo.exe=54;	0	0d	0	0
+I	c:\garena\leagueclientux.exe	leagueclientux.exe	LWJGL	7	foo.exe=;	0	0d	0	0
+I	c:\garena\leagueclientux.exe	leagueclientux.exe	CryENGINE	2		0	0d	0	0
+I	c:\garena\leagueclientux.exe	leagueclientux.exe	SDL_app	4	!foo.exe=54;	0	0d	0	0
+I	c:\garena\leagueclientux.exe	leagueclientux.exe	GLFW30	3	!foo.exe=54;	0	0d	0	0
+I	c:\garena\leagueclientux.exe	leagueclientux.exe	SunAwtFrame	4	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\garena\leagueclientux.exe	leagueclientux.exe	Notepad	4		0	0d	0	0
+I	c:\garena\leagueclientux.exe	leagueclientux.exe		2	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\x\chrome.exe	chrome.exe	UnrealWindow	1		0	0d	1	0
+I	c:\x\chrome.exe	chrome.exe	UnityWndClass	2	tên game.exe=5955bf;tên game.exe=5955bf;	0	0d	1	0
+I	c:\x\chrome.exe	chrome.exe	Valve001	1	!cs2.exe=;!cs2.exe=;	0	0d	1	0
+I	c:\x\chrome.exe	chrome.exe	RiotWindowClass	1		0	0d	1	0
+I	c:\x\chrome.exe	chrome.exe	RiotWindowClass	7	foo.exe=;	0	0d	1	0
+I	c:\x\chrome.exe	chrome.exe	grcWindow	1	tên game.exe=5955bf;	0	0d	1	0
+I	c:\x\chrome.exe	chrome.exe	CryENGINE	0	foo.exe=0d09c03541424344;!foo.exe=54;	0	0d	1	0
+I	c:\x\chrome.exe	chrome.exe	CryENGINE	6	foo.exe=0d09c03541424344;!foo.exe=54;	0	0d	1	0
+I	c:\x\chrome.exe	chrome.exe	GLFW30	0		0	0d	1	0
+I	c:\x\chrome.exe	chrome.exe	GLFW30	6	foo.exe=54;tên game.exe=5955bf;	0	0d	1	0
+I	c:\x\chrome.exe	chrome.exe	SunAwtFrame	5		0	0d	1	0
+I	c:\x\chrome.exe	chrome.exe	Notepad	4	foo.exe=0d09c03541424344;	0	0d	1	0
+I	c:\x\chrome.exe	chrome.exe		5		0	0d	1	0
+I	c:\x\chrome.exe	chrome.exe		7	foo.exe=55;	0	0d	1	0
+I	d:\steamapps\common\foo\chrome.exe	chrome.exe	UnityWndClass	1		0	0d	1	0
+I	d:\steamapps\common\foo\chrome.exe	chrome.exe	Valve001	2	foo.exe=;	0	0d	1	0
+I	d:\steamapps\common\foo\chrome.exe	chrome.exe	Valve001	7		0	0d	1	0
+I	d:\steamapps\common\foo\chrome.exe	chrome.exe	RiotWindowClass	6	foo.exe=0d09c03541424344;	0	0d	1	0
+I	d:\steamapps\common\foo\chrome.exe	chrome.exe	LWJGL	4	!foo.exe=54;foo.exe=0d09c03541424344;	0	0d	1	0
+I	d:\steamapps\common\foo\chrome.exe	chrome.exe	grcWindow	3		0	0d	1	0
+I	d:\steamapps\common\foo\chrome.exe	chrome.exe	CryENGINE	2	foo.exe=55;foo.exe=55;	0	0d	1	0
+I	d:\steamapps\common\foo\chrome.exe	chrome.exe	SDL_app	1	!cs2.exe=;tên game.exe=5955bf;	0	0d	1	0
+I	d:\steamapps\common\foo\chrome.exe	chrome.exe	SDL_app	5	!cs2.exe=;!foo.exe=54;	0	0d	1	0
+I	d:\steamapps\common\foo\chrome.exe	chrome.exe	GLFW30	6		0	0d	1	0
+I	d:\steamapps\common\foo\chrome.exe	chrome.exe	SunAwtFrame	5	tên game.exe=5955bf;	0	0d	1	0
+I	d:\steamapps\common\foo\chrome.exe	chrome.exe	Notepad	4	!foo.exe=54;	0	0d	1	0
+I	d:\steamapps\common\foo\chrome.exe	chrome.exe		3		0	0d	1	0
+I	c:\xboxgames\a\chrome.exe	chrome.exe	UnrealWindow	4	foo.exe=0d09c03541424344;	0	0d	1	0
+I	c:\xboxgames\a\chrome.exe	chrome.exe	UnityWndClass	5	foo.exe=55;	0	0d	1	0
+I	c:\xboxgames\a\chrome.exe	chrome.exe	Valve001	4		0	0d	1	0
+I	c:\xboxgames\a\chrome.exe	chrome.exe	RiotWindowClass	3	foo.exe=0d09c03541424344;!foo.exe=54;	0	0d	1	0
+I	c:\xboxgames\a\chrome.exe	chrome.exe	LWJGL	0	tên game.exe=5955bf;	0	0d	1	0
+I	c:\xboxgames\a\chrome.exe	chrome.exe	LWJGL	6	foo.exe=0d09c03541424344;	0	0d	1	0
+I	c:\xboxgames\a\chrome.exe	chrome.exe	grcWindow	5	foo.exe=0d09c03541424344;	0	0d	1	0
+I	c:\xboxgames\a\chrome.exe	chrome.exe	CryENGINE	7		0	0d	1	0
+I	c:\xboxgames\a\chrome.exe	chrome.exe	GLFW30	0	foo.exe=55;foo.exe=54;	0	0d	1	0
+I	c:\xboxgames\a\chrome.exe	chrome.exe	SunAwtFrame	4	foo.exe=55;	0	0d	1	0
+I	c:\xboxgames\a\chrome.exe	chrome.exe	Notepad	2		0	0d	1	0
+I	c:\xboxgames\a\chrome.exe	chrome.exe		2	foo.exe=;	0	0d	1	0
+I	c:\epic games\chrome.exe	chrome.exe	UnrealWindow	0		0	0d	1	0
+I	c:\epic games\chrome.exe	chrome.exe	UnityWndClass	0	foo.exe=55;	0	0d	1	0
+I	c:\epic games\chrome.exe	chrome.exe	UnityWndClass	5	!cs2.exe=;foo.exe=55;	0	0d	1	0
+I	c:\epic games\chrome.exe	chrome.exe	Valve001	6	foo.exe=54;	0	0d	1	0
+I	c:\epic games\chrome.exe	chrome.exe	RiotWindowClass	4	!foo.exe=54;	0	0d	1	0
+I	c:\epic games\chrome.exe	chrome.exe	LWJGL	4		0	0d	1	0
+I	c:\epic games\chrome.exe	chrome.exe	grcWindow	4	tên game.exe=5955bf;tên game.exe=5955bf;	0	0d	1	0
+I	c:\epic games\chrome.exe	chrome.exe	CryENGINE	7	!cs2.exe=;	0	0d	1	0
+I	c:\epic games\chrome.exe	chrome.exe	GLFW30	2	foo.exe=54;!cs2.exe=;	0	0d	1	0
+I	c:\epic games\chrome.exe	chrome.exe	SunAwtFrame	4		0	0d	1	0
+I	c:\epic games\chrome.exe	chrome.exe	Notepad	6	foo.exe=;	0	0d	1	0
+I	c:\epic games\chrome.exe	chrome.exe		5	tên game.exe=5955bf;	0	0d	1	0
+I	c:\riot games\chrome.exe	chrome.exe	UnrealWindow	4	foo.exe=55;!cs2.exe=;	0	0d	1	0
+I	c:\riot games\chrome.exe	chrome.exe	UnityWndClass	1		0	0d	1	0
+I	c:\riot games\chrome.exe	chrome.exe	Valve001	3	tên game.exe=5955bf;!foo.exe=54;	0	0d	1	0
+I	c:\riot games\chrome.exe	chrome.exe	RiotWindowClass	5		0	0d	1	0
+I	c:\riot games\chrome.exe	chrome.exe	LWJGL	3	foo.exe=;	0	0d	1	0
+I	c:\riot games\chrome.exe	chrome.exe	grcWindow	3		0	0d	1	0
+I	c:\riot games\chrome.exe	chrome.exe	CryENGINE	1		0	0d	1	0
+I	c:\riot games\chrome.exe	chrome.exe	SDL_app	1	!foo.exe=54;foo.exe=;	0	0d	1	0
+I	c:\riot games\chrome.exe	chrome.exe	GLFW30	4	!cs2.exe=;	0	0d	1	0
+I	c:\riot games\chrome.exe	chrome.exe	SunAwtFrame	3	foo.exe=55;	0	0d	1	0
+I	c:\riot games\chrome.exe	chrome.exe	Notepad	6	foo.exe=;foo.exe=55;	0	0d	1	0
+I	c:\riot games\chrome.exe	chrome.exe		6	foo.exe=0d09c03541424344;	0	0d	1	0
+I	c:\garena\chrome.exe	chrome.exe	UnrealWindow	5	foo.exe=;foo.exe=;	0	0d	1	0
+I	c:\garena\chrome.exe	chrome.exe	UnityWndClass	4		0	0d	1	0
+I	c:\garena\chrome.exe	chrome.exe	Valve001	6		0	0d	1	0
+I	c:\garena\chrome.exe	chrome.exe	RiotWindowClass	6	foo.exe=;foo.exe=;	0	0d	1	0
+I	c:\garena\chrome.exe	chrome.exe	LWJGL	5		0	0d	1	0
+I	c:\garena\chrome.exe	chrome.exe	grcWindow	7		0	0d	1	0
+I	c:\garena\chrome.exe	chrome.exe	CryENGINE	6		0	0d	1	0
+I	c:\garena\chrome.exe	chrome.exe	SDL_app	5	foo.exe=54;foo.exe=55;	0	0d	1	0
+I	c:\garena\chrome.exe	chrome.exe	SunAwtFrame	0	tên game.exe=5955bf;	0	0d	1	0
+I	c:\garena\chrome.exe	chrome.exe	SunAwtFrame	5		0	0d	1	0
+I	c:\garena\chrome.exe	chrome.exe	Notepad	3	tên game.exe=5955bf;tên game.exe=5955bf;	0	0d	1	0
+I	c:\garena\chrome.exe	chrome.exe		2	tên game.exe=5955bf;	0	0d	1	0
+I	c:\x\brave.exe	brave.exe	UnrealWindow	1	foo.exe=;	0	0d	1	0
+I	c:\x\brave.exe	brave.exe	UnrealWindow	7	foo.exe=0d09c03541424344;	0	0d	1	0
+I	c:\x\brave.exe	brave.exe	Valve001	0		0	0d	1	0
+I	c:\x\brave.exe	brave.exe	RiotWindowClass	0	!foo.exe=54;	0	0d	1	0
+I	c:\x\brave.exe	brave.exe	RiotWindowClass	6	foo.exe=;	0	0d	1	0
+I	c:\x\brave.exe	brave.exe	LWJGL	5	foo.exe=55;tên game.exe=5955bf;	0	0d	1	0
+I	c:\x\brave.exe	brave.exe	grcWindow	2	tên game.exe=5955bf;	0	0d	1	0
+I	c:\x\brave.exe	brave.exe	CryENGINE	0	!cs2.exe=;	0	0d	1	0
+I	c:\x\brave.exe	brave.exe	SDL_app	2	!foo.exe=54;foo.exe=54;	0	0d	1	0
+I	c:\x\brave.exe	brave.exe	GLFW30	1	foo.exe=54;	0	0d	1	0
+I	c:\x\brave.exe	brave.exe	SunAwtFrame	3		0	0d	1	0
+I	c:\x\brave.exe	brave.exe	Notepad	3		0	0d	1	0
+I	c:\x\brave.exe	brave.exe		0		0	0d	1	0
+I	d:\steamapps\common\foo\brave.exe	brave.exe	UnrealWindow	1	!foo.exe=54;	0	0d	1	0
+I	d:\steamapps\common\foo\brave.exe	brave.exe	UnityWndClass	1	tên game.exe=5955bf;	0	0d	1	0
+I	d:\steamapps\common\foo\brave.exe	brave.exe	Valve001	1	!cs2.exe=;!foo.exe=54;	0	0d	1	0
+I	d:\steamapps\common\foo\brave.exe	brave.exe	RiotWindowClass	1	foo.exe=0d09c03541424344;	0	0d	1	0
+I	d:\steamapps\common\foo\brave.exe	brave.exe	LWJGL	0		0	0d	1	0
+I	d:\steamapps\common\foo\brave.exe	brave.exe	LWJGL	6	!cs2.exe=;	0	0d	1	0
+I	d:\steamapps\common\foo\brave.exe	brave.exe	grcWindow	4	foo.exe=;	0	0d	1	0
+I	d:\steamapps\common\foo\brave.exe	brave.exe	CryENGINE	5	foo.exe=0d09c03541424344;tên game.exe=5955bf;	0	0d	1	0
+I	d:\steamapps\common\foo\brave.exe	brave.exe	SDL_app	4	foo.exe=;	0	0d	1	0
+I	d:\steamapps\common\foo\brave.exe	brave.exe	GLFW30	2	tên game.exe=5955bf;	0	0d	1	0
+I	d:\steamapps\common\foo\brave.exe	brave.exe	SunAwtFrame	3	foo.exe=54;	0	0d	1	0
+I	d:\steamapps\common\foo\brave.exe	brave.exe	Notepad	5	tên game.exe=5955bf;	0	0d	1	0
+I	d:\steamapps\common\foo\brave.exe	brave.exe		1	!foo.exe=54;	0	0d	1	0
+I	c:\xboxgames\a\brave.exe	brave.exe	UnrealWindow	0	foo.exe=55;foo.exe=;	0	0d	1	0
+I	c:\xboxgames\a\brave.exe	brave.exe	UnrealWindow	7	foo.exe=54;	0	0d	1	0
+I	c:\xboxgames\a\brave.exe	brave.exe	UnityWndClass	7	tên game.exe=5955bf;	0	0d	1	0
+I	c:\xboxgames\a\brave.exe	brave.exe	Valve001	5		0	0d	1	0
+I	c:\xboxgames\a\brave.exe	brave.exe	RiotWindowClass	1		0	0d	1	0
+I	c:\xboxgames\a\brave.exe	brave.exe	LWJGL	5		0	0d	1	0
+I	c:\xboxgames\a\brave.exe	brave.exe	grcWindow	7	tên game.exe=5955bf;	0	0d	1	0
+I	c:\xboxgames\a\brave.exe	brave.exe	CryENGINE	4	tên game.exe=5955bf;	0	0d	1	0
+I	c:\xboxgames\a\brave.exe	brave.exe	SDL_app	2	!cs2.exe=;	0	0d	1	0
+I	c:\xboxgames\a\brave.exe	brave.exe	SDL_app	6	foo.exe=55;	0	0d	1	0
+I	c:\xboxgames\a\brave.exe	brave.exe	SunAwtFrame	0		0	0d	1	0
+I	c:\xboxgames\a\brave.exe	brave.exe	Notepad	0	!cs2.exe=;	0	0d	1	0
+I	c:\xboxgames\a\brave.exe	brave.exe		0	!cs2.exe=;	0	0d	1	0
+I	c:\xboxgames\a\brave.exe	brave.exe		7		0	0d	1	0
+I	c:\epic games\brave.exe	brave.exe	UnrealWindow	5	foo.exe=0d09c03541424344;tên game.exe=5955bf;	0	0d	1	0
+I	c:\epic games\brave.exe	brave.exe	UnityWndClass	4		0	0d	1	0
+I	c:\epic games\brave.exe	brave.exe	Valve001	1		0	0d	1	0
+I	c:\epic games\brave.exe	brave.exe	RiotWindowClass	0	foo.exe=54;	0	0d	1	0
+I	c:\epic games\brave.exe	brave.exe	LWJGL	0	!foo.exe=54;	0	0d	1	0
+I	c:\epic games\brave.exe	brave.exe	LWJGL	4	!foo.exe=54;	0	0d	1	0
+I	c:\epic games\brave.exe	brave.exe	grcWindow	4		0	0d	1	0
+I	c:\epic games\brave.exe	brave.exe	CryENGINE	3	foo.exe=54;	0	0d	1	0
+I	c:\epic games\brave.exe	brave.exe	SDL_app	0	foo.exe=54;	0	0d	1	0
+I	c:\epic games\brave.exe	brave.exe	GLFW30	1	foo.exe=55;	0	0d	1	0
+I	c:\epic games\brave.exe	brave.exe	SunAwtFrame	0		0	0d	1	0
+I	c:\epic games\brave.exe	brave.exe	Notepad	1	!cs2.exe=;	0	0d	1	0
+I	c:\epic games\brave.exe	brave.exe		1		0	0d	1	0
+I	c:\epic games\brave.exe	brave.exe		7	foo.exe=54;	0	0d	1	0
+I	c:\riot games\brave.exe	brave.exe	UnrealWindow	6		0	0d	1	0
+I	c:\riot games\brave.exe	brave.exe	UnityWndClass	4	!cs2.exe=;	0	0d	1	0
+I	c:\riot games\brave.exe	brave.exe	Valve001	5		0	0d	1	0
+I	c:\riot games\brave.exe	brave.exe	RiotWindowClass	7	foo.exe=0d09c03541424344;	0	0d	1	0
+I	c:\riot games\brave.exe	brave.exe	LWJGL	6	foo.exe=;	0	0d	1	0
+I	c:\riot games\brave.exe	brave.exe	grcWindow	3	foo.exe=55;	0	0d	1	0
+I	c:\riot games\brave.exe	brave.exe	CryENGINE	3	foo.exe=0d09c03541424344;foo.exe=55;	0	0d	1	0
+I	c:\riot games\brave.exe	brave.exe	SDL_app	5	foo.exe=0d09c03541424344;	0	0d	1	0
+I	c:\riot games\brave.exe	brave.exe	SunAwtFrame	1	foo.exe=55;	0	0d	1	0
+I	c:\riot games\brave.exe	brave.exe	Notepad	1	!cs2.exe=;foo.exe=;	0	0d	1	0
+I	c:\riot games\brave.exe	brave.exe	Notepad	7	!cs2.exe=;	0	0d	1	0
+I	c:\riot games\brave.exe	brave.exe		5	!cs2.exe=;	0	0d	1	0
+I	c:\garena\brave.exe	brave.exe	UnrealWindow	6	!cs2.exe=;	0	0d	1	0
+I	c:\garena\brave.exe	brave.exe	UnityWndClass	5	foo.exe=;	0	0d	1	0
+I	c:\garena\brave.exe	brave.exe	Valve001	4		0	0d	1	0
+I	c:\garena\brave.exe	brave.exe	RiotWindowClass	1	!foo.exe=54;!cs2.exe=;	0	0d	1	0
+I	c:\garena\brave.exe	brave.exe	LWJGL	2	foo.exe=54;foo.exe=;	0	0d	1	0
+I	c:\garena\brave.exe	brave.exe	grcWindow	0	!cs2.exe=;	0	0d	1	0
+I	c:\garena\brave.exe	brave.exe	CryENGINE	1	!cs2.exe=;foo.exe=54;	0	0d	1	0
+I	c:\garena\brave.exe	brave.exe	SDL_app	1	foo.exe=;tên game.exe=5955bf;	0	0d	1	0
+I	c:\garena\brave.exe	brave.exe	GLFW30	2	foo.exe=0d09c03541424344;	0	0d	1	0
+I	c:\garena\brave.exe	brave.exe	SunAwtFrame	3	foo.exe=;	0	0d	1	0
+I	c:\garena\brave.exe	brave.exe	Notepad	1	foo.exe=55;	0	0d	1	0
+I	c:\garena\brave.exe	brave.exe		2		0	0d	1	0
+I	c:\x\discord.exe	discord.exe	UnrealWindow	3	!cs2.exe=;	0	0d	0	0
+I	c:\x\discord.exe	discord.exe	UnityWndClass	0	!cs2.exe=;foo.exe=54;	0	0d	0	0
+I	c:\x\discord.exe	discord.exe	UnityWndClass	5		0	0d	0	0
+I	c:\x\discord.exe	discord.exe	Valve001	6	foo.exe=;	0	0d	0	0
+I	c:\x\discord.exe	discord.exe	LWJGL	0	!foo.exe=54;foo.exe=54;	0	0d	0	0
+I	c:\x\discord.exe	discord.exe	LWJGL	7	foo.exe=;	0	0d	0	0
+I	c:\x\discord.exe	discord.exe	grcWindow	5	foo.exe=55;!foo.exe=54;	0	0d	0	0
+I	c:\x\discord.exe	discord.exe	CryENGINE	6	foo.exe=54;	0	0d	0	0
+I	c:\x\discord.exe	discord.exe	SDL_app	6	!foo.exe=54;	0	0d	0	0
+I	c:\x\discord.exe	discord.exe	GLFW30	5		0	0d	0	0
+I	c:\x\discord.exe	discord.exe	SunAwtFrame	4		0	0d	0	0
+I	c:\x\discord.exe	discord.exe	Notepad	4	tên game.exe=5955bf;	0	0d	0	0
+I	c:\x\discord.exe	discord.exe		2		0	0d	0	0
+I	d:\steamapps\common\foo\discord.exe	discord.exe	UnrealWindow	0	tên game.exe=5955bf;	0	0d	0	0
+I	d:\steamapps\common\foo\discord.exe	discord.exe	UnityWndClass	0	!foo.exe=54;foo.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\discord.exe	discord.exe	UnityWndClass	7	tên game.exe=5955bf;!foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\discord.exe	discord.exe	Valve001	3		0	0d	0	0
+I	d:\steamapps\common\foo\discord.exe	discord.exe	RiotWindowClass	1	foo.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\discord.exe	discord.exe	LWJGL	0		0	0d	0	0
+I	d:\steamapps\common\foo\discord.exe	discord.exe	LWJGL	6	foo.exe=54;tên game.exe=5955bf;	0	0d	0	0
+I	d:\steamapps\common\foo\discord.exe	discord.exe	grcWindow	5	tên game.exe=5955bf;!cs2.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\discord.exe	discord.exe	SDL_app	0	foo.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\discord.exe	discord.exe	GLFW30	0	!foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\discord.exe	discord.exe	SunAwtFrame	1	foo.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\discord.exe	discord.exe	Notepad	0	!foo.exe=54;foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\discord.exe	discord.exe	Notepad	4	tên game.exe=5955bf;foo.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\discord.exe	discord.exe		2		0	0d	0	0
+I	c:\xboxgames\a\discord.exe	discord.exe	UnrealWindow	3		0	0d	0	0
+I	c:\xboxgames\a\discord.exe	discord.exe	UnityWndClass	4	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\xboxgames\a\discord.exe	discord.exe	Valve001	3	foo.exe=;	0	0d	0	0
+I	c:\xboxgames\a\discord.exe	discord.exe	RiotWindowClass	4	!foo.exe=54;	0	0d	0	0
+I	c:\xboxgames\a\discord.exe	discord.exe	LWJGL	5	foo.exe=0d09c03541424344;tên game.exe=5955bf;	0	0d	0	0
+I	c:\xboxgames\a\discord.exe	discord.exe	grcWindow	7	!cs2.exe=;tên game.exe=5955bf;	0	0d	0	0
+I	c:\xboxgames\a\discord.exe	discord.exe	CryENGINE	5	foo.exe=54;tên game.exe=5955bf;	0	0d	0	0
+I	c:\xboxgames\a\discord.exe	discord.exe	SDL_app	6	foo.exe=;foo.exe=55;	0	0d	0	0
+I	c:\xboxgames\a\discord.exe	discord.exe	GLFW30	5		0	0d	0	0
+I	c:\xboxgames\a\discord.exe	discord.exe	SunAwtFrame	3		0	0d	0	0
+I	c:\xboxgames\a\discord.exe	discord.exe	Notepad	3	foo.exe=54;	0	0d	0	0
+I	c:\xboxgames\a\discord.exe	discord.exe		2	foo.exe=54;	0	0d	0	0
+I	c:\epic games\discord.exe	discord.exe	UnrealWindow	1	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\epic games\discord.exe	discord.exe	UnityWndClass	0	foo.exe=55;	0	0d	0	0
+I	c:\epic games\discord.exe	discord.exe	Valve001	5		0	0d	0	0
+I	c:\epic games\discord.exe	discord.exe	RiotWindowClass	4		0	0d	0	0
+I	c:\epic games\discord.exe	discord.exe	LWJGL	1	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\epic games\discord.exe	discord.exe	LWJGL	6	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\epic games\discord.exe	discord.exe	grcWindow	5	foo.exe=;	0	0d	0	0
+I	c:\epic games\discord.exe	discord.exe	CryENGINE	1	foo.exe=54;	0	0d	0	0
+I	c:\epic games\discord.exe	discord.exe	SDL_app	3	!cs2.exe=;	0	0d	0	0
+I	c:\epic games\discord.exe	discord.exe	GLFW30	0	foo.exe=55;	0	0d	0	0
+I	c:\epic games\discord.exe	discord.exe	SunAwtFrame	2	!foo.exe=54;!cs2.exe=;	0	0d	0	0
+I	c:\epic games\discord.exe	discord.exe	Notepad	2	!cs2.exe=;	0	0d	0	0
+I	c:\epic games\discord.exe	discord.exe		3	foo.exe=55;foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\riot games\discord.exe	discord.exe	UnrealWindow	3	foo.exe=55;!cs2.exe=;	0	0d	0	0
+I	c:\riot games\discord.exe	discord.exe	UnityWndClass	5	foo.exe=;!cs2.exe=;	0	0d	0	0
+I	c:\riot games\discord.exe	discord.exe	RiotWindowClass	2	foo.exe=55;foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\riot games\discord.exe	discord.exe	LWJGL	5	foo.exe=;!cs2.exe=;	0	0d	0	0
+I	c:\riot games\discord.exe	discord.exe	grcWindow	5		0	0d	0	0
+I	c:\riot games\discord.exe	discord.exe	CryENGINE	4	tên game.exe=5955bf;	0	0d	0	0
+I	c:\riot games\discord.exe	discord.exe	GLFW30	0	!cs2.exe=;	0	0d	0	0
+I	c:\riot games\discord.exe	discord.exe	GLFW30	6	!cs2.exe=;	0	0d	0	0
+I	c:\riot games\discord.exe	discord.exe	SunAwtFrame	4	foo.exe=;	0	0d	0	0
+I	c:\riot games\discord.exe	discord.exe	Notepad	5	foo.exe=54;	0	0d	0	0
+I	c:\riot games\discord.exe	discord.exe		2	foo.exe=54;	0	0d	0	0
+I	c:\garena\discord.exe	discord.exe	UnrealWindow	2		0	0d	0	0
+I	c:\garena\discord.exe	discord.exe	UnityWndClass	2		0	0d	0	0
+I	c:\garena\discord.exe	discord.exe	Valve001	3	tên game.exe=5955bf;	0	0d	0	0
+I	c:\garena\discord.exe	discord.exe	Valve001	6	!cs2.exe=;	0	0d	0	0
+I	c:\garena\discord.exe	discord.exe	RiotWindowClass	5	!cs2.exe=;	0	0d	0	0
+I	c:\garena\discord.exe	discord.exe	LWJGL	5	foo.exe=;tên game.exe=5955bf;	0	0d	0	0
+I	c:\garena\discord.exe	discord.exe	grcWindow	2	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\garena\discord.exe	discord.exe	CryENGINE	2		0	0d	0	0
+I	c:\garena\discord.exe	discord.exe	SDL_app	1		0	0d	0	0
+I	c:\garena\discord.exe	discord.exe	GLFW30	4		0	0d	0	0
+I	c:\garena\discord.exe	discord.exe	SunAwtFrame	3	foo.exe=54;	0	0d	0	0
+I	c:\garena\discord.exe	discord.exe	Notepad	1	foo.exe=55;!cs2.exe=;	0	0d	0	0
+I	c:\garena\discord.exe	discord.exe		4	tên game.exe=5955bf;	0	0d	0	0
+I	c:\x\code.exe	code.exe	UnrealWindow	5	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\x\code.exe	code.exe	UnityWndClass	3	foo.exe=55;foo.exe=54;	0	0d	0	0
+I	c:\x\code.exe	code.exe	Valve001	4	foo.exe=55;	0	0d	0	0
+I	c:\x\code.exe	code.exe	RiotWindowClass	6	foo.exe=55;	0	0d	0	0
+I	c:\x\code.exe	code.exe	LWJGL	3	!foo.exe=54;	0	0d	0	0
+I	c:\x\code.exe	code.exe	grcWindow	5	!cs2.exe=;!foo.exe=54;	0	0d	0	0
+I	c:\x\code.exe	code.exe	CryENGINE	4		0	0d	0	0
+I	c:\x\code.exe	code.exe	SDL_app	1	foo.exe=54;	0	0d	0	0
+I	c:\x\code.exe	code.exe	GLFW30	1	foo.exe=55;	0	0d	0	0
+I	c:\x\code.exe	code.exe	SunAwtFrame	2	foo.exe=;	0	0d	0	0
+I	c:\x\code.exe	code.exe	Notepad	4	foo.exe=55;	0	0d	0	0
+I	d:\steamapps\common\foo\code.exe	code.exe	UnrealWindow	1	foo.exe=55;	0	0d	0	0
+I	d:\steamapps\common\foo\code.exe	code.exe	UnrealWindow	7	tên game.exe=5955bf;	0	0d	0	0
+I	d:\steamapps\common\foo\code.exe	code.exe	UnityWndClass	6	foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\code.exe	code.exe	Valve001	3		0	0d	0	0
+I	d:\steamapps\common\foo\code.exe	code.exe	RiotWindowClass	1	tên game.exe=5955bf;!foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\code.exe	code.exe	LWJGL	1		0	0d	0	0
+I	d:\steamapps\common\foo\code.exe	code.exe	grcWindow	0		0	0d	0	0
+I	d:\steamapps\common\foo\code.exe	code.exe	grcWindow	6	foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\code.exe	code.exe	CryENGINE	6	!foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\code.exe	code.exe	SDL_app	6		0	0d	0	0
+I	d:\steamapps\common\foo\code.exe	code.exe	GLFW30	6	foo.exe=0d09c03541424344;	0	0d	0	0
+I	d:\steamapps\common\foo\code.exe	code.exe	Notepad	1	tên game.exe=5955bf;	0	0d	0	0
+I	d:\steamapps\common\foo\code.exe	code.exe	Notepad	7	foo.exe=55;	0	0d	0	0
+I	d:\steamapps\common\foo\code.exe	code.exe		7	foo.exe=55;	0	0d	0	0
+I	c:\xboxgames\a\code.exe	code.exe	UnrealWindow	7	tên game.exe=5955bf;	0	0d	0	0
+I	c:\xboxgames\a\code.exe	code.exe	Valve001	0	foo.exe=55;	0	0d	0	0
+I	c:\xboxgames\a\code.exe	code.exe	RiotWindowClass	2	!cs2.exe=;	0	0d	0	0
+I	c:\xboxgames\a\code.exe	code.exe	LWJGL	3	!foo.exe=54;	0	0d	0	0
+I	c:\xboxgames\a\code.exe	code.exe	grcWindow	4	tên game.exe=5955bf;	0	0d	0	0
+I	c:\xboxgames\a\code.exe	code.exe	CryENGINE	4		0	0d	0	0
+I	c:\xboxgames\a\code.exe	code.exe	SDL_app	4		0	0d	0	0
+I	c:\xboxgames\a\code.exe	code.exe	GLFW30	2	tên game.exe=5955bf;	0	0d	0	0
+I	c:\xboxgames\a\code.exe	code.exe	SunAwtFrame	1	!cs2.exe=;	0	0d	0	0
+I	c:\xboxgames\a\code.exe	code.exe	SunAwtFrame	7		0	0d	0	0
+I	c:\xboxgames\a\code.exe	code.exe	Notepad	7	!cs2.exe=;	0	0d	0	0
+I	c:\xboxgames\a\code.exe	code.exe		7	!cs2.exe=;	0	0d	0	0
+I	c:\epic games\code.exe	code.exe	UnrealWindow	7	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\epic games\code.exe	code.exe	Valve001	1	tên game.exe=5955bf;	0	0d	0	0
+I	c:\epic games\code.exe	code.exe	Valve001	5	foo.exe=54;	0	0d	0	0
+I	c:\epic games\code.exe	code.exe	RiotWindowClass	3	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\epic games\code.exe	code.exe	LWJGL	1	foo.exe=;foo.exe=54;	0	0d	0	0
+I	c:\epic games\code.exe	code.exe	grcWindow	3	!foo.exe=54;	0	0d	0	0
+I	c:\epic games\code.exe	code.exe	CryENGINE	5	foo.exe=55;	0	0d	0	0
+I	c:\epic games\code.exe	code.exe	SDL_app	5	foo.exe=;	0	0d	0	0
+I	c:\epic games\code.exe	code.exe	GLFW30	3	foo.exe=;	0	0d	0	0
+I	c:\epic games\code.exe	code.exe	SunAwtFrame	5	!foo.exe=54;!cs2.exe=;	0	0d	0	0
+I	c:\epic games\code.exe	code.exe		4		0	0d	0	0
+I	c:\riot games\code.exe	code.exe	UnrealWindow	2	foo.exe=55;	0	0d	0	0
+I	c:\riot games\code.exe	code.exe	UnityWndClass	1	!foo.exe=54;	0	0d	0	0
+I	c:\riot games\code.exe	code.exe	Valve001	0	foo.exe=;foo.exe=;	0	0d	0	0
+I	c:\riot games\code.exe	code.exe	RiotWindowClass	1		0	0d	0	0
+I	c:\riot games\code.exe	code.exe	RiotWindowClass	6	foo.exe=54;!cs2.exe=;	0	0d	0	0
+I	c:\riot games\code.exe	code.exe	LWJGL	5	foo.exe=55;	0	0d	0	0
+I	c:\riot games\code.exe	code.exe	grcWindow	5		0	0d	0	0
+I	c:\riot games\code.exe	code.exe	CryENGINE	5		0	0d	0	0
+I	c:\riot games\code.exe	code.exe	GLFW30	0		0	0d	0	0
+I	c:\riot games\code.exe	code.exe	SunAwtFrame	2	foo.exe=;	0	0d	0	0
+I	c:\riot games\code.exe	code.exe	SunAwtFrame	7	foo.exe=54;	0	0d	0	0
+I	c:\riot games\code.exe	code.exe		0	foo.exe=55;	0	0d	0	0
+I	c:\garena\code.exe	code.exe	UnrealWindow	2	!cs2.exe=;	0	0d	0	0
+I	c:\garena\code.exe	code.exe	UnityWndClass	1		0	0d	0	0
+I	c:\garena\code.exe	code.exe	Valve001	0	foo.exe=55;	0	0d	0	0
+I	c:\garena\code.exe	code.exe	Valve001	6		0	0d	0	0
+I	c:\garena\code.exe	code.exe	RiotWindowClass	6		0	0d	0	0
+I	c:\garena\code.exe	code.exe	grcWindow	1	foo.exe=;	0	0d	0	0
+I	c:\garena\code.exe	code.exe	CryENGINE	2		0	0d	0	0
+I	c:\garena\code.exe	code.exe	SDL_app	0		0	0d	0	0
+I	c:\garena\code.exe	code.exe	SDL_app	6		0	0d	0	0
+I	c:\garena\code.exe	code.exe	SunAwtFrame	1	!foo.exe=54;	0	0d	0	0
+I	c:\garena\code.exe	code.exe	SunAwtFrame	7	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\garena\code.exe	code.exe	Notepad	6		0	0d	0	0
+I	c:\garena\code.exe	code.exe		5	foo.exe=55;	0	0d	0	0
+I	c:\x\explorer.exe	explorer.exe	UnrealWindow	7	foo.exe=54;	0	0d	1	0
+I	c:\x\explorer.exe	explorer.exe	UnityWndClass	5	foo.exe=;	0	0d	1	0
+I	c:\x\explorer.exe	explorer.exe	Valve001	2	foo.exe=54;	0	0d	1	0
+I	c:\x\explorer.exe	explorer.exe	RiotWindowClass	0	foo.exe=0d09c03541424344;	0	0d	1	0
+I	c:\x\explorer.exe	explorer.exe	RiotWindowClass	7	!cs2.exe=;	0	0d	1	0
+I	c:\x\explorer.exe	explorer.exe	LWJGL	5	!foo.exe=54;	0	0d	1	0
+I	c:\x\explorer.exe	explorer.exe	grcWindow	3	!cs2.exe=;foo.exe=54;	0	0d	1	0
+I	c:\x\explorer.exe	explorer.exe	CryENGINE	4	foo.exe=0d09c03541424344;	0	0d	1	0
+I	c:\x\explorer.exe	explorer.exe	SDL_app	0	!foo.exe=54;	0	0d	1	0
+I	c:\x\explorer.exe	explorer.exe	SDL_app	7	!cs2.exe=;	0	0d	1	0
+I	c:\x\explorer.exe	explorer.exe	GLFW30	7	foo.exe=54;	0	0d	1	0
+I	c:\x\explorer.exe	explorer.exe	SunAwtFrame	6		0	0d	1	0
+I	c:\x\explorer.exe	explorer.exe	Notepad	7	foo.exe=54;	0	0d	1	0
+I	d:\steamapps\common\foo\explorer.exe	explorer.exe	UnrealWindow	2		0	0d	1	0
+I	d:\steamapps\common\foo\explorer.exe	explorer.exe	UnityWndClass	7	!foo.exe=54;	0	0d	1	0
+I	d:\steamapps\common\foo\explorer.exe	explorer.exe	Valve001	7	tên game.exe=5955bf;	0	0d	1	0
+I	d:\steamapps\common\foo\explorer.exe	explorer.exe	RiotWindowClass	4	foo.exe=0d09c03541424344;foo.exe=55;	0	0d	1	0
+I	d:\steamapps\common\foo\explorer.exe	explorer.exe	LWJGL	3	!cs2.exe=;	0	0d	1	0
+I	d:\steamapps\common\foo\explorer.exe	explorer.exe	grcWindow	6	!cs2.exe=;	0	0d	1	0
+I	d:\steamapps\common\foo\explorer.exe	explorer.exe	CryENGINE	7	foo.exe=0d09c03541424344;foo.exe=;	0	0d	1	0
+I	d:\steamapps\common\foo\explorer.exe	explorer.exe	GLFW30	4	foo.exe=55;	0	0d	1	0
+I	d:\steamapps\common\foo\explorer.exe	explorer.exe	SunAwtFrame	2		0	0d	1	0
+I	d:\steamapps\common\foo\explorer.exe	explorer.exe	Notepad	1	tên game.exe=5955bf;	0	0d	1	0
+I	d:\steamapps\common\foo\explorer.exe	explorer.exe		1	foo.exe=55;	0	0d	1	0
+I	d:\steamapps\common\foo\explorer.exe	explorer.exe		7	foo.exe=0d09c03541424344;foo.exe=0d09c03541424344;	0	0d	1	0
+I	c:\xboxgames\a\explorer.exe	explorer.exe	UnityWndClass	0	foo.exe=0d09c03541424344;	0	0d	1	0
+I	c:\xboxgames\a\explorer.exe	explorer.exe	Valve001	3	foo.exe=;	0	0d	1	0
+I	c:\xboxgames\a\explorer.exe	explorer.exe	RiotWindowClass	1	foo.exe=;	0	0d	1	0
+I	c:\xboxgames\a\explorer.exe	explorer.exe	RiotWindowClass	7	!cs2.exe=;tên game.exe=5955bf;	0	0d	1	0
+I	c:\xboxgames\a\explorer.exe	explorer.exe	LWJGL	7	foo.exe=0d09c03541424344;	0	0d	1	0
+I	c:\xboxgames\a\explorer.exe	explorer.exe	CryENGINE	0	tên game.exe=5955bf;foo.exe=55;	0	0d	1	0
+I	c:\xboxgames\a\explorer.exe	explorer.exe	SDL_app	1	foo.exe=;	0	0d	1	0
+I	c:\xboxgames\a\explorer.exe	explorer.exe	SDL_app	6		0	0d	1	0
+I	c:\xboxgames\a\explorer.exe	explorer.exe	SunAwtFrame	0	!cs2.exe=;	0	0d	1	0
+I	c:\xboxgames\a\explorer.exe	explorer.exe	Notepad	5	foo.exe=54;	0	0d	1	0
+I	c:\xboxgames\a\explorer.exe	explorer.exe		4	tên game.exe=5955bf;	0	0d	1	0
+I	c:\epic games\explorer.exe	explorer.exe	UnrealWindow	5	!cs2.exe=;tên game.exe=5955bf;	0	0d	1	0
+I	c:\epic games\explorer.exe	explorer.exe	UnityWndClass	5	!cs2.exe=;foo.exe=54;	0	0d	1	0
+I	c:\epic games\explorer.exe	explorer.exe	RiotWindowClass	0	!cs2.exe=;!foo.exe=54;	0	0d	1	0
+I	c:\epic games\explorer.exe	explorer.exe	LWJGL	1	!cs2.exe=;	0	0d	1	0
+I	c:\epic games\explorer.exe	explorer.exe	LWJGL	6	foo.exe=;!cs2.exe=;	0	0d	1	0
+I	c:\epic games\explorer.exe	explorer.exe	grcWindow	4	tên game.exe=5955bf;foo.exe=0d09c03541424344;	0	0d	1	0
+I	c:\epic games\explorer.exe	explorer.exe	CryENGINE	4		0	0d	1	0
+I	c:\epic games\explorer.exe	explorer.exe	SDL_app	3		0	0d	1	0
+I	c:\epic games\explorer.exe	explorer.exe	GLFW30	0	foo.exe=55;!foo.exe=54;	0	0d	1	0
+I	c:\epic games\explorer.exe	explorer.exe	SunAwtFrame	0	foo.exe=;	0	0d	1	0
+I	c:\epic games\explorer.exe	explorer.exe	SunAwtFrame	5	foo.exe=54;	0	0d	1	0
+I	c:\epic games\explorer.exe	explorer.exe	Notepad	6		0	0d	1	0
+I	c:\epic games\explorer.exe	explorer.exe		7		0	0d	1	0
+I	c:\riot games\explorer.exe	explorer.exe	UnrealWindow	6	tên game.exe=5955bf;	0	0d	1	0
+I	c:\riot games\explorer.exe	explorer.exe	UnityWndClass	6	foo.exe=;!cs2.exe=;	0	0d	1	0
+I	c:\riot games\explorer.exe	explorer.exe	RiotWindowClass	0		0	0d	1	0
+I	c:\riot games\explorer.exe	explorer.exe	LWJGL	2		0	0d	1	0
+I	c:\riot games\explorer.exe	explorer.exe	LWJGL	7	foo.exe=54;!foo.exe=54;	0	0d	1	0
+I	c:\riot games\explorer.exe	explorer.exe	grcWindow	5	!cs2.exe=;	0	0d	1	0
+I	c:\riot games\explorer.exe	explorer.exe	CryENGINE	6		0	0d	1	0
+I	c:\riot games\explorer.exe	explorer.exe	GLFW30	0	foo.exe=0d09c03541424344;	0	0d	1	0
+I	c:\riot games\explorer.exe	explorer.exe	GLFW30	6	tên game.exe=5955bf;	0	0d	1	0
+I	c:\riot games\explorer.exe	explorer.exe	SunAwtFrame	4	foo.exe=55;	0	0d	1	0
+I	c:\riot games\explorer.exe	explorer.exe	Notepad	5		0	0d	1	0
+I	c:\riot games\explorer.exe	explorer.exe		1	foo.exe=55;	0	0d	1	0
+I	c:\riot games\explorer.exe	explorer.exe		7	foo.exe=54;!cs2.exe=;	0	0d	1	0
+I	c:\garena\explorer.exe	explorer.exe	UnrealWindow	6	foo.exe=54;foo.exe=0d09c03541424344;	0	0d	1	0
+I	c:\garena\explorer.exe	explorer.exe	UnityWndClass	7	!foo.exe=54;	0	0d	1	0
+I	c:\garena\explorer.exe	explorer.exe	RiotWindowClass	2		0	0d	1	0
+I	c:\garena\explorer.exe	explorer.exe	RiotWindowClass	7	tên game.exe=5955bf;	0	0d	1	0
+I	c:\garena\explorer.exe	explorer.exe	LWJGL	7	tên game.exe=5955bf;	0	0d	1	0
+I	c:\garena\explorer.exe	explorer.exe	grcWindow	5	!foo.exe=54;	0	0d	1	0
+I	c:\garena\explorer.exe	explorer.exe	CryENGINE	5	!foo.exe=54;foo.exe=55;	0	0d	1	0
+I	c:\garena\explorer.exe	explorer.exe	SDL_app	5	tên game.exe=5955bf;foo.exe=;	0	0d	1	0
+I	c:\garena\explorer.exe	explorer.exe	SunAwtFrame	1		0	0d	1	0
+I	c:\garena\explorer.exe	explorer.exe	Notepad	0	foo.exe=0d09c03541424344;!foo.exe=54;	0	0d	1	0
+I	c:\garena\explorer.exe	explorer.exe	Notepad	7	foo.exe=54;	0	0d	1	0
+I	c:\garena\explorer.exe	explorer.exe		6	!cs2.exe=;	0	0d	1	0
+I	c:\x\excel.exe	excel.exe	UnrealWindow	6	foo.exe=55;	1	0d	1	0
+I	c:\x\excel.exe	excel.exe	UnityWndClass	4	!cs2.exe=;	1	0d	1	0
+I	c:\x\excel.exe	excel.exe	Valve001	5	foo.exe=55;	1	0d	1	0
+I	c:\x\excel.exe	excel.exe	RiotWindowClass	5	tên game.exe=5955bf;	1	0d	1	0
+I	c:\x\excel.exe	excel.exe	LWJGL	5	foo.exe=0d09c03541424344;	1	0d	1	0
+I	c:\x\excel.exe	excel.exe	grcWindow	5	foo.exe=55;	1	0d	1	0
+I	c:\x\excel.exe	excel.exe	CryENGINE	4	foo.exe=55;	1	0d	1	0
+I	c:\x\excel.exe	excel.exe	SDL_app	3	foo.exe=0d09c03541424344;	1	0d	1	0
+I	c:\x\excel.exe	excel.exe	GLFW30	0	!cs2.exe=;	0	0d	1	0
+I	c:\x\excel.exe	excel.exe	SunAwtFrame	0		0	0d	1	0
+I	c:\x\excel.exe	excel.exe	SunAwtFrame	7	foo.exe=0d09c03541424344;	1	0d	1	0
+I	c:\x\excel.exe	excel.exe	Notepad	6	foo.exe=55;	1	0d	1	0
+I	c:\x\excel.exe	excel.exe		3	!foo.exe=54;	1	0d	1	0
+I	d:\steamapps\common\foo\excel.exe	excel.exe	UnrealWindow	1	!foo.exe=54;	1	0d	1	0
+I	d:\steamapps\common\foo\excel.exe	excel.exe	UnityWndClass	1		1	0d	1	0
+I	d:\steamapps\common\foo\excel.exe	excel.exe	Valve001	1	!cs2.exe=;	1	0d	1	0
+I	d:\steamapps\common\foo\excel.exe	excel.exe	RiotWindowClass	3	foo.exe=0d09c03541424344;	1	0d	1	0
+I	d:\steamapps\common\foo\excel.exe	excel.exe	LWJGL	2	!foo.exe=54;	1	0d	1	0
+I	d:\steamapps\common\foo\excel.exe	excel.exe	grcWindow	3	tên game.exe=5955bf;	1	0d	1	0
+I	d:\steamapps\common\foo\excel.exe	excel.exe	grcWindow	7	foo.exe=0d09c03541424344;!cs2.exe=;	1	0d	1	0
+I	d:\steamapps\common\foo\excel.exe	excel.exe	CryENGINE	4	foo.exe=54;	1	0d	1	0
+I	d:\steamapps\common\foo\excel.exe	excel.exe	SDL_app	4	foo.exe=54;	1	0d	1	0
+I	d:\steamapps\common\foo\excel.exe	excel.exe	GLFW30	2		1	0d	1	0
+I	d:\steamapps\common\foo\excel.exe	excel.exe	SunAwtFrame	2	foo.exe=0d09c03541424344;foo.exe=0d09c03541424344;	1	0d	1	0
+I	d:\steamapps\common\foo\excel.exe	excel.exe	Notepad	4	foo.exe=;	1	0d	1	0
+I	d:\steamapps\common\foo\excel.exe	excel.exe		1	!foo.exe=54;!cs2.exe=;	1	0d	1	0
+I	c:\xboxgames\a\excel.exe	excel.exe	UnrealWindow	4		1	0d	1	0
+I	c:\xboxgames\a\excel.exe	excel.exe	UnityWndClass	3	tên game.exe=5955bf;foo.exe=54;	1	0d	1	0
+I	c:\xboxgames\a\excel.exe	excel.exe	Valve001	2		1	0d	1	0
+I	c:\xboxgames\a\excel.exe	excel.exe	RiotWindowClass	1	foo.exe=;!foo.exe=54;	1	0d	1	0
+I	c:\xboxgames\a\excel.exe	excel.exe	LWJGL	0		1	0d	1	0
+I	c:\xboxgames\a\excel.exe	excel.exe	LWJGL	7		1	0d	1	0
+I	c:\xboxgames\a\excel.exe	excel.exe	grcWindow	6		1	0d	1	0
+I	c:\xboxgames\a\excel.exe	excel.exe	CryENGINE	4	!foo.exe=54;foo.exe=54;	1	0d	1	0
+I	c:\xboxgames\a\excel.exe	excel.exe	SDL_app	2	foo.exe=0d09c03541424344;	1	0d	1	0
+I	c:\xboxgames\a\excel.exe	excel.exe	SDL_app	7	foo.exe=;tên game.exe=5955bf;	1	0d	1	0
+I	c:\xboxgames\a\excel.exe	excel.exe	SunAwtFrame	0	foo.exe=0d09c03541424344;	0	0d	1	0
+I	c:\xboxgames\a\excel.exe	excel.exe	Notepad	0	foo.exe=54;	0	0d	1	0
+I	c:\xboxgames\a\excel.exe	excel.exe	Notepad	5	foo.exe=54;	1	0d	1	0
+I	c:\xboxgames\a\excel.exe	excel.exe		3	foo.exe=54;	1	0d	1	0
+I	c:\epic games\excel.exe	excel.exe	UnrealWindow	3	foo.exe=55;	1	0d	1	0
+I	c:\epic games\excel.exe	excel.exe	UnityWndClass	5	tên game.exe=5955bf;foo.exe=;	1	0d	1	0
+I	c:\epic games\excel.exe	excel.exe	Valve001	4	foo.exe=55;foo.exe=0d09c03541424344;	1	0d	1	0
+I	c:\epic games\excel.exe	excel.exe	RiotWindowClass	4	foo.exe=0d09c03541424344;	1	0d	1	0
+I	c:\epic games\excel.exe	excel.exe	LWJGL	3		1	0d	1	0
+I	c:\epic games\excel.exe	excel.exe	grcWindow	2	foo.exe=54;	1	0d	1	0
+I	c:\epic games\excel.exe	excel.exe	CryENGINE	6	foo.exe=54;foo.exe=55;	1	0d	1	0
+I	c:\epic games\excel.exe	excel.exe	GLFW30	0	foo.exe=54;	0	0d	1	0
+I	c:\epic games\excel.exe	excel.exe	SunAwtFrame	1	tên game.exe=5955bf;!foo.exe=54;	1	0d	1	0
+I	c:\epic games\excel.exe	excel.exe	Notepad	0	!foo.exe=54;	0	0d	1	0
+I	c:\epic games\excel.exe	excel.exe	Notepad	5		1	0d	1	0
+I	c:\epic games\excel.exe	excel.exe		5	!foo.exe=54;	1	0d	1	0
+I	c:\riot games\excel.exe	excel.exe	UnrealWindow	5	!cs2.exe=;	1	0d	1	0
+I	c:\riot games\excel.exe	excel.exe	UnityWndClass	4	foo.exe=54;	1	0d	1	0
+I	c:\riot games\excel.exe	excel.exe	Valve001	2		1	0d	1	0
+I	c:\riot games\excel.exe	excel.exe	RiotWindowClass	2	tên game.exe=5955bf;	1	0d	1	0
+I	c:\riot games\excel.exe	excel.exe	LWJGL	2		1	0d	1	0
+I	c:\riot games\excel.exe	excel.exe	grcWindow	1	foo.exe=;	1	0d	1	0
+I	c:\riot games\excel.exe	excel.exe	grcWindow	7	!foo.exe=54;foo.exe=;	1	0d	1	0
+I	c:\riot games\excel.exe	excel.exe	SDL_app	0	tên game.exe=5955bf;	0	0d	1	0
+I	c:\riot games\excel.exe	excel.exe	SDL_app	6	foo.exe=0d09c03541424344;foo.exe=54;	1	0d	1	0
+I	c:\riot games\excel.exe	excel.exe	GLFW30	6	foo.exe=54;foo.exe=;	1	0d	1	0
+I	c:\riot games\excel.exe	excel.exe	SunAwtFrame	5	foo.exe=55;	1	0d	1	0
+I	c:\riot games\excel.exe	excel.exe	Notepad	3	foo.exe=54;	1	0d	1	0
+I	c:\riot games\excel.exe	excel.exe		4	tên game.exe=5955bf;	1	0d	1	0
+I	c:\garena\excel.exe	excel.exe	UnrealWindow	3	tên game.exe=5955bf;!foo.exe=54;	1	0d	1	0
+I	c:\garena\excel.exe	excel.exe	UnityWndClass	3	foo.exe=55;	1	0d	1	0
+I	c:\garena\excel.exe	excel.exe	Valve001	2	tên game.exe=5955bf;!foo.exe=54;	1	0d	1	0
+I	c:\garena\excel.exe	excel.exe	RiotWindowClass	0		1	0d	1	0
+I	c:\garena\excel.exe	excel.exe	RiotWindowClass	5	foo.exe=54;	1	0d	1	0
+I	c:\garena\excel.exe	excel.exe	LWJGL	3	!foo.exe=54;	1	0d	1	0
+I	c:\garena\excel.exe	excel.exe	grcWindow	0		1	0d	1	0
+I	c:\garena\excel.exe	excel.exe	grcWindow	7	foo.exe=;	1	0d	1	0
+I	c:\garena\excel.exe	excel.exe	SDL_app	1	tên game.exe=5955bf;	1	0d	1	0
+I	c:\garena\excel.exe	excel.exe	GLFW30	0	!cs2.exe=;	0	0d	1	0
+I	c:\garena\excel.exe	excel.exe	GLFW30	7		1	0d	1	0
+I	c:\garena\excel.exe	excel.exe	Notepad	2	tên game.exe=5955bf;	1	0d	1	0
+I	c:\garena\excel.exe	excel.exe		4	foo.exe=0d09c03541424344;	1	0d	1	0
+I	c:\x\searchhost.exe	searchhost.exe	UnrealWindow	0	foo.exe=54;!cs2.exe=;	1	0d	1	0
+I	c:\x\searchhost.exe	searchhost.exe	UnityWndClass	1	foo.exe=;	1	0d	1	0
+I	c:\x\searchhost.exe	searchhost.exe	UnityWndClass	7	!cs2.exe=;!cs2.exe=;	1	0d	1	0
+I	c:\x\searchhost.exe	searchhost.exe	Valve001	5	foo.exe=54;tên game.exe=5955bf;	1	0d	1	0
+I	c:\x\searchhost.exe	searchhost.exe	LWJGL	1		1	0d	1	0
+I	c:\x\searchhost.exe	searchhost.exe	grcWindow	0	!cs2.exe=;	1	0d	1	0
+I	c:\x\searchhost.exe	searchhost.exe	grcWindow	6	!foo.exe=54;	1	0d	1	0
+I	c:\x\searchhost.exe	searchhost.exe	SDL_app	2	foo.exe=0d09c03541424344;	1	0d	1	0
+I	c:\x\searchhost.exe	searchhost.exe	SDL_app	7	foo.exe=0d09c03541424344;	1	0d	1	0
+I	c:\x\searchhost.exe	searchhost.exe	SunAwtFrame	0	foo.exe=54;foo.exe=0d09c03541424344;	0	0d	1	0
+I	c:\x\searchhost.exe	searchhost.exe	SunAwtFrame	6	tên game.exe=5955bf;	1	0d	1	0
+I	c:\x\searchhost.exe	searchhost.exe	Notepad	5	!cs2.exe=;	1	0d	1	0
+I	c:\x\searchhost.exe	searchhost.exe		7	foo.exe=55;foo.exe=;	1	0d	1	0
+I	d:\steamapps\common\foo\searchhost.exe	searchhost.exe	UnrealWindow	5		1	0d	1	0
+I	d:\steamapps\common\foo\searchhost.exe	searchhost.exe	UnityWndClass	5		1	0d	1	0
+I	d:\steamapps\common\foo\searchhost.exe	searchhost.exe	Valve001	5	foo.exe=0d09c03541424344;tên game.exe=5955bf;	1	0d	1	0
+I	d:\steamapps\common\foo\searchhost.exe	searchhost.exe	RiotWindowClass	4	tên game.exe=5955bf;	1	0d	1	0
+I	d:\steamapps\common\foo\searchhost.exe	searchhost.exe	LWJGL	2	foo.exe=0d09c03541424344;	1	0d	1	0
+I	d:\steamapps\common\foo\searchhost.exe	searchhost.exe	grcWindow	1	foo.exe=0d09c03541424344;	1	0d	1	0
+I	d:\steamapps\common\foo\searchhost.exe	searchhost.exe	CryENGINE	1	!foo.exe=54;	1	0d	1	0
+I	d:\steamapps\common\foo\searchhost.exe	searchhost.exe	CryENGINE	7	foo.exe=55;	1	0d	1	0
+I	d:\steamapps\common\foo\searchhost.exe	searchhost.exe	GLFW30	3	foo.exe=;	1	0d	1	0
+I	d:\steamapps\common\foo\searchhost.exe	searchhost.exe	SunAwtFrame	2		1	0d	1	0
+I	d:\steamapps\common\foo\searchhost.exe	searchhost.exe	Notepad	3	!cs2.exe=;foo.exe=54;	1	0d	1	0
+I	d:\steamapps\common\foo\searchhost.exe	searchhost.exe		5	foo.exe=;foo.exe=54;	1	0d	1	0
+I	c:\xboxgames\a\searchhost.exe	searchhost.exe	UnrealWindow	3	foo.exe=0d09c03541424344;	1	0d	1	0
+I	c:\xboxgames\a\searchhost.exe	searchhost.exe	UnityWndClass	7	foo.exe=0d09c03541424344;foo.exe=54;	1	0d	1	0
+I	c:\xboxgames\a\searchhost.exe	searchhost.exe	Valve001	6	!foo.exe=54;	1	0d	1	0
+I	c:\xboxgames\a\searchhost.exe	searchhost.exe	RiotWindowClass	6	foo.exe=55;	1	0d	1	0
+I	c:\xboxgames\a\searchhost.exe	searchhost.exe	LWJGL	3	tên game.exe=5955bf;tên game.exe=5955bf;	1	0d	1	0
+I	c:\xboxgames\a\searchhost.exe	searchhost.exe	grcWindow	0	foo.exe=54;	1	0d	1	0
+I	c:\xboxgames\a\searchhost.exe	searchhost.exe	CryENGINE	0		1	0d	1	0
+I	c:\xboxgames\a\searchhost.exe	searchhost.exe	CryENGINE	6		1	0d	1	0
+I	c:\xboxgames\a\searchhost.exe	searchhost.exe	SDL_app	7	foo.exe=55;	1	0d	1	0
+I	c:\xboxgames\a\searchhost.exe	searchhost.exe	GLFW30	7	foo.exe=0d09c03541424344;	1	0d	1	0
+I	c:\xboxgames\a\searchhost.exe	searchhost.exe	Notepad	1		1	0d	1	0
+I	c:\xboxgames\a\searchhost.exe	searchhost.exe	Notepad	7	foo.exe=55;foo.exe=55;	1	0d	1	0
+I	c:\xboxgames\a\searchhost.exe	searchhost.exe		5	foo.exe=0d09c03541424344;	1	0d	1	0
+I	c:\epic games\searchhost.exe	searchhost.exe	UnrealWindow	5	foo.exe=55;foo.exe=;	1	0d	1	0
+I	c:\epic games\searchhost.exe	searchhost.exe	UnityWndClass	5	tên game.exe=5955bf;	1	0d	1	0
+I	c:\epic games\searchhost.exe	searchhost.exe	Valve001	4	foo.exe=54;foo.exe=0d09c03541424344;	1	0d	1	0
+I	c:\epic games\searchhost.exe	searchhost.exe	RiotWindowClass	6	foo.exe=0d09c03541424344;	1	0d	1	0
+I	c:\epic games\searchhost.exe	searchhost.exe	LWJGL	4	foo.exe=0d09c03541424344;	1	0d	1	0
+I	c:\epic games\searchhost.exe	searchhost.exe	grcWindow	1	foo.exe=54;!foo.exe=54;	1	0d	1	0
+I	c:\epic games\searchhost.exe	searchhost.exe	CryENGINE	0	!foo.exe=54;	1	0d	1	0
+I	c:\epic games\searchhost.exe	searchhost.exe	SDL_app	0		0	0d	1	0
+I	c:\epic games\searchhost.exe	searchhost.exe	GLFW30	2	!cs2.exe=;	1	0d	1	0
+I	c:\epic games\searchhost.exe	searchhost.exe	SunAwtFrame	0		0	0d	1	0
+I	c:\epic games\searchhost.exe	searchhost.exe	Notepad	0	foo.exe=0d09c03541424344;foo.exe=0d09c03541424344;	0	0d	1	0
+I	c:\epic games\searchhost.exe	searchhost.exe	Notepad	6	foo.exe=0d09c03541424344;	1	0d	1	0
+I	c:\epic games\searchhost.exe	searchhost.exe		2	foo.exe=54;	1	0d	1	0
+I	c:\riot games\searchhost.exe	searchhost.exe	UnrealWindow	5	!cs2.exe=;	1	0d	1	0
+I	c:\riot games\searchhost.exe	searchhost.exe	UnityWndClass	3	foo.exe=54;	1	0d	1	0
+I	c:\riot games\searchhost.exe	searchhost.exe	Valve001	1	!foo.exe=54;foo.exe=;	1	0d	1	0
+I	c:\riot games\searchhost.exe	searchhost.exe	RiotWindowClass	3	foo.exe=55;	1	0d	1	0
+I	c:\riot games\searchhost.exe	searchhost.exe	LWJGL	3	foo.exe=0d09c03541424344;	1	0d	1	0
+I	c:\riot games\searchhost.exe	searchhost.exe	grcWindow	3	!foo.exe=54;	1	0d	1	0
+I	c:\riot games\searchhost.exe	searchhost.exe	CryENGINE	1		1	0d	1	0
+I	c:\riot games\searchhost.exe	searchhost.exe	SDL_app	0	!cs2.exe=;	0	0d	1	0
+I	c:\riot games\searchhost.exe	searchhost.exe	GLFW30	4	tên game.exe=5955bf;	1	0d	1	0
+I	c:\riot games\searchhost.exe	searchhost.exe	SunAwtFrame	1	foo.exe=55;	1	0d	1	0
+I	c:\riot games\searchhost.exe	searchhost.exe	Notepad	0	!cs2.exe=;	0	0d	1	0
+I	c:\riot games\searchhost.exe	searchhost.exe	Notepad	6	!cs2.exe=;foo.exe=;	1	0d	1	0
+I	c:\riot games\searchhost.exe	searchhost.exe		7	!cs2.exe=;	1	0d	1	0
+I	c:\garena\searchhost.exe	searchhost.exe	UnrealWindow	6	foo.exe=0d09c03541424344;	1	0d	1	0
+I	c:\garena\searchhost.exe	searchhost.exe	UnityWndClass	7		1	0d	1	0
+I	c:\garena\searchhost.exe	searchhost.exe	Valve001	3	foo.exe=55;foo.exe=0d09c03541424344;	1	0d	1	0
+I	c:\garena\searchhost.exe	searchhost.exe	RiotWindowClass	5	foo.exe=55;foo.exe=55;	1	0d	1	0
+I	c:\garena\searchhost.exe	searchhost.exe	LWJGL	5	foo.exe=55;foo.exe=54;	1	0d	1	0
+I	c:\garena\searchhost.exe	searchhost.exe	grcWindow	5	foo.exe=;	1	0d	1	0
+I	c:\garena\searchhost.exe	searchhost.exe	CryENGINE	5	!cs2.exe=;tên game.exe=5955bf;	1	0d	1	0
+I	c:\garena\searchhost.exe	searchhost.exe	SDL_app	4	tên game.exe=5955bf;	1	0d	1	0
+I	c:\garena\searchhost.exe	searchhost.exe	GLFW30	1	foo.exe=0d09c03541424344;	1	0d	1	0
+I	c:\garena\searchhost.exe	searchhost.exe	SunAwtFrame	7		1	0d	1	0
+I	c:\garena\searchhost.exe	searchhost.exe	Notepad	5	tên game.exe=5955bf;	1	0d	1	0
+I	c:\garena\searchhost.exe	searchhost.exe		6	tên game.exe=5955bf;!cs2.exe=;	1	0d	1	0
+I	c:\x\blender.exe	blender.exe	UnrealWindow	7	foo.exe=54;	0	0d	0	0
+I	c:\x\blender.exe	blender.exe	UnityWndClass	6	!cs2.exe=;	0	0d	0	0
+I	c:\x\blender.exe	blender.exe	RiotWindowClass	0		0	0d	0	0
+I	c:\x\blender.exe	blender.exe	RiotWindowClass	7	foo.exe=54;	0	0d	0	0
+I	c:\x\blender.exe	blender.exe	LWJGL	7		0	0d	0	0
+I	c:\x\blender.exe	blender.exe	grcWindow	6	foo.exe=;	0	0d	0	0
+I	c:\x\blender.exe	blender.exe	CryENGINE	4	foo.exe=54;!foo.exe=54;	0	0d	0	0
+I	c:\x\blender.exe	blender.exe	SDL_app	4	foo.exe=55;	0	0d	0	0
+I	c:\x\blender.exe	blender.exe	GLFW30	4	tên game.exe=5955bf;	0	0d	0	0
+I	c:\x\blender.exe	blender.exe	SunAwtFrame	6	foo.exe=55;	0	0d	0	0
+I	c:\x\blender.exe	blender.exe		0	foo.exe=;foo.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\blender.exe	blender.exe	UnrealWindow	0		0	0d	0	0
+I	d:\steamapps\common\foo\blender.exe	blender.exe	UnityWndClass	4		0	0d	0	0
+I	d:\steamapps\common\foo\blender.exe	blender.exe	Valve001	3	foo.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\blender.exe	blender.exe	RiotWindowClass	4	!foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\blender.exe	blender.exe	LWJGL	7	foo.exe=54;foo.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\blender.exe	blender.exe	grcWindow	5		0	0d	0	0
+I	d:\steamapps\common\foo\blender.exe	blender.exe	SDL_app	1		0	0d	0	0
+I	d:\steamapps\common\foo\blender.exe	blender.exe	GLFW30	0	foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\blender.exe	blender.exe	GLFW30	5	foo.exe=55;!cs2.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\blender.exe	blender.exe	SunAwtFrame	4	foo.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\blender.exe	blender.exe	Notepad	5	!cs2.exe=;	0	0d	0	0
+I	c:\xboxgames\a\blender.exe	blender.exe	UnrealWindow	0	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\xboxgames\a\blender.exe	blender.exe	UnrealWindow	7	foo.exe=0d09c03541424344;foo.exe=54;	0	0d	0	0
+I	c:\xboxgames\a\blender.exe	blender.exe	Valve001	1	!foo.exe=54;	0	0d	0	0
+I	c:\xboxgames\a\blender.exe	blender.exe	RiotWindowClass	0		0	0d	0	0
+I	c:\xboxgames\a\blender.exe	blender.exe	LWJGL	1	!cs2.exe=;	0	0d	0	0
+I	c:\xboxgames\a\blender.exe	blender.exe	grcWindow	1		0	0d	0	0
+I	c:\xboxgames\a\blender.exe	blender.exe	grcWindow	7	foo.exe=;foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\xboxgames\a\blender.exe	blender.exe	CryENGINE	5	foo.exe=54;	0	0d	0	0
+I	c:\xboxgames\a\blender.exe	blender.exe	SDL_app	3		0	0d	0	0
+I	c:\xboxgames\a\blender.exe	blender.exe	GLFW30	3	!cs2.exe=;	0	0d	0	0
+I	c:\xboxgames\a\blender.exe	blender.exe	SunAwtFrame	1	foo.exe=55;!cs2.exe=;	0	0d	0	0
+I	c:\xboxgames\a\blender.exe	blender.exe	SunAwtFrame	6		0	0d	0	0
+I	c:\xboxgames\a\blender.exe	blender.exe	Notepad	5	!foo.exe=54;	0	0d	0	0
+I	c:\xboxgames\a\blender.exe	blender.exe		5	foo.exe=55;	0	0d	0	0
+I	c:\epic games\blender.exe	blender.exe	UnrealWindow	6	!foo.exe=54;	0	0d	0	0
+I	c:\epic games\blender.exe	blender.exe	UnityWndClass	5		0	0d	0	0
+I	c:\epic games\blender.exe	blender.exe	Valve001	4	!cs2.exe=;	0	0d	0	0
+I	c:\epic games\blender.exe	blender.exe	RiotWindowClass	4		0	0d	0	0
+I	c:\epic games\blender.exe	blender.exe	LWJGL	6	tên game.exe=5955bf;	0	0d	0	0
+I	c:\epic games\blender.exe	blender.exe	grcWindow	6	tên game.exe=5955bf;	0	0d	0	0
+I	c:\epic games\blender.exe	blender.exe	CryENGINE	6	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\epic games\blender.exe	blender.exe	SDL_app	5	tên game.exe=5955bf;tên game.exe=5955bf;	0	0d	0	0
+I	c:\epic games\blender.exe	blender.exe	GLFW30	4	!foo.exe=54;	0	0d	0	0
+I	c:\epic games\blender.exe	blender.exe	SunAwtFrame	5	foo.exe=0d09c03541424344;!foo.exe=54;	0	0d	0	0
+I	c:\epic games\blender.exe	blender.exe	Notepad	3	foo.exe=54;!foo.exe=54;	0	0d	0	0
+I	c:\epic games\blender.exe	blender.exe		1		0	0d	0	0
+I	c:\epic games\blender.exe	blender.exe		6		0	0d	0	0
+I	c:\riot games\blender.exe	blender.exe	UnrealWindow	7		0	0d	0	0
+I	c:\riot games\blender.exe	blender.exe	UnityWndClass	7		0	0d	0	0
+I	c:\riot games\blender.exe	blender.exe	Valve001	5	foo.exe=;	0	0d	0	0
+I	c:\riot games\blender.exe	blender.exe	RiotWindowClass	3	!foo.exe=54;!foo.exe=54;	0	0d	0	0
+I	c:\riot games\blender.exe	blender.exe	LWJGL	2	foo.exe=54;	0	0d	0	0
+I	c:\riot games\blender.exe	blender.exe	LWJGL	7	!foo.exe=54;!foo.exe=54;	0	0d	0	0
+I	c:\riot games\blender.exe	blender.exe	grcWindow	6	foo.exe=;	0	0d	0	0
+I	c:\riot games\blender.exe	blender.exe	CryENGINE	6	tên game.exe=5955bf;foo.exe=55;	0	0d	0	0
+I	c:\riot games\blender.exe	blender.exe	SDL_app	4	!foo.exe=54;foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\riot games\blender.exe	blender.exe	GLFW30	4	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\riot games\blender.exe	blender.exe	SunAwtFrame	6	tên game.exe=5955bf;tên game.exe=5955bf;	0	0d	0	0
+I	c:\riot games\blender.exe	blender.exe	Notepad	7	tên game.exe=5955bf;	0	0d	0	0
+I	c:\garena\blender.exe	blender.exe	UnrealWindow	2	tên game.exe=5955bf;	0	0d	0	0
+I	c:\garena\blender.exe	blender.exe	UnityWndClass	5		0	0d	0	0
+I	c:\garena\blender.exe	blender.exe	Valve001	3	foo.exe=54;	0	0d	0	0
+I	c:\garena\blender.exe	blender.exe	RiotWindowClass	2	foo.exe=;	0	0d	0	0
+I	c:\garena\blender.exe	blender.exe	LWJGL	0	!foo.exe=54;foo.exe=55;	0	0d	0	0
+I	c:\garena\blender.exe	blender.exe	LWJGL	7	foo.exe=55;foo.exe=;	0	0d	0	0
+I	c:\garena\blender.exe	blender.exe	CryENGINE	0		0	0d	0	0
+I	c:\garena\blender.exe	blender.exe	SDL_app	0	!cs2.exe=;	0	0d	0	0
+I	c:\garena\blender.exe	blender.exe	GLFW30	0	foo.exe=54;	0	0d	0	0
+I	c:\garena\blender.exe	blender.exe	GLFW30	7		0	0d	0	0
+I	c:\garena\blender.exe	blender.exe	SunAwtFrame	7	tên game.exe=5955bf;tên game.exe=5955bf;	0	0d	0	0
+I	c:\garena\blender.exe	blender.exe		0	tên game.exe=5955bf;	0	0d	0	0
+I	c:\x\unity.exe	unity.exe	UnrealWindow	2		0	0d	0	0
+I	c:\x\unity.exe	unity.exe	UnityWndClass	3	foo.exe=54;foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\x\unity.exe	unity.exe	Valve001	2	!cs2.exe=;	0	0d	0	0
+I	c:\x\unity.exe	unity.exe	RiotWindowClass	3	foo.exe=55;	0	0d	0	0
+I	c:\x\unity.exe	unity.exe	LWJGL	4		0	0d	0	0
+I	c:\x\unity.exe	unity.exe	grcWindow	7		0	0d	0	0
+I	c:\x\unity.exe	unity.exe	CryENGINE	6		0	0d	0	0
+I	c:\x\unity.exe	unity.exe	SDL_app	4	!foo.exe=54;	0	0d	0	0
+I	c:\x\unity.exe	unity.exe	GLFW30	4	!cs2.exe=;	0	0d	0	0
+I	c:\x\unity.exe	unity.exe	SunAwtFrame	3	foo.exe=;	0	0d	0	0
+I	c:\x\unity.exe	unity.exe	Notepad	3	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\x\unity.exe	unity.exe		1	foo.exe=;!cs2.exe=;	0	0d	0	0
+I	c:\x\unity.exe	unity.exe		7		0	0d	0	0
+I	d:\steamapps\common\foo\unity.exe	unity.exe	UnityWndClass	0		0	0d	0	0
+I	d:\steamapps\common\foo\unity.exe	unity.exe	Valve001	1	foo.exe=0d09c03541424344;foo.exe=55;	0	0d	0	0
+I	d:\steamapps\common\foo\unity.exe	unity.exe	RiotWindowClass	0	foo.exe=55;	0	0d	0	0
+I	d:\steamapps\common\foo\unity.exe	unity.exe	RiotWindowClass	5	!foo.exe=54;foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\unity.exe	unity.exe	LWJGL	7		0	0d	0	0
+I	d:\steamapps\common\foo\unity.exe	unity.exe	CryENGINE	1	foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\unity.exe	unity.exe	CryENGINE	6	!foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\unity.exe	unity.exe	GLFW30	1	tên game.exe=5955bf;	0	0d	0	0
+I	d:\steamapps\common\foo\unity.exe	unity.exe	SunAwtFrame	0	!foo.exe=54;foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\unity.exe	unity.exe	SunAwtFrame	7	foo.exe=55;!cs2.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\unity.exe	unity.exe	Notepad	7	!cs2.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\unity.exe	unity.exe		5	foo.exe=54;foo.exe=55;	0	0d	0	0
+I	c:\xboxgames\a\unity.exe	unity.exe	UnrealWindow	5	foo.exe=;	0	0d	0	0
+I	c:\xboxgames\a\unity.exe	unity.exe	UnityWndClass	3	tên game.exe=5955bf;	0	0d	0	0
+I	c:\xboxgames\a\unity.exe	unity.exe	Valve001	1	tên game.exe=5955bf;	0	0d	0	0
+I	c:\xboxgames\a\unity.exe	unity.exe	RiotWindowClass	0		0	0d	0	0
+I	c:\xboxgames\a\unity.exe	unity.exe	RiotWindowClass	7	!foo.exe=54;	0	0d	0	0
+I	c:\xboxgames\a\unity.exe	unity.exe	grcWindow	0	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\xboxgames\a\unity.exe	unity.exe	grcWindow	7	tên game.exe=5955bf;	0	0d	0	0
+I	c:\xboxgames\a\unity.exe	unity.exe	CryENGINE	4	foo.exe=54;	0	0d	0	0
+I	c:\xboxgames\a\unity.exe	unity.exe	SDL_app	4	!foo.exe=54;	0	0d	0	0
+I	c:\xboxgames\a\unity.exe	unity.exe	GLFW30	3	foo.exe=54;	0	0d	0	0
+I	c:\xboxgames\a\unity.exe	unity.exe	SunAwtFrame	1	tên game.exe=5955bf;!foo.exe=54;	0	0d	0	0
+I	c:\xboxgames\a\unity.exe	unity.exe	SunAwtFrame	7	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\xboxgames\a\unity.exe	unity.exe	Notepad	6	!cs2.exe=;	0	0d	0	0
+I	c:\xboxgames\a\unity.exe	unity.exe		5		0	0d	0	0
+I	c:\epic games\unity.exe	unity.exe	UnrealWindow	2	!cs2.exe=;	0	0d	0	0
+I	c:\epic games\unity.exe	unity.exe	UnityWndClass	0		0	0d	0	0
+I	c:\epic games\unity.exe	unity.exe	Valve001	0	foo.exe=55;	0	0d	0	0
+I	c:\epic games\unity.exe	unity.exe	RiotWindowClass	4	foo.exe=;	0	0d	0	0
+I	c:\epic games\unity.exe	unity.exe	LWJGL	4		0	0d	0	0
+I	c:\epic games\unity.exe	unity.exe	grcWindow	6	foo.exe=0d09c03541424344;foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\epic games\unity.exe	unity.exe	CryENGINE	6		0	0d	0	0
+I	c:\epic games\unity.exe	unity.exe	SDL_app	5	!cs2.exe=;foo.exe=;	0	0d	0	0
+I	c:\epic games\unity.exe	unity.exe	GLFW30	4		0	0d	0	0
+I	c:\epic games\unity.exe	unity.exe	SunAwtFrame	6	tên game.exe=5955bf;foo.exe=55;	0	0d	0	0
+I	c:\epic games\unity.exe	unity.exe		0	!foo.exe=54;	0	0d	0	0
+I	c:\epic games\unity.exe	unity.exe		7	foo.exe=;	0	0d	0	0
+I	c:\riot games\unity.exe	unity.exe	UnrealWindow	5		0	0d	0	0
+I	c:\riot games\unity.exe	unity.exe	Valve001	0	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\riot games\unity.exe	unity.exe	RiotWindowClass	1	foo.exe=55;	0	0d	0	0
+I	c:\riot games\unity.exe	unity.exe	RiotWindowClass	7	foo.exe=55;!foo.exe=54;	0	0d	0	0
+I	c:\riot games\unity.exe	unity.exe	LWJGL	4	foo.exe=55;	0	0d	0	0
+I	c:\riot games\unity.exe	unity.exe	grcWindow	2		0	0d	0	0
+I	c:\riot games\unity.exe	unity.exe	CryENGINE	1	foo.exe=;foo.exe=54;	0	0d	0	0
+I	c:\riot games\unity.exe	unity.exe	SDL_app	3	!cs2.exe=;	0	0d	0	0
+I	c:\riot games\unity.exe	unity.exe	GLFW30	5	!cs2.exe=;	0	0d	0	0
+I	c:\riot games\unity.exe	unity.exe	Notepad	1		0	0d	0	0
+I	c:\riot games\unity.exe	unity.exe		0		0	0d	0	0
+I	c:\riot games\unity.exe	unity.exe		5		0	0d	0	0
+I	c:\garena\unity.exe	unity.exe	UnrealWindow	5	foo.exe=;	0	0d	0	0
+I	c:\garena\unity.exe	unity.exe	UnityWndClass	5	foo.exe=;	0	0d	0	0
+I	c:\garena\unity.exe	unity.exe	Valve001	5	foo.exe=55;	0	0d	0	0
+I	c:\garena\unity.exe	unity.exe	RiotWindowClass	5	tên game.exe=5955bf;	0	0d	0	0
+I	c:\garena\unity.exe	unity.exe	LWJGL	2		0	0d	0	0
+I	c:\garena\unity.exe	unity.exe	LWJGL	7	foo.exe=55;	0	0d	0	0
+I	c:\garena\unity.exe	unity.exe	CryENGINE	3	foo.exe=;foo.exe=54;	0	0d	0	0
+I	c:\garena\unity.exe	unity.exe	CryENGINE	7	foo.exe=54;	0	0d	0	0
+I	c:\garena\unity.exe	unity.exe	SDL_app	7		0	0d	0	0
+I	c:\garena\unity.exe	unity.exe	GLFW30	4	foo.exe=0d09c03541424344;!cs2.exe=;	0	0d	0	0
+I	c:\garena\unity.exe	unity.exe	SunAwtFrame	5		0	0d	0	0
+I	c:\garena\unity.exe	unity.exe	Notepad	4	foo.exe=55;	0	0d	0	0
+I	c:\garena\unity.exe	unity.exe		5	!foo.exe=54;	0	0d	0	0
+I	c:\x\applicationframehost.exe	applicationframehost.exe	UnrealWindow	6	foo.exe=54;foo.exe=;	0	0d	0	0
+I	c:\x\applicationframehost.exe	applicationframehost.exe	UnityWndClass	7	foo.exe=;	0	0d	0	0
+I	c:\x\applicationframehost.exe	applicationframehost.exe	RiotWindowClass	0	tên game.exe=5955bf;	0	0d	0	0
+I	c:\x\applicationframehost.exe	applicationframehost.exe	LWJGL	2		0	0d	0	0
+I	c:\x\applicationframehost.exe	applicationframehost.exe	LWJGL	6	!foo.exe=54;	0	0d	0	0
+I	c:\x\applicationframehost.exe	applicationframehost.exe	grcWindow	6	!cs2.exe=;tên game.exe=5955bf;	0	0d	0	0
+I	c:\x\applicationframehost.exe	applicationframehost.exe	SDL_app	2	foo.exe=54;!cs2.exe=;	0	0d	0	0
+I	c:\x\applicationframehost.exe	applicationframehost.exe	GLFW30	3		0	0d	0	0
+I	c:\x\applicationframehost.exe	applicationframehost.exe	SunAwtFrame	6	tên game.exe=5955bf;	0	0d	0	0
+I	c:\x\applicationframehost.exe	applicationframehost.exe	Notepad	7	foo.exe=55;	0	0d	0	0
+I	c:\x\applicationframehost.exe	applicationframehost.exe		6	tên game.exe=5955bf;	0	0d	0	0
+I	d:\steamapps\common\foo\applicationframehost.exe	applicationframehost.exe	UnityWndClass	1		0	0d	0	0
+I	d:\steamapps\common\foo\applicationframehost.exe	applicationframehost.exe	Valve001	2		0	0d	0	0
+I	d:\steamapps\common\foo\applicationframehost.exe	applicationframehost.exe	RiotWindowClass	3	tên game.exe=5955bf;!foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\applicationframehost.exe	applicationframehost.exe	LWJGL	5	foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\applicationframehost.exe	applicationframehost.exe	grcWindow	1	tên game.exe=5955bf;	0	0d	0	0
+I	d:\steamapps\common\foo\applicationframehost.exe	applicationframehost.exe	CryENGINE	0	foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\applicationframehost.exe	applicationframehost.exe	SDL_app	1	foo.exe=55;	0	0d	0	0
+I	d:\steamapps\common\foo\applicationframehost.exe	applicationframehost.exe	SDL_app	7		0	0d	0	0
+I	d:\steamapps\common\foo\applicationframehost.exe	applicationframehost.exe	SunAwtFrame	0	tên game.exe=5955bf;foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\applicationframehost.exe	applicationframehost.exe	SunAwtFrame	5		0	0d	0	0
+I	d:\steamapps\common\foo\applicationframehost.exe	applicationframehost.exe	Notepad	2	!cs2.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\applicationframehost.exe	applicationframehost.exe		0	!foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\applicationframehost.exe	applicationframehost.exe		7		0	0d	0	0
+I	c:\xboxgames\a\applicationframehost.exe	applicationframehost.exe	UnrealWindow	6	foo.exe=55;	0	0d	0	0
+I	c:\xboxgames\a\applicationframehost.exe	applicationframehost.exe	UnityWndClass	5	tên game.exe=5955bf;!foo.exe=54;	0	0d	0	0
+I	c:\xboxgames\a\applicationframehost.exe	applicationframehost.exe	Valve001	5	foo.exe=55;	0	0d	0	0
+I	c:\xboxgames\a\applicationframehost.exe	applicationframehost.exe	RiotWindowClass	6	foo.exe=;	0	0d	0	0
+I	c:\xboxgames\a\applicationframehost.exe	applicationframehost.exe	LWJGL	6		0	0d	0	0
+I	c:\xboxgames\a\applicationframehost.exe	applicationframehost.exe	grcWindow	4	foo.exe=55;	0	0d	0	0
+I	c:\xboxgames\a\applicationframehost.exe	applicationframehost.exe	CryENGINE	4		0	0d	0	0
+I	c:\xboxgames\a\applicationframehost.exe	applicationframehost.exe	SDL_app	3	foo.exe=0d09c03541424344;foo.exe=55;	0	0d	0	0
+I	c:\xboxgames\a\applicationframehost.exe	applicationframehost.exe	GLFW30	3	foo.exe=;	0	0d	0	0
+I	c:\xboxgames\a\applicationframehost.exe	applicationframehost.exe	SunAwtFrame	2		0	0d	0	0
+I	c:\xboxgames\a\applicationframehost.exe	applicationframehost.exe	Notepad	0		0	0d	0	0
+I	c:\xboxgames\a\applicationframehost.exe	applicationframehost.exe		0	tên game.exe=5955bf;	0	0d	0	0
+I	c:\xboxgames\a\applicationframehost.exe	applicationframehost.exe		6	foo.exe=55;	0	0d	0	0
+I	c:\epic games\applicationframehost.exe	applicationframehost.exe	UnrealWindow	7	tên game.exe=5955bf;!foo.exe=54;	0	0d	0	0
+I	c:\epic games\applicationframehost.exe	applicationframehost.exe	UnityWndClass	6	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\epic games\applicationframehost.exe	applicationframehost.exe	RiotWindowClass	2	foo.exe=;	0	0d	0	0
+I	c:\epic games\applicationframehost.exe	applicationframehost.exe	LWJGL	3	foo.exe=54;	0	0d	0	0
+I	c:\epic games\applicationframehost.exe	applicationframehost.exe	grcWindow	4	tên game.exe=5955bf;	0	0d	0	0
+I	c:\epic games\applicationframehost.exe	applicationframehost.exe	CryENGINE	4	tên game.exe=5955bf;	0	0d	0	0
+I	c:\epic games\applicationframehost.exe	applicationframehost.exe	SDL_app	1	foo.exe=55;foo.exe=54;	0	0d	0	0
+I	c:\epic games\applicationframehost.exe	applicationframehost.exe	GLFW30	0	!cs2.exe=;	0	0d	0	0
+I	c:\epic games\applicationframehost.exe	applicationframehost.exe	GLFW30	6	foo.exe=;foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\epic games\applicationframehost.exe	applicationframehost.exe	SunAwtFrame	6	tên game.exe=5955bf;	0	0d	0	0
+I	c:\epic games\applicationframehost.exe	applicationframehost.exe	Notepad	3	!foo.exe=54;	0	0d	0	0
+I	c:\epic games\applicationframehost.exe	applicationframehost.exe		3	tên game.exe=5955bf;	0	0d	0	0
+I	c:\riot games\applicationframehost.exe	applicationframehost.exe	UnrealWindow	3	tên game.exe=5955bf;tên game.exe=5955bf;	0	0d	0	0
+I	c:\riot games\applicationframehost.exe	applicationframehost.exe	UnityWndClass	2	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\riot games\applicationframehost.exe	applicationframehost.exe	Valve001	0		0	0d	0	0
+I	c:\riot games\applicationframehost.exe	applicationframehost.exe	RiotWindowClass	1		0	0d	0	0
+I	c:\riot games\applicationframehost.exe	applicationframehost.exe	RiotWindowClass	7		0	0d	0	0
+I	c:\riot games\applicationframehost.exe	applicationframehost.exe	LWJGL	6	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\riot games\applicationframehost.exe	applicationframehost.exe	grcWindow	6	!foo.exe=54;	0	0d	0	0
+I	c:\riot games\applicationframehost.exe	applicationframehost.exe	SDL_app	0	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\riot games\applicationframehost.exe	applicationframehost.exe	GLFW30	1	foo.exe=55;	0	0d	0	0
+I	c:\riot games\applicationframehost.exe	applicationframehost.exe	SunAwtFrame	2	tên game.exe=5955bf;	0	0d	0	0
+I	c:\riot games\applicationframehost.exe	applicationframehost.exe	Notepad	1	!foo.exe=54;	0	0d	0	0
+I	c:\riot games\applicationframehost.exe	applicationframehost.exe	Notepad	7	tên game.exe=5955bf;	0	0d	0	0
+I	c:\riot games\applicationframehost.exe	applicationframehost.exe		6	!cs2.exe=;	0	0d	0	0
+I	c:\garena\applicationframehost.exe	applicationframehost.exe	UnrealWindow	6	tên game.exe=5955bf;!foo.exe=54;	0	0d	0	0
+I	c:\garena\applicationframehost.exe	applicationframehost.exe	UnityWndClass	6	foo.exe=55;foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\garena\applicationframehost.exe	applicationframehost.exe	RiotWindowClass	0		0	0d	0	0
+I	c:\garena\applicationframehost.exe	applicationframehost.exe	LWJGL	5		0	0d	0	0
+I	c:\garena\applicationframehost.exe	applicationframehost.exe	grcWindow	2	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\garena\applicationframehost.exe	applicationframehost.exe	grcWindow	7	foo.exe=54;	0	0d	0	0
+I	c:\garena\applicationframehost.exe	applicationframehost.exe	CryENGINE	4		0	0d	0	0
+I	c:\garena\applicationframehost.exe	applicationframehost.exe	SDL_app	3	foo.exe=55;	0	0d	0	0
+I	c:\garena\applicationframehost.exe	applicationframehost.exe	SunAwtFrame	0		0	0d	0	0
+I	c:\garena\applicationframehost.exe	applicationframehost.exe	SunAwtFrame	6	tên game.exe=5955bf;	0	0d	0	0
+I	c:\garena\applicationframehost.exe	applicationframehost.exe	Notepad	5	foo.exe=54;	0	0d	0	0
+I	c:\garena\applicationframehost.exe	applicationframehost.exe		4	foo.exe=;	0	0d	0	0
+I	c:\x\javaw.exe	javaw.exe	UnrealWindow	5	foo.exe=0d09c03541424344;	1	54bf	0	0
+I	c:\x\javaw.exe	javaw.exe	UnityWndClass	6	foo.exe=;foo.exe=0d09c03541424344;	1	54bf	0	0
+I	c:\x\javaw.exe	javaw.exe	Valve001	5		1	54bf	0	0
+I	c:\x\javaw.exe	javaw.exe	RiotWindowClass	3	foo.exe=0d09c03541424344;foo.exe=55;	1	54bf	0	0
+I	c:\x\javaw.exe	javaw.exe	LWJGL	4	!foo.exe=54;	1	54bf	0	0
+I	c:\x\javaw.exe	javaw.exe	grcWindow	3		1	54bf	0	0
+I	c:\x\javaw.exe	javaw.exe	CryENGINE	1		1	54bf	0	0
+I	c:\x\javaw.exe	javaw.exe	SDL_app	0	tên game.exe=5955bf;!foo.exe=54;	0	54bf	0	0
+I	c:\x\javaw.exe	javaw.exe	GLFW30	0	foo.exe=55;	1	54bf	0	0
+I	c:\x\javaw.exe	javaw.exe	SunAwtFrame	0	!cs2.exe=;	0	54bf	0	0
+I	c:\x\javaw.exe	javaw.exe	Notepad	0	!foo.exe=54;	0	54bf	0	0
+I	c:\x\javaw.exe	javaw.exe	Notepad	7	foo.exe=;	1	54bf	0	0
+I	c:\x\javaw.exe	javaw.exe		7	foo.exe=0d09c03541424344;	1	54bf	0	0
+I	d:\steamapps\common\foo\javaw.exe	javaw.exe	UnrealWindow	7		1	54bf	0	0
+I	d:\steamapps\common\foo\javaw.exe	javaw.exe	UnityWndClass	5		1	54bf	0	0
+I	d:\steamapps\common\foo\javaw.exe	javaw.exe	Valve001	5		1	54bf	0	0
+I	d:\steamapps\common\foo\javaw.exe	javaw.exe	RiotWindowClass	7		1	54bf	0	0
+I	d:\steamapps\common\foo\javaw.exe	javaw.exe	LWJGL	6		1	54bf	0	0
+I	d:\steamapps\common\foo\javaw.exe	javaw.exe	grcWindow	5	foo.exe=;	1	54bf	0	0
+I	d:\steamapps\common\foo\javaw.exe	javaw.exe	CryENGINE	5		1	54bf	0	0
+I	d:\steamapps\common\foo\javaw.exe	javaw.exe	SDL_app	6	!foo.exe=54;foo.exe=55;	1	54bf	0	0
+I	d:\steamapps\common\foo\javaw.exe	javaw.exe	GLFW30	6	foo.exe=;foo.exe=;	1	54bf	0	0
+I	d:\steamapps\common\foo\javaw.exe	javaw.exe	SunAwtFrame	3		1	54bf	0	0
+I	d:\steamapps\common\foo\javaw.exe	javaw.exe	Notepad	2	foo.exe=54;	1	54bf	0	0
+I	d:\steamapps\common\foo\javaw.exe	javaw.exe		3	foo.exe=0d09c03541424344;	1	54bf	0	0
+I	c:\xboxgames\a\javaw.exe	javaw.exe	UnrealWindow	2	foo.exe=;	1	54bf	0	0
+I	c:\xboxgames\a\javaw.exe	javaw.exe	UnityWndClass	0	foo.exe=54;!cs2.exe=;	1	54bf	0	0
+I	c:\xboxgames\a\javaw.exe	javaw.exe	UnityWndClass	5	foo.exe=0d09c03541424344;	1	54bf	0	0
+I	c:\xboxgames\a\javaw.exe	javaw.exe	Valve001	5		1	54bf	0	0
+I	c:\xboxgames\a\javaw.exe	javaw.exe	RiotWindowClass	3		1	54bf	0	0
+I	c:\xboxgames\a\javaw.exe	javaw.exe	LWJGL	4	!cs2.exe=;!cs2.exe=;	1	54bf	0	0
+I	c:\xboxgames\a\javaw.exe	javaw.exe	CryENGINE	0	foo.exe=;	1	54bf	0	0
+I	c:\xboxgames\a\javaw.exe	javaw.exe	CryENGINE	7	!cs2.exe=;foo.exe=;	1	54bf	0	0
+I	c:\xboxgames\a\javaw.exe	javaw.exe	GLFW30	2	tên game.exe=5955bf;	1	54bf	0	0
+I	c:\xboxgames\a\javaw.exe	javaw.exe	SunAwtFrame	4	foo.exe=54;tên game.exe=5955bf;	1	54bf	0	0
+I	c:\xboxgames\a\javaw.exe	javaw.exe	Notepad	2	!cs2.exe=;	1	54bf	0	0
+I	c:\xboxgames\a\javaw.exe	javaw.exe		1	foo.exe=0d09c03541424344;	1	54bf	0	0
+I	c:\epic games\javaw.exe	javaw.exe	UnrealWindow	2	foo.exe=0d09c03541424344;	1	54bf	0	0
+I	c:\epic games\javaw.exe	javaw.exe	UnityWndClass	2	foo.exe=55;	1	54bf	0	0
+I	c:\epic games\javaw.exe	javaw.exe	Valve001	4	foo.exe=;	1	54bf	0	0
+I	c:\epic games\javaw.exe	javaw.exe	RiotWindowClass	4	!cs2.exe=;	1	54bf	0	0
+I	c:\epic games\javaw.exe	javaw.exe	LWJGL	2	foo.exe=55;	1	54bf	0	0
+I	c:\epic games\javaw.exe	javaw.exe	grcWindow	2	foo.exe=55;	1	54bf	0	0
+I	c:\epic games\javaw.exe	javaw.exe	CryENGINE	3	foo.exe=0d09c03541424344;foo.exe=0d09c03541424344;	1	54bf	0	0
+I	c:\epic games\javaw.exe	javaw.exe	SDL_app	5		1	54bf	0	0
+I	c:\epic games\javaw.exe	javaw.exe	GLFW30	4	!cs2.exe=;	1	54bf	0	0
+I	c:\epic games\javaw.exe	javaw.exe	SunAwtFrame	1	foo.exe=55;	1	54bf	0	0
+I	c:\epic games\javaw.exe	javaw.exe	Notepad	1	foo.exe=54;	1	54bf	0	0
+I	c:\epic games\javaw.exe	javaw.exe		1	foo.exe=54;	1	54bf	0	0
+I	c:\epic games\javaw.exe	javaw.exe		7	foo.exe=0d09c03541424344;foo.exe=55;	1	54bf	0	0
+I	c:\riot games\javaw.exe	javaw.exe	UnityWndClass	2	!foo.exe=54;	1	54bf	0	0
+I	c:\riot games\javaw.exe	javaw.exe	Valve001	3	!cs2.exe=;tên game.exe=5955bf;	1	54bf	0	0
+I	c:\riot games\javaw.exe	javaw.exe	RiotWindowClass	2		1	54bf	0	0
+I	c:\riot games\javaw.exe	javaw.exe	LWJGL	2	!cs2.exe=;!foo.exe=54;	1	54bf	0	0
+I	c:\riot games\javaw.exe	javaw.exe	grcWindow	0	foo.exe=;	1	54bf	0	0
+I	c:\riot games\javaw.exe	javaw.exe	CryENGINE	1		1	54bf	0	0
+I	c:\riot games\javaw.exe	javaw.exe	SDL_app	0	!foo.exe=54;foo.exe=0d09c03541424344;	0	54bf	0	0
+I	c:\riot games\javaw.exe	javaw.exe	SDL_app	6	foo.exe=54;	1	54bf	0	0
+I	c:\riot games\javaw.exe	javaw.exe	GLFW30	7	foo.exe=55;	1	54bf	0	0
+I	c:\riot games\javaw.exe	javaw.exe	Notepad	1	!foo.exe=54;	1	54bf	0	0
+I	c:\riot games\javaw.exe	javaw.exe		0		0	54bf	0	0
+I	c:\riot games\javaw.exe	javaw.exe		5		1	54bf	0	0
+I	c:\garena\javaw.exe	javaw.exe	UnrealWindow	5		1	54bf	0	0
+I	c:\garena\javaw.exe	javaw.exe	UnityWndClass	3		1	54bf	0	0
+I	c:\garena\javaw.exe	javaw.exe	Valve001	5		1	54bf	0	0
+I	c:\garena\javaw.exe	javaw.exe	RiotWindowClass	4	!cs2.exe=;	1	54bf	0	0
+I	c:\garena\javaw.exe	javaw.exe	LWJGL	5	foo.exe=54;	1	54bf	0	0
+I	c:\garena\javaw.exe	javaw.exe	grcWindow	7	foo.exe=;	1	54bf	0	0
+I	c:\garena\javaw.exe	javaw.exe	SDL_app	0	foo.exe=0d09c03541424344;	0	54bf	0	0
+I	c:\garena\javaw.exe	javaw.exe	SDL_app	5	!foo.exe=54;	1	54bf	0	0
+I	c:\garena\javaw.exe	javaw.exe	GLFW30	7		1	54bf	0	0
+I	c:\garena\javaw.exe	javaw.exe	SunAwtFrame	5		1	54bf	0	0
+I	c:\garena\javaw.exe	javaw.exe	Notepad	3	foo.exe=;foo.exe=55;	1	54bf	0	0
+I	c:\garena\javaw.exe	javaw.exe		3	!cs2.exe=;foo.exe=54;	1	54bf	0	0
+I	c:\x\java.exe	java.exe	UnrealWindow	1	!foo.exe=54;foo.exe=55;	1	54bf	0	0
+I	c:\x\java.exe	java.exe	UnityWndClass	0	foo.exe=0d09c03541424344;	1	54bf	0	0
+I	c:\x\java.exe	java.exe	Valve001	0		1	54bf	0	0
+I	c:\x\java.exe	java.exe	Valve001	5	foo.exe=55;	1	54bf	0	0
+I	c:\x\java.exe	java.exe	RiotWindowClass	5	foo.exe=0d09c03541424344;	1	54bf	0	0
+I	c:\x\java.exe	java.exe	LWJGL	2	!foo.exe=54;	1	54bf	0	0
+I	c:\x\java.exe	java.exe	grcWindow	2		1	54bf	0	0
+I	c:\x\java.exe	java.exe	CryENGINE	5		1	54bf	0	0
+I	c:\x\java.exe	java.exe	SDL_app	4	tên game.exe=5955bf;	1	54bf	0	0
+I	c:\x\java.exe	java.exe	GLFW30	5	foo.exe=0d09c03541424344;foo.exe=55;	1	54bf	0	0
+I	c:\x\java.exe	java.exe	SunAwtFrame	5	foo.exe=;	1	54bf	0	0
+I	c:\x\java.exe	java.exe	Notepad	6	foo.exe=54;	1	54bf	0	0
+I	c:\x\java.exe	java.exe		6		1	54bf	0	0
+I	d:\steamapps\common\foo\java.exe	java.exe	UnrealWindow	5	foo.exe=55;	1	54bf	0	0
+I	d:\steamapps\common\foo\java.exe	java.exe	UnityWndClass	4	foo.exe=54;	1	54bf	0	0
+I	d:\steamapps\common\foo\java.exe	java.exe	Valve001	5		1	54bf	0	0
+I	d:\steamapps\common\foo\java.exe	java.exe	RiotWindowClass	5	!cs2.exe=;foo.exe=0d09c03541424344;	1	54bf	0	0
+I	d:\steamapps\common\foo\java.exe	java.exe	LWJGL	4	foo.exe=55;!foo.exe=54;	1	54bf	0	0
+I	d:\steamapps\common\foo\java.exe	java.exe	grcWindow	6		1	54bf	0	0
+I	d:\steamapps\common\foo\java.exe	java.exe	CryENGINE	6	tên game.exe=5955bf;	1	54bf	0	0
+I	d:\steamapps\common\foo\java.exe	java.exe	SDL_app	3	!foo.exe=54;	1	54bf	0	0
+I	d:\steamapps\common\foo\java.exe	java.exe	GLFW30	3	!foo.exe=54;foo.exe=0d09c03541424344;	1	54bf	0	0
+I	d:\steamapps\common\foo\java.exe	java.exe	SunAwtFrame	3	foo.exe=0d09c03541424344;	1	54bf	0	0
+I	d:\steamapps\common\foo\java.exe	java.exe	SunAwtFrame	7	foo.exe=54;	1	54bf	0	0
+I	d:\steamapps\common\foo\java.exe	java.exe	Notepad	5	foo.exe=54;	1	54bf	0	0
+I	d:\steamapps\common\foo\java.exe	java.exe		4	foo.exe=0d09c03541424344;	1	54bf	0	0
+I	c:\xboxgames\a\java.exe	java.exe	UnrealWindow	3		1	54bf	0	0
+I	c:\xboxgames\a\java.exe	java.exe	UnityWndClass	0	foo.exe=55;	1	54bf	0	0
+I	c:\xboxgames\a\java.exe	java.exe	Valve001	0	foo.exe=;	1	54bf	0	0
+I	c:\xboxgames\a\java.exe	java.exe	RiotWindowClass	0	foo.exe=54;	1	54bf	0	0
+I	c:\xboxgames\a\java.exe	java.exe	LWJGL	2		1	54bf	0	0
+I	c:\xboxgames\a\java.exe	java.exe	grcWindow	1	foo.exe=;	1	54bf	0	0
+I	c:\xboxgames\a\java.exe	java.exe	CryENGINE	2	foo.exe=55;	1	54bf	0	0
+I	c:\xboxgames\a\java.exe	java.exe	CryENGINE	7	foo.exe=55;	1	54bf	0	0
+I	c:\xboxgames\a\java.exe	java.exe	SDL_app	6	!cs2.exe=;	1	54bf	0	0
+I	c:\xboxgames\a\java.exe	java.exe	SunAwtFrame	2		1	54bf	0	0
+I	c:\xboxgames\a\java.exe	java.exe	Notepad	1	foo.exe=0d09c03541424344;foo.exe=54;	1	54bf	0	0
+I	c:\xboxgames\a\java.exe	java.exe	Notepad	7	tên game.exe=5955bf;foo.exe=;	1	54bf	0	0
+I	c:\xboxgames\a\java.exe	java.exe		5	foo.exe=0d09c03541424344;!cs2.exe=;	1	54bf	0	0
+I	c:\epic games\java.exe	java.exe	UnrealWindow	6		1	54bf	0	0
+I	c:\epic games\java.exe	java.exe	Valve001	1	foo.exe=;	1	54bf	0	0
+I	c:\epic games\java.exe	java.exe	Valve001	6	foo.exe=0d09c03541424344;	1	54bf	0	0
+I	c:\epic games\java.exe	java.exe	RiotWindowClass	5	foo.exe=;	1	54bf	0	0
+I	c:\epic games\java.exe	java.exe	LWJGL	4		1	54bf	0	0
+I	c:\epic games\java.exe	java.exe	grcWindow	6		1	54bf	0	0
+I	c:\epic games\java.exe	java.exe	CryENGINE	3	!foo.exe=54;!cs2.exe=;	1	54bf	0	0
+I	c:\epic games\java.exe	java.exe	SDL_app	2	foo.exe=55;	1	54bf	0	0
+I	c:\epic games\java.exe	java.exe	GLFW30	0	!foo.exe=54;	1	54bf	0	0
+I	c:\epic games\java.exe	java.exe	GLFW30	7		1	54bf	0	0
+I	c:\epic games\java.exe	java.exe	Notepad	0	foo.exe=55;foo.exe=;	0	54bf	0	0
+I	c:\epic games\java.exe	java.exe		1		1	54bf	0	0
+I	c:\epic games\java.exe	java.exe		7	foo.exe=54;	1	54bf	0	0
+I	c:\riot games\java.exe	java.exe	UnrealWindow	7	foo.exe=0d09c03541424344;	1	54bf	0	0
+I	c:\riot games\java.exe	java.exe	Valve001	0	foo.exe=;	1	54bf	0	0
+I	c:\riot games\java.exe	java.exe	RiotWindowClass	0	tên game.exe=5955bf;foo.exe=;	1	54bf	0	0
+I	c:\riot games\java.exe	java.exe	RiotWindowClass	7		1	54bf	0	0
+I	c:\riot games\java.exe	java.exe	LWJGL	7	foo.exe=55;	1	54bf	0	0
+I	c:\riot games\java.exe	java.exe	CryENGINE	1	foo.exe=54;	1	54bf	0	0
+I	c:\riot games\java.exe	java.exe	CryENGINE	5	foo.exe=55;foo.exe=0d09c03541424344;	1	54bf	0	0
+I	c:\riot games\java.exe	java.exe	SDL_app	4	foo.exe=;foo.exe=;	1	54bf	0	0
+I	c:\riot games\java.exe	java.exe	GLFW30	5	!cs2.exe=;	1	54bf	0	0
+I	c:\riot games\java.exe	java.exe	SunAwtFrame	5		1	54bf	0	0
+I	c:\riot games\java.exe	java.exe	Notepad	4	foo.exe=0d09c03541424344;	1	54bf	0	0
+I	c:\riot games\java.exe	java.exe		5	foo.exe=0d09c03541424344;!cs2.exe=;	1	54bf	0	0
+I	c:\garena\java.exe	java.exe	UnrealWindow	2	foo.exe=54;	1	54bf	0	0
+I	c:\garena\java.exe	java.exe	UnityWndClass	4	tên game.exe=5955bf;	1	54bf	0	0
+I	c:\garena\java.exe	java.exe	Valve001	3		1	54bf	0	0
+I	c:\garena\java.exe	java.exe	RiotWindowClass	5	foo.exe=;	1	54bf	0	0
+I	c:\garena\java.exe	java.exe	LWJGL	7	!foo.exe=54;	1	54bf	0	0
+I	c:\garena\java.exe	java.exe	CryENGINE	0	foo.exe=0d09c03541424344;	1	54bf	0	0
+I	c:\garena\java.exe	java.exe	CryENGINE	7	tên game.exe=5955bf;foo.exe=55;	1	54bf	0	0
+I	c:\garena\java.exe	java.exe	SDL_app	6		1	54bf	0	0
+I	c:\garena\java.exe	java.exe	GLFW30	7	foo.exe=0d09c03541424344;foo.exe=;	1	54bf	0	0
+I	c:\garena\java.exe	java.exe	SunAwtFrame	6	foo.exe=55;	1	54bf	0	0
+I	c:\garena\java.exe	java.exe	Notepad	5	tên game.exe=5955bf;	1	54bf	0	0
+I	c:\garena\java.exe	java.exe		2	foo.exe=54;	1	54bf	0	0
+I	c:\x\notepad.exe	notepad.exe	UnrealWindow	2	tên game.exe=5955bf;tên game.exe=5955bf;	1	0d	0	0
+I	c:\x\notepad.exe	notepad.exe	UnrealWindow	6	!foo.exe=54;	1	0d	0	0
+I	c:\x\notepad.exe	notepad.exe	UnityWndClass	7	tên game.exe=5955bf;	1	0d	0	0
+I	c:\x\notepad.exe	notepad.exe	Valve001	6	foo.exe=55;	1	0d	0	0
+I	c:\x\notepad.exe	notepad.exe	LWJGL	5	tên game.exe=5955bf;	1	0d	0	0
+I	c:\x\notepad.exe	notepad.exe	grcWindow	6		1	0d	0	0
+I	c:\x\notepad.exe	notepad.exe	CryENGINE	4	foo.exe=0d09c03541424344;	1	0d	0	0
+I	c:\x\notepad.exe	notepad.exe	SDL_app	4	foo.exe=54;	1	0d	0	0
+I	c:\x\notepad.exe	notepad.exe	GLFW30	5	foo.exe=55;tên game.exe=5955bf;	1	0d	0	0
+I	c:\x\notepad.exe	notepad.exe	SunAwtFrame	4		1	0d	0	0
+I	c:\x\notepad.exe	notepad.exe	Notepad	1	foo.exe=55;foo.exe=;	0	0d	0	0
+I	c:\x\notepad.exe	notepad.exe		4	foo.exe=;	1	0d	0	0
+I	d:\steamapps\common\foo\notepad.exe	notepad.exe	UnrealWindow	0	foo.exe=54;	1	0d	0	0
+I	d:\steamapps\common\foo\notepad.exe	notepad.exe	UnityWndClass	0	foo.exe=55;	1	0d	0	0
+I	d:\steamapps\common\foo\notepad.exe	notepad.exe	UnityWndClass	5	tên game.exe=5955bf;	1	0d	0	0
+I	d:\steamapps\common\foo\notepad.exe	notepad.exe	Valve001	5	foo.exe=0d09c03541424344;	1	0d	0	0
+I	d:\steamapps\common\foo\notepad.exe	notepad.exe	RiotWindowClass	6	!cs2.exe=;foo.exe=54;	1	0d	0	0
+I	d:\steamapps\common\foo\notepad.exe	notepad.exe	LWJGL	6	foo.exe=55;foo.exe=0d09c03541424344;	1	0d	0	0
+I	d:\steamapps\common\foo\notepad.exe	notepad.exe	grcWindow	5	foo.exe=54;	1	0d	0	0
+I	d:\steamapps\common\foo\notepad.exe	notepad.exe	CryENGINE	3	foo.exe=0d09c03541424344;	1	0d	0	0
+I	d:\steamapps\common\foo\notepad.exe	notepad.exe	SDL_app	4	foo.exe=0d09c03541424344;	1	0d	0	0
+I	d:\steamapps\common\foo\notepad.exe	notepad.exe	GLFW30	1		1	0d	0	0
+I	d:\steamapps\common\foo\notepad.exe	notepad.exe	SunAwtFrame	3	foo.exe=;	1	0d	0	0
+I	d:\steamapps\common\foo\notepad.exe	notepad.exe	Notepad	5	tên game.exe=5955bf;	1	0d	0	0
+I	d:\steamapps\common\foo\notepad.exe	notepad.exe		2	foo.exe=54;	1	0d	0	0
+I	d:\steamapps\common\foo\notepad.exe	notepad.exe		7	!foo.exe=54;	1	0d	0	0
+I	c:\xboxgames\a\notepad.exe	notepad.exe	UnrealWindow	6	foo.exe=55;	1	0d	0	0
+I	c:\xboxgames\a\notepad.exe	notepad.exe	UnityWndClass	5		1	0d	0	0
+I	c:\xboxgames\a\notepad.exe	notepad.exe	Valve001	5		1	0d	0	0
+I	c:\xboxgames\a\notepad.exe	notepad.exe	LWJGL	0	foo.exe=55;	1	0d	0	0
+I	c:\xboxgames\a\notepad.exe	notepad.exe	grcWindow	3	!foo.exe=54;foo.exe=54;	1	0d	0	0
+I	c:\xboxgames\a\notepad.exe	notepad.exe	CryENGINE	6	foo.exe=0d09c03541424344;	1	0d	0	0
+I	c:\xboxgames\a\notepad.exe	notepad.exe	SDL_app	7	foo.exe=0d09c03541424344;tên game.exe=5955bf;	1	0d	0	0
+I	c:\xboxgames\a\notepad.exe	notepad.exe	GLFW30	4		1	0d	0	0
+I	c:\xboxgames\a\notepad.exe	notepad.exe	SunAwtFrame	2	foo.exe=55;	1	0d	0	0
+I	c:\xboxgames\a\notepad.exe	notepad.exe	Notepad	5	!cs2.exe=;!cs2.exe=;	1	0d	0	0
+I	c:\xboxgames\a\notepad.exe	notepad.exe		5		1	0d	0	0
+I	c:\epic games\notepad.exe	notepad.exe	UnityWndClass	1		1	0d	0	0
+I	c:\epic games\notepad.exe	notepad.exe	Valve001	1		1	0d	0	0
+I	c:\epic games\notepad.exe	notepad.exe	RiotWindowClass	4	foo.exe=;!foo.exe=54;	1	0d	0	0
+I	c:\epic games\notepad.exe	notepad.exe	LWJGL	3	foo.exe=55;	1	0d	0	0
+I	c:\epic games\notepad.exe	notepad.exe	grcWindow	3	foo.exe=54;	1	0d	0	0
+I	c:\epic games\notepad.exe	notepad.exe	CryENGINE	4	foo.exe=;	1	0d	0	0
+I	c:\epic games\notepad.exe	notepad.exe	SDL_app	2	!foo.exe=54;	1	0d	0	0
+I	c:\epic games\notepad.exe	notepad.exe	GLFW30	5	!foo.exe=54;	1	0d	0	0
+I	c:\epic games\notepad.exe	notepad.exe	SunAwtFrame	2	!cs2.exe=;tên game.exe=5955bf;	1	0d	0	0
+I	c:\epic games\notepad.exe	notepad.exe	Notepad	2	foo.exe=54;	1	0d	0	0
+I	c:\epic games\notepad.exe	notepad.exe		3	foo.exe=55;	1	0d	0	0
+I	c:\riot games\notepad.exe	notepad.exe	UnityWndClass	0	tên game.exe=5955bf;	1	0d	0	0
+I	c:\riot games\notepad.exe	notepad.exe	Valve001	2	!foo.exe=54;foo.exe=0d09c03541424344;	1	0d	0	0
+I	c:\riot games\notepad.exe	notepad.exe	RiotWindowClass	1		1	0d	0	0
+I	c:\riot games\notepad.exe	notepad.exe	LWJGL	5	foo.exe=55;!foo.exe=54;	1	0d	0	0
+I	c:\riot games\notepad.exe	notepad.exe	grcWindow	5	tên game.exe=5955bf;	1	0d	0	0
+I	c:\riot games\notepad.exe	notepad.exe	SDL_app	0		0	0d	0	0
+I	c:\riot games\notepad.exe	notepad.exe	SDL_app	6	!cs2.exe=;	1	0d	0	0
+I	c:\riot games\notepad.exe	notepad.exe	GLFW30	5	tên game.exe=5955bf;tên game.exe=5955bf;	1	0d	0	0
+I	c:\riot games\notepad.exe	notepad.exe	SunAwtFrame	3	foo.exe=0d09c03541424344;	1	0d	0	0
+I	c:\riot games\notepad.exe	notepad.exe	Notepad	1	foo.exe=0d09c03541424344;foo.exe=54;	1	0d	0	0
+I	c:\riot games\notepad.exe	notepad.exe		0	foo.exe=54;	0	0d	0	0
+I	c:\riot games\notepad.exe	notepad.exe		7		1	0d	0	0
+I	c:\garena\notepad.exe	notepad.exe	UnrealWindow	3	foo.exe=;foo.exe=;	1	0d	0	0
+I	c:\garena\notepad.exe	notepad.exe	UnityWndClass	3	foo.exe=55;	1	0d	0	0
+I	c:\garena\notepad.exe	notepad.exe	Valve001	4	foo.exe=54;	1	0d	0	0
+I	c:\garena\notepad.exe	notepad.exe	RiotWindowClass	4	foo.exe=;	1	0d	0	0
+I	c:\garena\notepad.exe	notepad.exe	LWJGL	3		1	0d	0	0
+I	c:\garena\notepad.exe	notepad.exe	grcWindow	5	foo.exe=54;	1	0d	0	0
+I	c:\garena\notepad.exe	notepad.exe	CryENGINE	4	foo.exe=;	1	0d	0	0
+I	c:\garena\notepad.exe	notepad.exe	SDL_app	4	foo.exe=;foo.exe=;	1	0d	0	0
+I	c:\garena\notepad.exe	notepad.exe	GLFW30	2	!cs2.exe=;foo.exe=;	1	0d	0	0
+I	c:\garena\notepad.exe	notepad.exe	SunAwtFrame	2		1	0d	0	0
+I	c:\garena\notepad.exe	notepad.exe	Notepad	2	foo.exe=0d09c03541424344;	1	0d	0	0
+I	c:\garena\notepad.exe	notepad.exe		3	foo.exe=;	1	0d	0	0
+I	c:\x\foo.exe	foo.exe	UnrealWindow	1		1	0d	0	0
+I	c:\x\foo.exe	foo.exe	UnrealWindow	6		1	0d	0	0
+I	c:\x\foo.exe	foo.exe	UnityWndClass	5	foo.exe=;	1	0d	0	1
+I	c:\x\foo.exe	foo.exe	Valve001	4	foo.exe=54;	1	54	0	1
+I	c:\x\foo.exe	foo.exe	RiotWindowClass	6	foo.exe=54;	1	54	0	1
+I	c:\x\foo.exe	foo.exe	LWJGL	3	foo.exe=55;	1	55	0	1
+I	c:\x\foo.exe	foo.exe	grcWindow	1	foo.exe=54;	1	54	0	1
+I	c:\x\foo.exe	foo.exe	CryENGINE	1	foo.exe=55;	1	55	0	1
+I	c:\x\foo.exe	foo.exe	CryENGINE	7	foo.exe=54;	1	54	0	1
+I	c:\x\foo.exe	foo.exe	SDL_app	7	!foo.exe=54;foo.exe=;	1	0d	0	1
+I	c:\x\foo.exe	foo.exe	SunAwtFrame	2	tên game.exe=5955bf;	1	0d	0	0
+I	c:\x\foo.exe	foo.exe	Notepad	5	foo.exe=;	1	0d	0	1
+I	c:\x\foo.exe	foo.exe		4	tên game.exe=5955bf;	1	0d	0	0
+I	d:\steamapps\common\foo\foo.exe	foo.exe	UnrealWindow	7	foo.exe=0d09c03541424344;	1	0d09c03541424344	0	1
+I	d:\steamapps\common\foo\foo.exe	foo.exe	Valve001	4	foo.exe=55;!cs2.exe=;	1	55	0	1
+I	d:\steamapps\common\foo\foo.exe	foo.exe	RiotWindowClass	4	!foo.exe=54;	0	54	0	0
+I	d:\steamapps\common\foo\foo.exe	foo.exe	LWJGL	7	foo.exe=55;tên game.exe=5955bf;	1	55	0	1
+I	d:\steamapps\common\foo\foo.exe	foo.exe	grcWindow	5	foo.exe=54;	1	54	0	1
+I	d:\steamapps\common\foo\foo.exe	foo.exe	CryENGINE	4	foo.exe=55;	1	55	0	1
+I	d:\steamapps\common\foo\foo.exe	foo.exe	SDL_app	3	tên game.exe=5955bf;	1	0d	0	0
+I	d:\steamapps\common\foo\foo.exe	foo.exe	GLFW30	7		1	0d	0	0
+I	d:\steamapps\common\foo\foo.exe	foo.exe	SunAwtFrame	6		1	0d	0	0
+I	d:\steamapps\common\foo\foo.exe	foo.exe	Notepad	6	tên game.exe=5955bf;	1	0d	0	0
+I	d:\steamapps\common\foo\foo.exe	foo.exe		4	foo.exe=54;foo.exe=54;	1	54	0	1
+I	c:\xboxgames\a\foo.exe	foo.exe	UnrealWindow	3	foo.exe=54;	1	54	0	1
+I	c:\xboxgames\a\foo.exe	foo.exe	UnityWndClass	4	foo.exe=54;	1	54	0	1
+I	c:\xboxgames\a\foo.exe	foo.exe	Valve001	1	foo.exe=0d09c03541424344;foo.exe=55;	1	55	0	1
+I	c:\xboxgames\a\foo.exe	foo.exe	Valve001	4	foo.exe=54;	1	54	0	1
+I	c:\xboxgames\a\foo.exe	foo.exe	RiotWindowClass	1	foo.exe=55;	1	55	0	1
+I	c:\xboxgames\a\foo.exe	foo.exe	LWJGL	0	foo.exe=0d09c03541424344;	1	0d09c03541424344	0	1
+I	c:\xboxgames\a\foo.exe	foo.exe	LWJGL	7	foo.exe=54;	1	54	0	1
+I	c:\xboxgames\a\foo.exe	foo.exe	grcWindow	7		1	0d	0	0
+I	c:\xboxgames\a\foo.exe	foo.exe	CryENGINE	6	!foo.exe=54;foo.exe=0d09c03541424344;	1	0d09c03541424344	0	1
+I	c:\xboxgames\a\foo.exe	foo.exe	SDL_app	7	!cs2.exe=;	1	0d	0	0
+I	c:\xboxgames\a\foo.exe	foo.exe	GLFW30	7	!cs2.exe=;	1	0d	0	0
+I	c:\xboxgames\a\foo.exe	foo.exe	Notepad	1		1	0d	0	0
+I	c:\xboxgames\a\foo.exe	foo.exe		0	tên game.exe=5955bf;	0	0d	0	0
+I	c:\epic games\foo.exe	foo.exe	UnrealWindow	2	tên game.exe=5955bf;	1	0d	0	0
+I	c:\epic games\foo.exe	foo.exe	UnityWndClass	1	foo.exe=;	1	0d	0	1
+I	c:\epic games\foo.exe	foo.exe	Valve001	0	!cs2.exe=;foo.exe=55;	1	55	0	1
+I	c:\epic games\foo.exe	foo.exe	Valve001	7	!cs2.exe=;	1	0d	0	0
+I	c:\epic games\foo.exe	foo.exe	RiotWindowClass	5	!cs2.exe=;	1	0d	0	0
+I	c:\epic games\foo.exe	foo.exe	LWJGL	3	!cs2.exe=;	1	0d	0	0
+I	c:\epic games\foo.exe	foo.exe	grcWindow	2	foo.exe=;	1	0d	0	1
+I	c:\epic games\foo.exe	foo.exe	SDL_app	0	foo.exe=;	1	0d	0	1
+I	c:\epic games\foo.exe	foo.exe	SDL_app	6	foo.exe=0d09c03541424344;foo.exe=;	1	0d	0	1
+I	c:\epic games\foo.exe	foo.exe	GLFW30	7	!cs2.exe=;	1	0d	0	0
+I	c:\epic games\foo.exe	foo.exe	Notepad	0		0	0d	0	0
+I	c:\epic games\foo.exe	foo.exe	Notepad	5	foo.exe=54;	1	54	0	1
+I	c:\epic games\foo.exe	foo.exe		3	!foo.exe=54;foo.exe=54;	1	54	0	1
+I	c:\riot games\foo.exe	foo.exe	UnrealWindow	0	foo.exe=55;	1	55	0	1
+I	c:\riot games\foo.exe	foo.exe	UnityWndClass	0	!foo.exe=54;	0	54	0	0
+I	c:\riot games\foo.exe	foo.exe	Valve001	1	foo.exe=55;	1	55	0	1
+I	c:\riot games\foo.exe	foo.exe	RiotWindowClass	3	!cs2.exe=;foo.exe=54;	1	54	0	1
+I	c:\riot games\foo.exe	foo.exe	LWJGL	3	!cs2.exe=;	1	0d	0	0
+I	c:\riot games\foo.exe	foo.exe	grcWindow	1	foo.exe=;	1	0d	0	1
+I	c:\riot games\foo.exe	foo.exe	CryENGINE	2		1	0d	0	0
+I	c:\riot games\foo.exe	foo.exe	SDL_app	1	foo.exe=55;	1	55	0	1
+I	c:\riot games\foo.exe	foo.exe	GLFW30	3	foo.exe=;!cs2.exe=;	1	0d	0	1
+I	c:\riot games\foo.exe	foo.exe	SunAwtFrame	2	foo.exe=55;	1	55	0	1
+I	c:\riot games\foo.exe	foo.exe	Notepad	2		1	0d	0	0
+I	c:\riot games\foo.exe	foo.exe		0		0	0d	0	0
+I	c:\garena\foo.exe	foo.exe	UnrealWindow	1		1	0d	0	0
+I	c:\garena\foo.exe	foo.exe	UnrealWindow	5	foo.exe=0d09c03541424344;	1	0d09c03541424344	0	1
+I	c:\garena\foo.exe	foo.exe	UnityWndClass	5	foo.exe=0d09c03541424344;foo.exe=;	1	0d	0	1
+I	c:\garena\foo.exe	foo.exe	Valve001	3	foo.exe=55;	1	55	0	1
+I	c:\garena\foo.exe	foo.exe	RiotWindowClass	4		1	0d	0	0
+I	c:\garena\foo.exe	foo.exe	LWJGL	6	!cs2.exe=;!foo.exe=54;	0	54	0	0
+I	c:\garena\foo.exe	foo.exe	grcWindow	6	foo.exe=0d09c03541424344;!cs2.exe=;	1	0d09c03541424344	0	1
+I	c:\garena\foo.exe	foo.exe	SDL_app	1	foo.exe=;foo.exe=0d09c03541424344;	1	0d09c03541424344	0	1
+I	c:\garena\foo.exe	foo.exe	GLFW30	2	!foo.exe=54;	0	54	0	0
+I	c:\garena\foo.exe	foo.exe	SunAwtFrame	0	tên game.exe=5955bf;	0	0d	0	0
+I	c:\garena\foo.exe	foo.exe	SunAwtFrame	7	foo.exe=;	1	0d	0	1
+I	c:\garena\foo.exe	foo.exe	Notepad	3	foo.exe=55;	1	55	0	1
+I	c:\garena\foo.exe	foo.exe		4	foo.exe=0d09c03541424344;	1	0d09c03541424344	0	1
+I	c:\x\tên game.exe	tên game.exe	UnrealWindow	3	!foo.exe=54;foo.exe=55;	1	0d	0	0
+I	c:\x\tên game.exe	tên game.exe	UnityWndClass	3	foo.exe=;	1	0d	0	0
+I	c:\x\tên game.exe	tên game.exe	Valve001	3	foo.exe=0d09c03541424344;	1	0d	0	0
+I	c:\x\tên game.exe	tên game.exe	RiotWindowClass	2	!foo.exe=54;	1	0d	0	0
+I	c:\x\tên game.exe	tên game.exe	LWJGL	0	foo.exe=55;	1	0d	0	0
+I	c:\x\tên game.exe	tên game.exe	LWJGL	7		1	0d	0	0
+I	c:\x\tên game.exe	tên game.exe	grcWindow	5	tên game.exe=5955bf;	1	5955bf	0	1
+I	c:\x\tên game.exe	tên game.exe	CryENGINE	4	tên game.exe=5955bf;	1	5955bf	0	1
+I	c:\x\tên game.exe	tên game.exe	SDL_app	2	foo.exe=54;foo.exe=54;	1	0d	0	0
+I	c:\x\tên game.exe	tên game.exe	SDL_app	6	foo.exe=55;	1	0d	0	0
+I	c:\x\tên game.exe	tên game.exe	GLFW30	5	foo.exe=;	1	0d	0	0
+I	c:\x\tên game.exe	tên game.exe	SunAwtFrame	2		1	0d	0	0
+I	c:\x\tên game.exe	tên game.exe	Notepad	2	foo.exe=;foo.exe=0d09c03541424344;	1	0d	0	0
+I	c:\x\tên game.exe	tên game.exe		0	!cs2.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\tên game.exe	tên game.exe	UnrealWindow	1	tên game.exe=5955bf;	1	5955bf	0	1
+I	d:\steamapps\common\foo\tên game.exe	tên game.exe	UnityWndClass	5	tên game.exe=5955bf;foo.exe=0d09c03541424344;	1	5955bf	0	1
+I	d:\steamapps\common\foo\tên game.exe	tên game.exe	Valve001	6	!cs2.exe=;foo.exe=54;	1	0d	0	0
+I	d:\steamapps\common\foo\tên game.exe	tên game.exe	RiotWindowClass	4	foo.exe=54;	1	0d	0	0
+I	d:\steamapps\common\foo\tên game.exe	tên game.exe	LWJGL	5	foo.exe=;	1	0d	0	0
+I	d:\steamapps\common\foo\tên game.exe	tên game.exe	grcWindow	5		1	0d	0	0
+I	d:\steamapps\common\foo\tên game.exe	tên game.exe	CryENGINE	4	foo.exe=;	1	0d	0	0
+I	d:\steamapps\common\foo\tên game.exe	tên game.exe	SDL_app	2		1	0d	0	0
+I	d:\steamapps\common\foo\tên game.exe	tên game.exe	GLFW30	0	foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\tên game.exe	tên game.exe	GLFW30	6	foo.exe=0d09c03541424344;	1	0d	0	0
+I	d:\steamapps\common\foo\tên game.exe	tên game.exe	SunAwtFrame	5	!foo.exe=54;	1	0d	0	0
+I	d:\steamapps\common\foo\tên game.exe	tên game.exe	Notepad	7	tên game.exe=5955bf;	1	5955bf	0	1
+I	d:\steamapps\common\foo\tên game.exe	tên game.exe		5		1	0d	0	0
+I	c:\xboxgames\a\tên game.exe	tên game.exe	UnrealWindow	6		1	0d	0	0
+I	c:\xboxgames\a\tên game.exe	tên game.exe	UnityWndClass	4		1	0d	0	0
+I	c:\xboxgames\a\tên game.exe	tên game.exe	Valve001	2		1	0d	0	0
+I	c:\xboxgames\a\tên game.exe	tên game.exe	RiotWindowClass	2	foo.exe=0d09c03541424344;!foo.exe=54;	1	0d	0	0
+I	c:\xboxgames\a\tên game.exe	tên game.exe	LWJGL	4	foo.exe=0d09c03541424344;	1	0d	0	0
+I	c:\xboxgames\a\tên game.exe	tên game.exe	grcWindow	3	!foo.exe=54;	1	0d	0	0
+I	c:\xboxgames\a\tên game.exe	tên game.exe	CryENGINE	2	foo.exe=;!cs2.exe=;	1	0d	0	0
+I	c:\xboxgames\a\tên game.exe	tên game.exe	SDL_app	2	foo.exe=55;	1	0d	0	0
+I	c:\xboxgames\a\tên game.exe	tên game.exe	GLFW30	1	foo.exe=54;	1	0d	0	0
+I	c:\xboxgames\a\tên game.exe	tên game.exe	SunAwtFrame	6	!foo.exe=54;	1	0d	0	0
+I	c:\xboxgames\a\tên game.exe	tên game.exe		2		1	0d	0	0
+I	c:\epic games\tên game.exe	tên game.exe	UnrealWindow	2	tên game.exe=5955bf;	1	5955bf	0	1
+I	c:\epic games\tên game.exe	tên game.exe	UnityWndClass	4	foo.exe=54;	1	0d	0	0
+I	c:\epic games\tên game.exe	tên game.exe	Valve001	1	foo.exe=55;	1	0d	0	0
+I	c:\epic games\tên game.exe	tên game.exe	RiotWindowClass	3		1	0d	0	0
+I	c:\epic games\tên game.exe	tên game.exe	LWJGL	2		1	0d	0	0
+I	c:\epic games\tên game.exe	tên game.exe	grcWindow	1	foo.exe=0d09c03541424344;	1	0d	0	0
+I	c:\epic games\tên game.exe	tên game.exe	grcWindow	6	!foo.exe=54;	1	0d	0	0
+I	c:\epic games\tên game.exe	tên game.exe	CryENGINE	7	tên game.exe=5955bf;	1	5955bf	0	1
+I	c:\epic games\tên game.exe	tên game.exe	GLFW30	0	foo.exe=;	0	0d	0	0
+I	c:\epic games\tên game.exe	tên game.exe	GLFW30	5	foo.exe=55;	1	0d	0	0
+I	c:\epic games\tên game.exe	tên game.exe	Notepad	0	foo.exe=54;	0	0d	0	0
+I	c:\epic games\tên game.exe	tên game.exe	Notepad	6	foo.exe=55;!cs2.exe=;	1	0d	0	0
+I	c:\epic games\tên game.exe	tên game.exe		5	!foo.exe=54;	1	0d	0	0
+I	c:\riot games\tên game.exe	tên game.exe	UnrealWindow	4	foo.exe=;foo.exe=0d09c03541424344;	1	0d	0	0
+I	c:\riot games\tên game.exe	tên game.exe	UnityWndClass	3	foo.exe=;	1	0d	0	0
+I	c:\riot games\tên game.exe	tên game.exe	Valve001	1	foo.exe=;	1	0d	0	0
+I	c:\riot games\tên game.exe	tên game.exe	RiotWindowClass	1	foo.exe=54;foo.exe=55;	1	0d	0	0
+I	c:\riot games\tên game.exe	tên game.exe	LWJGL	3	foo.exe=;	1	0d	0	0
+I	c:\riot games\tên game.exe	tên game.exe	grcWindow	5		1	0d	0	0
+I	c:\riot games\tên game.exe	tên game.exe	CryENGINE	6	foo.exe=;tên game.exe=5955bf;	1	5955bf	0	1
+I	c:\riot games\tên game.exe	tên game.exe	GLFW30	1		1	0d	0	0
+I	c:\riot games\tên game.exe	tên game.exe	SunAwtFrame	2	foo.exe=0d09c03541424344;foo.exe=;	1	0d	0	0
+I	c:\riot games\tên game.exe	tên game.exe	Notepad	4		1	0d	0	0
+I	c:\riot games\tên game.exe	tên game.exe		3		1	0d	0	0
+I	c:\garena\tên game.exe	tên game.exe	UnrealWindow	1	foo.exe=;tên game.exe=5955bf;	1	5955bf	0	1
+I	c:\garena\tên game.exe	tên game.exe	UnrealWindow	5	foo.exe=;	1	0d	0	0
+I	c:\garena\tên game.exe	tên game.exe	UnityWndClass	4		1	0d	0	0
+I	c:\garena\tên game.exe	tên game.exe	Valve001	4		1	0d	0	0
+I	c:\garena\tên game.exe	tên game.exe	RiotWindowClass	1	foo.exe=55;	1	0d	0	0
+I	c:\garena\tên game.exe	tên game.exe	RiotWindowClass	7	foo.exe=;foo.exe=54;	1	0d	0	0
+I	c:\garena\tên game.exe	tên game.exe	grcWindow	0	foo.exe=55;tên game.exe=5955bf;	1	5955bf	0	1
+I	c:\garena\tên game.exe	tên game.exe	CryENGINE	2	!foo.exe=54;	1	0d	0	0
+I	c:\garena\tên game.exe	tên game.exe	SDL_app	0	tên game.exe=5955bf;foo.exe=0d09c03541424344;	1	5955bf	0	1
+I	c:\garena\tên game.exe	tên game.exe	SDL_app	7	!cs2.exe=;	1	0d	0	0
+I	c:\garena\tên game.exe	tên game.exe	GLFW30	4		1	0d	0	0
+I	c:\garena\tên game.exe	tên game.exe	SunAwtFrame	3	foo.exe=0d09c03541424344;	1	0d	0	0
+I	c:\garena\tên game.exe	tên game.exe	Notepad	5	foo.exe=55;	1	0d	0	0
+I	c:\garena\tên game.exe	tên game.exe		5		1	0d	0	0
+I	c:\x\		UnrealWindow	6	!cs2.exe=;	0	0d	0	0
+I	c:\x\		UnityWndClass	6	!foo.exe=54;	0	0d	0	0
+I	c:\x\		Valve001	4		0	0d	0	0
+I	c:\x\		RiotWindowClass	6	foo.exe=;foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\x\		grcWindow	0	foo.exe=54;	0	0d	0	0
+I	c:\x\		CryENGINE	0		0	0d	0	0
+I	c:\x\		CryENGINE	5	!foo.exe=54;foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\x\		SDL_app	6	foo.exe=;	0	0d	0	0
+I	c:\x\		GLFW30	3	tên game.exe=5955bf;	0	0d	0	0
+I	c:\x\		SunAwtFrame	5	!foo.exe=54;	0	0d	0	0
+I	c:\x\		Notepad	5	foo.exe=;	0	0d	0	0
+I	c:\x\			4	!cs2.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\		UnrealWindow	2	foo.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\		UnityWndClass	4	tên game.exe=5955bf;	0	0d	0	0
+I	d:\steamapps\common\foo\		Valve001	3		0	0d	0	0
+I	d:\steamapps\common\foo\		RiotWindowClass	1		0	0d	0	0
+I	d:\steamapps\common\foo\		LWJGL	1	foo.exe=0d09c03541424344;foo.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\		grcWindow	0	!cs2.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\		grcWindow	7	foo.exe=54;foo.exe=0d09c03541424344;	0	0d	0	0
+I	d:\steamapps\common\foo\		CryENGINE	5	!cs2.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\		SDL_app	3	foo.exe=;	0	0d	0	0
+I	d:\steamapps\common\foo\		GLFW30	3		0	0d	0	0
+I	d:\steamapps\common\foo\		SunAwtFrame	2		0	0d	0	0
+I	d:\steamapps\common\foo\		Notepad	0	foo.exe=0d09c03541424344;!foo.exe=54;	0	0d	0	0
+I	d:\steamapps\common\foo\		Notepad	7	foo.exe=55;	0	0d	0	0
+I	c:\xboxgames\a\		UnrealWindow	0	foo.exe=55;	0	0d	0	0
+I	c:\xboxgames\a\		UnityWndClass	2	tên game.exe=5955bf;	0	0d	0	0
+I	c:\xboxgames\a\		Valve001	3	foo.exe=;	0	0d	0	0
+I	c:\xboxgames\a\		RiotWindowClass	2		0	0d	0	0
+I	c:\xboxgames\a\		LWJGL	4	foo.exe=55;	0	0d	0	0
+I	c:\xboxgames\a\		grcWindow	6	foo.exe=55;	0	0d	0	0
+I	c:\xboxgames\a\		CryENGINE	7	tên game.exe=5955bf;	0	0d	0	0
+I	c:\xboxgames\a\		GLFW30	1	foo.exe=;!cs2.exe=;	0	0d	0	0
+I	c:\xboxgames\a\		GLFW30	7	tên game.exe=5955bf;	0	0d	0	0
+I	c:\xboxgames\a\		Notepad	1	!cs2.exe=;	0	0d	0	0
+I	c:\xboxgames\a\			1	!cs2.exe=;!foo.exe=54;	0	0d	0	0
+I	c:\epic games\		UnrealWindow	7	foo.exe=;	0	0d	0	0
+I	c:\epic games\		UnityWndClass	7		0	0d	0	0
+I	c:\epic games\		Valve001	7		0	0d	0	0
+I	c:\epic games\		RiotWindowClass	5		0	0d	0	0
+I	c:\epic games\		LWJGL	4	foo.exe=55;	0	0d	0	0
+I	c:\epic games\		grcWindow	3	foo.exe=55;	0	0d	0	0
+I	c:\epic games\		CryENGINE	5	foo.exe=54;	0	0d	0	0
+I	c:\epic games\		SDL_app	6	!foo.exe=54;foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\epic games\		SunAwtFrame	0	tên game.exe=5955bf;foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\epic games\		Notepad	1	tên game.exe=5955bf;	0	0d	0	0
+I	c:\epic games\		Notepad	4	foo.exe=55;tên game.exe=5955bf;	0	0d	0	0
+I	c:\epic games\			4	!cs2.exe=;	0	0d	0	0
+I	c:\riot games\		UnrealWindow	4		0	0d	0	0
+I	c:\riot games\		UnityWndClass	2		0	0d	0	0
+I	c:\riot games\		Valve001	1		0	0d	0	0
+I	c:\riot games\		RiotWindowClass	3	foo.exe=0d09c03541424344;foo.exe=55;	0	0d	0	0
+I	c:\riot games\		LWJGL	2	foo.exe=55;	0	0d	0	0
+I	c:\riot games\		grcWindow	4	tên game.exe=5955bf;foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\riot games\		CryENGINE	3	foo.exe=54;!foo.exe=54;	0	0d	0	0
+I	c:\riot games\		SDL_app	0	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\riot games\		GLFW30	0	foo.exe=0d09c03541424344;	0	0d	0	0
+I	c:\riot games\		SunAwtFrame	0	tên game.exe=5955bf;	0	0d	0	0
+I	c:\riot games\		Notepad	1		0	0d	0	0
+I	c:\riot games\			1		0	0d	0	0
+I	c:\garena\		UnrealWindow	4	foo.exe=55;	0	0d	0	0
+I	c:\garena\		Valve001	0	foo.exe=0d09c03541424344;tên game.exe=5955bf;	0	0d	0	0
+I	c:\garena\		Valve001	6	!foo.exe=54;	0	0d	0	0
+I	c:\garena\		RiotWindowClass	5	!foo.exe=54;foo.exe=54;	0	0d	0	0
+I	c:\garena\		LWJGL	5	tên game.exe=5955bf;	0	0d	0	0
+I	c:\garena\		grcWindow	4	tên game.exe=5955bf;	0	0d	0	0
+I	c:\garena\		SDL_app	1	!cs2.exe=;	0	0d	0	0
+I	c:\garena\		GLFW30	0		0	0d	0	0
+I	c:\garena\		GLFW30	7		0	0d	0	0
+I	c:\garena\		Notepad	0	tên game.exe=5955bf;	0	0d	0	0
+I	c:\garena\			0	foo.exe=0d09c03541424344;	0	0d	0	0
+P	-	0	
+P	0066006f006f002e006500780065	1	1	foo.exe	
+P	00200020005400ea006e002000470061006d0065002e0065007800650020003d00200059002c002000750020002f0020000d	1	1	tên game.exe	5955bf
+P	0021006300730032002e006500780065	1	0	cs2.exe	
+P	0066006f006f002e0065007800650020003d00200065006e007400650072002000740061006200200060002000350020007a007a002000610020006200200063002000640020006500200066	1	1	foo.exe	0d09c03541424344
+P	002300200066006f006f002e0065007800650020003d00200079	0	
+P	0021	0	
+P	0020003d00200079	0	
+P	00210066006f006f002e0065007800650020003d00200074	1	0	foo.exe	54
+P	0046004f004f002e004500580045003d0054	1	1	foo.exe	54
+P	feff0066006f006f002e0065007800650020003d00200075	1	1	foo.exe	55

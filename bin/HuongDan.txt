@@ -1,0 +1,95 @@
+﻿UNIKEY TELEX 4.0 - HƯỚNG DẪN SỬ DỤNG
+
+Bộ gõ tiếng Việt chỉ dùng kiểu gõ Telex và bảng mã Unicode.
+Đây là bản viết lại (năm 2026) từ mã nguồn mở UniKey 3.62 của tác giả Phạm Kim Long,
+giấy phép GNU GPL. Đây không phải bản phát hành chính thức của unikey.org.
+
+
+1. BẮT ĐẦU
+
+- Thoát bộ gõ cũ trước (UniKey, EVKey, OpenKey, cả bản UniKeyGame cũ): chuột phải vào
+  biểu tượng của nó ở góc màn hình, chọn thoát. Hai bộ gõ chạy cùng lúc sẽ gõ sai chữ.
+- Chạy UniKeyGame.exe. File UniKeyTSF.dll phải nằm cùng thư mục.
+- UniKey hỏi có cài TSF không: chọn Yes, rồi đồng ý khi Windows hỏi quyền Administrator.
+  Đây là phần giúp hết double chữ, xem mục 2.
+- Đóng rồi mở lại các chương trình đang mở (trình duyệt, Discord, ONLYOFFICE...).
+- Chuyển Việt/Anh: Ctrl+Shift (hoặc Alt+Z), hay bấm vào biểu tượng ở góc màn hình.
+- Mở bảng cài đặt: bấm đúp vào biểu tượng, hoặc chạy UniKeyGame.exe lần nữa.
+
+
+2. TSF: GÕ KHÔNG BỊ DOUBLE CHỮ
+
+Bộ gõ kiểu cũ gửi phím xoá rồi gõ lại chữ có dấu. Chương trình xử lý phím xoá chậm thì chữ
+cũ còn lại: "eê". TSF là cách nhập liệu chính thức của Windows: nó thay thẳng chữ trong
+chương trình, không có phím xoá nên không double.
+
+- UniKey tự bật TSF khi vào chương trình thường, và tự tắt khi có game đang chạy.
+- Khi TSF bật, Windows hiện bàn phím "UniKey Telex (TSF)". Không cần tự chọn bàn phím này.
+- Chương trình không dùng được TSF thì UniKey tự gõ theo kiểu cũ.
+- Một chương trình gõ bằng TSF không ổn: vào chương trình đó, rồi chuột phải biểu tượng
+  UniKey, bỏ chọn "Dùng TSF trong ...". Các chương trình khác không bị ảnh hưởng.
+- Gỡ hẳn TSF: bỏ chọn "Dùng TSF" trong bảng cài đặt, rồi chuột phải biểu tượng, chọn
+  "Gỡ TSF khỏi Windows...".
+
+
+3. CHẾ ĐỘ GAME
+
+Khi bạn vào game, UniKey tự nhận ra và để nguyên mọi phím cho game: không thêm dấu,
+không chặn phím, Ctrl+Shift không làm đổi chế độ gõ. TSF không được nạp vào game.
+
+Khi bạn mở khung chat thì gõ có dấu như bình thường:
+  - Bấm phím mở chat của game (thường là Enter) -> bắt đầu gõ dấu
+  - Bấm Enter để gửi, hoặc Esc để đóng          -> trở lại chơi
+
+Chữ V (tiếng Việt) phải đang bật thì trong khung chat mới có dấu.
+
+Phím chat đã cài sẵn cho một số game:
+  Enter     League of Legends, Valorant, Dota 2, PUBG, Delta Force, Fortnite, Overwatch...
+  Y, U      Counter-Strike 2, Left 4 Dead 2
+  T, Y      GTA V, Rocket League
+  T, /      Minecraft Java
+
+Gõ dấu tự tắt khi:
+  - 30 giây không bấm phím nào
+  - giữ một phím chữ (đang di chuyển, không phải đang gõ)
+
+Sửa danh sách game: bảng cài đặt -> "Danh sách...". Mỗi dòng một chương trình:
+  tengame.exe = enter        phím Enter mở khung chat
+  tengame.exe = y u /        phím Y, U hoặc / mở khung chat
+  tengame.exe = enter cham   sửa chữ chậm lại, dùng khi khung chat bị double chữ
+  !tenchuongtrinh.exe        không phải game, luôn gõ dấu bình thường
+  ~tenchuongtrinh.exe        không dùng TSF trong chương trình này
+
+
+4. PHÍM TẮT
+
+  Ctrl+Shift+F5   mở bảng cài đặt (ngoài game)
+  Ctrl+Shift+F7   trong game: bật hoặc tắt gõ dấu cho khung chat bằng tay
+  Ctrl+Shift+F8   đánh dấu chương trình này là game, hoặc bỏ đánh dấu
+
+
+5. GÕ TELEX
+
+  s f r x j = sắc huyền hỏi ngã nặng, z = xoá dấu
+  aa ee oo = â ê ô, aw = ă, ow uw = ơ ư, dd = đ
+
+- Gõ dấu ở đâu trong từ cũng được: "toans", "tosan" và "toasn" đều ra "toán".
+- Gõ phím dấu hai lần để bỏ dấu: "ass" ra "as".
+- "Kiểm tra chính tả": từ tiếng Anh như "window", "server" không bị thêm dấu.
+
+
+6. NẾU GẶP TRỤC TRẶC
+
+- Vẫn bị double chữ: đóng hẳn rồi mở lại chương trình đó. Nếu còn, hãy ghi lại tên chương
+  trình và từ đang gõ để tìm nguyên nhân.
+- Khung chat của game bị double chữ: thêm chữ "cham" cho game đó, xem mục 3.
+- Không gõ được dấu trong một chương trình hay game: có thể nó chạy bằng quyền
+  Administrator. Hãy chạy UniKeyGame.exe bằng quyền Administrator.
+- Game bị thêm dấu khi đang chơi: vào game, bấm Ctrl+Shift+F8.
+- Chương trình thường bị nhận nhầm là game: bấm Ctrl+Shift+F8 trong chương trình đó.
+- Mở chat mà không có dấu: game dùng phím khác để mở chat. Bấm Ctrl+Shift+F7, rồi sửa
+  phím trong danh sách game.
+- Đóng khung chat bằng chuột rồi di chuyển mà bị thêm dấu: bấm Esc hoặc Ctrl+Shift+F7.
+- Game có hệ thống chống gian lận: UniKey không chèn mã vào game và không đọc bộ nhớ của
+  game. Nó theo dõi bàn phím và gửi chữ có dấu bằng chức năng chuẩn của Windows. Tuy vậy,
+  từng game có thể có quy định riêng và có thể chặn các phím được gửi như thế.

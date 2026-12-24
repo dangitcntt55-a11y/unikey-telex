@@ -1,0 +1,14 @@
+﻿# DANH SÁCH GAME VÀ CHƯƠNG TRÌNH CỦA UNIKEY
+#
+# UniKey tự nhận ra phần lớn game. Chỉ cần thêm dòng ở đây khi nó nhận sai,
+# hoặc khi game dùng phím khác để mở khung chat.
+#
+#   tengame.exe = enter        là game, phím Enter mở khung chat
+#   tengame.exe = y u /        là game, phím Y, U hoặc / mở khung chat
+#   tengame.exe = enter cham   như trên, nhưng sửa chữ chậm lại: dùng khi chat bị double chữ
+#   !tenchuongtrinh.exe        không phải game, luôn gõ dấu bình thường
+#   ~tenchuongtrinh.exe        gõ kiểu cũ (không dùng TSF) trong chương trình này
+#
+# Phím dùng được: enter, tab, /, `, a-z, 0-9. Lưu file là có hiệu lực ngay.
+# Đang ở trong game có thể bấm Ctrl+Shift+F8 để thêm hoặc bỏ game đó.
+

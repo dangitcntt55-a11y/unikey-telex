@@ -1,0 +1,8 @@
+[package]
+name = "ukengine"
+version = "4.0.0"
+edition = "2021"
+license = "GPL-2.0-or-later"
+description = "Typing engine of UniKey: Telex to Unicode"
+
+# No dependencies, on purpose: this code is loaded into other programs.

@@ -1,0 +1,11 @@
+[workspace]
+members = ["engine", "core", "dll", "app"]
+resolver = "2"
+
+[profile.release]
+opt-level = 2
+lto = true
+codegen-units = 1
+strip = true
+# An arithmetic mistake must stop the word, not go on with a wrong value
+overflow-checks = true
