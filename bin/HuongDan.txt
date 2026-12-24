@@ -1,4 +1,4 @@
-﻿UNIKEY TELEX 4.7 - HƯỚNG DẪN SỬ DỤNG
+﻿UNIKEY TELEX 4.8 - HƯỚNG DẪN SỬ DỤNG
 
 Bộ gõ tiếng Việt chỉ dùng kiểu gõ Telex và bảng mã Unicode.
 Đây là bản viết lại (năm 2026) từ mã nguồn mở UniKey 3.62 của tác giả Phạm Kim Long,
@@ -15,6 +15,7 @@ giấy phép GNU GPL. Đây không phải bản phát hành chính thức của 
   "More info" rồi "Run anyway" khi bạn nhận file từ người mình tin.
 - Đóng rồi mở lại các chương trình đang mở (trình duyệt, Discord, ONLYOFFICE...).
 - Chuyển Việt/Anh: Ctrl+Shift (hoặc Alt+Z), hay bấm vào biểu tượng ở góc màn hình.
+  Biểu tượng chữ V đỏ có dấu sắc: đang gõ tiếng Việt. Chữ E xanh: đang gõ tiếng Anh.
 - Mỗi lần chuyển bằng phím, chữ V hoặc E hiện cạnh con trỏ gõ trong 1 giây. Không thích thì
   tắt "Báo V / E khi chuyển" trong bảng cài đặt.
 - Mở bảng cài đặt: Ctrl+Shift+F5, bấm đúp vào biểu tượng, hoặc mở UniKey Telex trong menu

@@ -206,7 +206,10 @@ pub fn install_program(p: &Place, files: &[(&str, &[u8])], version: &str) -> Res
     if !ok {
         return Err(Error::other("registry"));
     }
-    make_shortcut(p).map_err(|e| Error::other(e.message()))
+    make_shortcut(p).map_err(|e| Error::other(e.message()))?;
+    // Windows remembers the pictures of the older version
+    unsafe { SHChangeNotify(SHCNE_ASSOCCHANGED, SHCNF_IDLIST, None, None) };
+    Ok(())
 }
 
 /// The text service first: Windows must not look for a file that is not there. Returns true if

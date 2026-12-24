@@ -178,6 +178,8 @@ Bản 4.7.0: mỗi màn hình một cỡ chữ (Per-Monitor V2, cần Windows 10
 
 Đã thử bằng thông báo WM_DPICHANGED và màn hình giả lập 150%. Máy phát triển chỉ có một màn hình 100%, nên chưa thử: kéo giữa hai màn hình thật, và vị trí ô V / E trong chương trình bị Windows phóng to.
 
+Bản 4.8.0: biểu tượng mới ở mọi chỗ, không còn dùng biểu tượng của UniKey gốc. Mẫu tạo bằng gflow, người dùng chọn mẫu A1, rồi vẽ lại bằng nét vector (`Canvas::mode` trong `app/src/draw.rs`): V đỏ có dấu sắc vàng, E xanh. Các tập tin `.ico` cũng do hàm đó vẽ ra, và có test so hai bên. Sửa hình thì chạy `cargo test -p unikey` với `UNIKEY_ICONS=1` để ghi lại `.ico`.
+
 Chưa làm: màu tối cho menu chuột phải (Windows không có cách chính thức).
 
 ## Không nên làm
