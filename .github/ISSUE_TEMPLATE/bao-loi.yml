@@ -1,0 +1,50 @@
+name: Báo lỗi
+description: Gõ sai, bị double chữ, không gõ được dấu, chương trình bị treo
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Cảm ơn bạn đã báo lỗi. Issue là công khai, đừng ghi mật khẩu hay thông tin riêng.
+  - type: textarea
+    id: buoc
+    attributes:
+      label: Bạn đã làm gì?
+      description: Ghi chính xác từng phím đã bấm, cả phím xoá lùi và dấu cách.
+      placeholder: "Gõ: t i e e n g s, rồi dấu cách"
+    validations:
+      required: true
+  - type: textarea
+    id: ket-qua
+    attributes:
+      label: Kết quả nhận được và kết quả mong muốn
+      placeholder: "Nhận được: ...  Mong muốn: tiếng"
+    validations:
+      required: true
+  - type: input
+    id: chuong-trinh
+    attributes:
+      label: Gõ trong chương trình nào?
+      placeholder: Brave, Word, Discord, tên game...
+    validations:
+      required: true
+  - type: input
+    id: phien-ban
+    attributes:
+      label: Phiên bản UniKey Telex
+      description: Xem ở Settings, Apps, Installed apps.
+      placeholder: 4.9.0
+    validations:
+      required: true
+  - type: dropdown
+    id: windows
+    attributes:
+      label: Windows
+      options: [Windows 11, Windows 10]
+    validations:
+      required: true
+  - type: textarea
+    id: tinh-trang
+    attributes:
+      label: Dòng tình trạng và file loi-go.txt
+      description: Mở bảng cài đặt (Ctrl+Shift+F5) và chép dòng ở trên cùng. Bị double chữ thì bấm Ctrl+Shift+F9 ngay lúc đó rồi dán nội dung loi-go.txt vào đây.
+      placeholder: "brave.exe: gõ bằng TSF"

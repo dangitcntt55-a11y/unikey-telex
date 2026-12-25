@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Báo lỗ hổng bảo mật (kín)
+    url: https://github.com/dangitcntt55-a11y/unikey-telex/security/advisories/new
+    about: Chỉ tôi đọc được. Đừng mở issue công khai cho lỗ hổng bảo mật.
+  - name: Hướng dẫn sử dụng
+    url: https://github.com/dangitcntt55-a11y/unikey-telex/blob/main/bin/HuongDan.txt
+    about: Cách gõ, phím tắt, chế độ game, và cách xử lý khi gặp trục trặc.

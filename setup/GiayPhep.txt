@@ -1,12 +1,15 @@
 ﻿GIẤY PHÉP CỦA UNIKEY TELEX
 
 Chương trình này được viết lại năm 2026 từ mã nguồn mở UniKey 3.62.
-Copyright (C) 1998-2005 Pham Kim Long. Giấy phép GNU GPL, phiên bản 2 hoặc mới hơn.
+Copyright (C) 1998-2005 Pham Kim Long (bản gốc)
+Copyright (C) 2026 dangitcntt55-a11y (bản viết lại bằng Rust)
+Giấy phép GNU GPL, phiên bản 2 hoặc mới hơn.
 Đây không phải bản phát hành chính thức của unikey.org.
 
 - Bạn được dùng, sao chép, sửa và đưa cho người khác, miễn là giữ nguyên giấy phép này và
   đưa kèm mã nguồn. Mã nguồn nằm trong file MaNguon.zip ở cùng thư mục.
 - Chương trình được cung cấp nguyên trạng, KHÔNG CÓ BẢO HÀNH.
+- Có thắc mắc, hãy liên hệ: https://github.com/dangitcntt55-a11y/unikey-telex/issues
 
 Các thành phần khác nằm trong chương trình:
 - windows-rs, Copyright (c) Microsoft Corporation, giấy phép MIT (ở cuối file này).

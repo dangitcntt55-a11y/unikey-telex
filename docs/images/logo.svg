@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="UniKey Telex">
+  <linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#B5062F"/><stop offset="1" stop-color="#FF7055"/></linearGradient>
+  <rect width="256" height="256" rx="51.2" fill="url(#g)"/>
+  <path fill="#FFF" d="M146.91 185.61A21.50 21.50 0 1 1 108.35 204.57L60.33 96.46A16.90 16.90 0 0 1 90.64 81.56ZM147.65 204.57A21.50 21.50 0 1 1 109.09 185.61L165.36 81.56A16.90 16.90 0 0 1 195.67 96.46Z"/>
+  <path fill="#FDBA31" d="M189.26 27.43A10.24 10.24 0 1 1 201.52 43.54L174.73 58.19A5.63 5.63 0 0 1 167.99 49.32Z"/>
+</svg>

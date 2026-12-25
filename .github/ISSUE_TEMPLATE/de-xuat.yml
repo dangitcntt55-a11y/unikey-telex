@@ -1,0 +1,19 @@
+name: Đề xuất
+description: Muốn thêm hoặc đổi điều gì
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: Dự án chỉ làm Telex và Unicode, nên VNI, VIQR, gõ tắt và chuyển bảng mã nằm ngoài phạm vi.
+  - type: textarea
+    id: van-de
+    attributes:
+      label: Bạn đang gặp bất tiện gì?
+    validations:
+      required: true
+  - type: textarea
+    id: mong-muon
+    attributes:
+      label: Bạn muốn chương trình làm gì?
+    validations:
+      required: true

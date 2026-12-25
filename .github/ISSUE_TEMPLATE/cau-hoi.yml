@@ -1,0 +1,13 @@
+name: Câu hỏi, liên hệ
+description: Hỏi về cách dùng, mã nguồn, giấy phép, hay bất cứ điều gì khác
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: Issue là công khai, đừng ghi mật khẩu hay thông tin riêng.
+  - type: textarea
+    id: noi-dung
+    attributes:
+      label: Bạn muốn hỏi gì?
+    validations:
+      required: true

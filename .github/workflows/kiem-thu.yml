@@ -1,0 +1,33 @@
+name: Kiểm thử
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build và kiểm thử
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Cài Rust (windows-gnu)
+        shell: pwsh
+        run: |
+          rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal --force-non-host
+          rustup default stable-x86_64-pc-windows-gnu
+          rustc -vV
+          gcc --version
+      - name: build.bat test
+        shell: cmd
+        run: build.bat test

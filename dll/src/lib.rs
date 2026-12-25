@@ -2,6 +2,7 @@
 //!
 //! UniKey - Vietnamese Keyboard for Windows
 //! Copyright (C) 1998-2002 Pham Kim Long
+//! Copyright (C) 2026 dangitcntt55-a11y (rewritten in Rust)
 //!
 //! This program is free software; you can redistribute it and/or modify it under the terms
 //! of the GNU General Public License as published by the Free Software Foundation; either

@@ -153,3 +153,10 @@ Gõ lẫn tiếng Anh, khi "Kiểm tra chính tả" đang bật:
   sạch hẳn thì chọn thêm ô xoá cài đặt, danh sách game và các từ đã nhớ.
 - Đưa cho người khác: chỉ cần gửi file UniKeyTelex-Setup.exe. Mã nguồn đã nằm sẵn bên trong
   (MaNguon.zip trong thư mục cài đặt), đúng yêu cầu của giấy phép GNU GPL. Xem GiayPhep.txt.
+
+
+8. LIÊN HỆ
+
+Có bất kỳ vấn đề hay thắc mắc nào về chương trình này, hãy liên hệ tác giả của bản viết lại:
+  https://github.com/dangitcntt55-a11y/unikey-telex/issues
+Xin đừng gửi câu hỏi về bản này cho tác giả UniKey gốc.
