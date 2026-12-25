@@ -18,7 +18,7 @@ use windows::Win32::Foundation::*;
 use windows::Win32::System::Com::{CoCreateInstance, CoTaskMemFree, CLSCTX_INPROC_SERVER};
 use windows::Win32::System::Threading::{GetCurrentProcessId, GetCurrentThreadId};
 use windows::Win32::System::Variant::VARIANT;
-use windows::Win32::UI::Input::KeyboardAndMouse::{GetKeyState, GetKeyboardLayout, ToUnicodeEx};
+use windows::Win32::UI::Input::KeyboardAndMouse::{GetFocus, GetKeyState, GetKeyboardLayout, ToUnicodeEx};
 use windows::Win32::UI::TextServices::*;
 use windows::Win32::UI::WindowsAndMessaging::IsWindow;
 
@@ -71,6 +71,9 @@ pub struct Tip {
     focused: Cell<bool>,
     /// ...and a place to type
     has_text: Cell<bool>,
+    /// The last key was for an old edit control, where the hook must type. It knows this too, but
+    /// the control may have appeared after a word was given to this service
+    old_edit: Cell<bool>,
     last: RefCell<Last>,
     /// Counter of the hook, see LinkView
     clicks: Cell<i32>,
@@ -204,6 +207,7 @@ impl Tip {
             turn: Cell::new(0),
             focused: Cell::new(false),
             has_text: Cell::new(false),
+            old_edit: Cell::new(false),
             last: RefCell::default(),
             clicks: Cell::new(0),
             strange: Cell::new(false),
@@ -232,7 +236,7 @@ impl Tip {
             self.link.set(ukcore::mapping::open(false));
         }
         if let Some(l) = self.link.get() {
-            if self.focused.get() && self.has_text.get() {
+            if self.focused.get() && self.has_text.get() && !self.old_edit.get() {
                 l.claim(self.me.get());
             } else {
                 l.release(self.me.get());
@@ -271,7 +275,7 @@ impl Tip {
             self.claim();
         }
         let Some(l) = self.link.get().filter(|l| served(Some(l))) else { return false };
-        if l.state.load(SeqCst) & link::ENABLED == 0 {
+        if l.state.load(SeqCst) & link::ENABLED == 0 || self.old_edit.get() {
             return false;
         }
         let status = unsafe { ctx.GetStatus() }.map_or(0, |s| s.dwDynamicFlags);
@@ -411,6 +415,10 @@ impl Tip_Impl {
 
     //--------------------------------------------------------------------------
     fn on_key(&self, ctx: Option<&ITfContext>, key: WPARAM, lp: LPARAM, test: bool) -> bool {
+        let old_edit = ukcore::focus::is_old_edit(unsafe { GetFocus() });
+        if self.old_edit.replace(old_edit) != old_edit {
+            self.claim();
+        }
         let clicks = self.link.get().map_or(0, |l| l.clicks.load(SeqCst));
         if self.clicks.replace(clicks) != clicks {
             *self.last.borrow_mut() = Last::Moved;
@@ -807,6 +815,7 @@ impl ITfThreadMgrEventSink_Impl for Tip_Impl {
             *self.last.borrow_mut() = Last::Moved;
             self.strange.set(false);
             self.has_text.set(self.watched.borrow().is_some());
+            self.old_edit.set(false); // known with the first key
             self.claim();
             Ok(())
         })

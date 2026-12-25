@@ -37,6 +37,7 @@ Vài điều cần biết:
 
 - `engine` không có mã `unsafe` và phải giữ như vậy.
 - Có hai đường gõ: hook bàn phím (`core/src/hook.rs`) và TSF (`dll/src/tip.rs`). Sửa cách gõ thì kiểm tra cả hai.
+- `core/tests/eval.rs` gõ hàng triệu tổ hợp phím và so với quy luật của Telex. `dll/tests/controls.rs` gõ vào các ô nhập thật của Windows. Lỗi ngẫu nhiên in ra một số; đặt `UK_SEED` bằng số đó để chạy lại đúng lỗi ấy.
 - `core/tests/recordings` ghi lại hành vi đã chốt. Chỉ sửa khi cố ý đổi hành vi, và nói rõ lý do trong pull request.
 - Đừng đổi kiểu xuống dòng của file: các bản ghi dùng LF, file `.bat` và `bin/HuongDan.txt` dùng CRLF.
 - Dự án chỉ làm Telex và Unicode. VNI, VIQR, gõ tắt và chuyển bảng mã nằm ngoài phạm vi.

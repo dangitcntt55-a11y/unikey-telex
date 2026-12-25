@@ -245,6 +245,30 @@ pub fn pace_of(info: &AppInfo, game: &Decision) -> Pace {
     }
 }
 
+/// The edit control that is as old as Windows: the name of a file in Explorer, "Run", "File
+/// name"... It knows nothing of TSF. Windows pretends that it does: it shows the word in a window
+/// of its own next to the caret, without replacing what is selected, and puts it into the control
+/// when the program has already treated the key after it. Enter then keeps the old name. Every key
+/// is treated at once there, so nothing is doubled if the hook types.
+///
+/// `class`: from RealGetWindowClass. It knows the control behind the name that a program gives to
+/// its own kind of it, but not if the control is the one of the newer look: WinForms, Delphi and
+/// Visual Basic are told by their names.
+///
+/// Not passwords: the text service leaves them alone, and nobody would see that the hook does not.
+/// Nor where letters are refused: a Backspace of the hook would delete something else.
+pub fn is_old_edit(class: &str, style: u32) -> bool {
+    const PASSWORD: u32 = 0x20;
+    const READ_ONLY: u32 = 0x800;
+    const NUMBER: u32 = 0x2000;
+    const NAMES: &[&str] = &[
+        "edit", "tedit", "tmemo", "tmaskedit", "tlabelededit", "tbuttonededit", "tdbedit", "tdbmemo", "thunderrt6textbox",
+    ];
+    let class = class.to_ascii_lowercase();
+    (NAMES.contains(&class.as_str()) || class.starts_with("windowsforms10.edit."))
+        && style & (PASSWORD | READ_ONLY | NUMBER) == 0
+}
+
 /// Must the text service stay out of this program? The DLL itself refuses to be loaded there.
 /// `path`: full path of the program. `exists`: is there such a file or folder?
 pub fn keep_out(path: &str, exists: impl Fn(&str) -> bool) -> bool {
@@ -301,6 +325,23 @@ mod tests {
             assert!(!keep_out(path, no), "{path}");
         }
         assert!(keep_out("C:\\Ă\\a.exe", |f| f == "C:\\Ă\\UnityPlayer.dll"));
+    }
+
+    #[test]
+    fn old_edit_controls() {
+        for class in ["Edit", "EDIT", "WindowsForms10.EDIT.app.0.141b42a_r9_ad1", "WindowsForms10.Edit.app.0.2bf8098_r3_ad1", "TEdit", "TMemo"] {
+            assert!(is_old_edit(class, 0x5001_0080), "{class}");
+        }
+        // These have their own TSF: Notepad, WordPad, the browsers
+        for class in [
+            "", "RICHEDIT50W", "RichEditD2DPT", "RichEdit20W", "Chrome_WidgetWin_1", "DirectUIHWND", "TRichEdit",
+            "WindowsForms10.RichEdit20W.app.0.141b42a_r9_ad1", "WindowsForms10.Window.8.app.0.141b42a_r9_ad1", "Scintilla",
+        ] {
+            assert!(!is_old_edit(class, 0), "{class}");
+        }
+        for (style, what) in [(0x20, "password"), (0x800, "read only"), (0x2000, "digits")] {
+            assert!(!is_old_edit("Edit", 0x5001_0080 | style), "{what}");
+        }
     }
 
     #[test]

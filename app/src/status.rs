@@ -1,6 +1,15 @@
 //! Tells the user, in the window with the settings, if everything works in the program that was
 //! used last. If not: why, and what to do.
 
+/// Who typed the last word in a program.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Typist {
+    Service,
+    Hook,
+    /// The hook, because the place has no TSF. The other places of the program may have it
+    HookInOldEdit,
+}
+
 /// What is known about it.
 #[derive(Clone, Debug, Default)]
 pub struct Facts {
@@ -20,8 +29,8 @@ pub struct Facts {
     /// The keyboard selected in Windows is neither the text service nor the English one
     pub foreign_keyboard: bool,
     pub game_running: bool,
-    /// Something was typed there: by the text service?
-    pub typed: Option<bool>,
+    /// None: nothing was typed there
+    pub typed: Option<Typist>,
 }
 
 #[derive(Clone, Copy, Debug, Default, PartialEq)]
@@ -69,22 +78,26 @@ pub fn explain(f: &Facts) -> Status {
         return Status { kind: Kind::Problem, text, install: true };
     }
     let wanted = f.service && f.allowed;
-    if wanted && f.typed != Some(true) && f.foreign_keyboard {
+    if wanted && f.foreign_keyboard && matches!(f.typed, None | Some(Typist::Hook)) {
         return tell(
             Kind::Problem,
             "Windows đang chọn một bàn phím khác nên TSF chưa chạy. Bấm Win+Space rồi chọn bàn phím tiếng Anh (ENG).".into(),
         );
     }
     match f.typed {
-        Some(true) => tell(Kind::Good, format!("{exe}: gõ bằng TSF, không bị double chữ.")),
-        Some(false) if wanted && f.game_running => {
+        Some(Typist::HookInOldEdit) => tell(
+            Kind::Good,
+            format!("{exe}: ô vừa gõ không có TSF (như ô đổi tên file), UniKey tự gõ kiểu cũ ở đó. Không cần làm gì."),
+        ),
+        Some(Typist::Service) => tell(Kind::Good, format!("{exe}: gõ bằng TSF, không bị double chữ.")),
+        Some(Typist::Hook) if wanted && f.game_running => {
             tell(Kind::Info, format!("{exe}: tạm gõ kiểu cũ vì đang có game chạy. Thoát game là TSF tự bật lại."))
         }
-        Some(false) if wanted => {
+        Some(Typist::Hook) if wanted => {
             tell(Kind::Problem, format!("{exe}: đang gõ kiểu cũ, chưa nhận TSF. Hãy đóng hẳn chương trình này rồi mở lại."))
         }
-        Some(false) if !f.service => tell(Kind::Info, format!("{exe}: gõ kiểu cũ vì TSF đang tắt.")),
-        Some(false) => tell(Kind::Info, format!("{exe}: gõ kiểu cũ vì TSF không dùng trong chương trình này.")),
+        Some(Typist::Hook) if !f.service => tell(Kind::Info, format!("{exe}: gõ kiểu cũ vì TSF đang tắt.")),
+        Some(Typist::Hook) => tell(Kind::Info, format!("{exe}: gõ kiểu cũ vì TSF không dùng trong chương trình này.")),
         None => tell(Kind::Info, format!("{exe}: chưa gõ chữ nào ở đó.")),
     }
 }
@@ -107,11 +120,13 @@ mod tests {
         assert!(check(&f, Kind::Problem, "Chưa cài TSF"));
         f.installed = true;
         assert!(!check(&f, Kind::Info, "chưa gõ"));
-        f.typed = Some(true);
+        f.typed = Some(Typist::Service);
         check(&f, Kind::Good, "gõ bằng TSF");
         f.foreign_keyboard = true;
         check(&f, Kind::Good, "gõ bằng TSF"); // it was right when the user typed there
-        f.typed = Some(false);
+        f.typed = Some(Typist::HookInOldEdit);
+        check(&f, Kind::Good, "đổi tên file"); // no other keyboard would change it
+        f.typed = Some(Typist::Hook);
         check(&f, Kind::Problem, "ENG");
         f.foreign_keyboard = false;
         check(&f, Kind::Problem, "đóng hẳn");

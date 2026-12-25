@@ -15,6 +15,8 @@
 
 pub mod around;
 pub mod composer;
+#[allow(unsafe_code)]
+pub mod focus;
 pub mod games;
 pub mod hook;
 pub mod learned;

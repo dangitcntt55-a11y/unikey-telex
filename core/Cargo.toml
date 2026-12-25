@@ -1,6 +1,6 @@
 [package]
 name = "ukcore"
-version = "4.9.1"
+version = "4.9.2"
 edition = "2021"
 license = "GPL-2.0-or-later"
 description = "UniKey: decides what to do with each key. Used by the program and by its text service"
@@ -8,7 +8,7 @@ description = "UniKey: decides what to do with each key. Used by the program and
 [dependencies]
 ukengine = { path = "../engine" }
 
-# Only for opening the shared memory, see src/mapping.rs
+# Only for opening the shared memory, see src/mapping.rs, and for src/focus.rs
 [dependencies.windows]
 version = "0.62.2"
 features = [
@@ -18,4 +18,5 @@ features = [
     "Win32_System_Memory",
     "Win32_System_StationsAndDesktops",
     "Win32_System_Threading",
+    "Win32_UI_WindowsAndMessaging",
 ]

@@ -97,6 +97,8 @@ pub enum ChatAction {
 
 /// ms. Nobody types: the box was probably closed with the mouse
 const IDLE_TIMEOUT: i32 = 30000;
+/// ms. A key that is held is repeated after one second at most, then faster
+const LONGEST_REPEAT: u32 = 1500;
 /// A letter is held down: the player is moving, not typing
 const HELD_REPEATS: u32 = 8;
 
@@ -171,6 +173,9 @@ pub struct Edit<'a> {
 #[derive(Clone, Copy, PartialEq)]
 pub enum Service {
     No,
+    /// No, because it would type badly in this edit control. It may show suggestions, in any
+    /// program
+    OldEdit,
     /// Yes: let the key through
     LetThrough,
     /// Yes, and the key was sent again: block this one
@@ -224,6 +229,10 @@ pub struct HookCore {
     down: [bool; 256],
     /// The release of this key must be blocked too
     block_up: u8,
+    /// The last key that went down, and when (ms)
+    last_down: (u8, u32),
+    /// The last answer was Service::OldEdit
+    old_edit: bool,
     pending_switch: bool,
     /// Characters typed in English mode, all together before the caret. The letters are not kept
     plain: usize,
@@ -241,6 +250,8 @@ impl Default for HookCore {
             app: App::default(),
             down: [false; 256],
             block_up: 0,
+            last_down: (0, 0),
+            old_edit: false,
             pending_switch: false,
             plain: 0,
             converted: false,
@@ -322,11 +333,25 @@ impl HookCore {
         self.down[key] = e.down;
         let in_game = self.app.is_game && self.settings.game_mode;
 
-        if !e.down && self.block_up != 0 && self.block_up == e.vk {
-            self.block_up = 0;
-            return true;
+        // Not `repeated`: the release may have gone to another desktop, like the one of UAC
+        let held = repeated && self.last_down.0 == e.vk && e.time.wrapping_sub(self.last_down.1) < LONGEST_REPEAT;
+        if e.down {
+            self.last_down = (e.vk, e.time);
         }
-        if e.down && e.ctrl && e.shift && self.shortcut(e, in_game, env) {
+        if self.block_up != 0 && self.block_up == e.vk {
+            if !e.down {
+                self.block_up = 0;
+                return true;
+            }
+            // Once is enough, even if Ctrl and Shift are released before it
+            if held {
+                return true;
+            }
+            // The next release must reach the program, or the key would be stuck there
+            self.block_up = 0;
+        }
+        // A key that the program has already does not become a shortcut when Alt is released
+        if e.down && !held && e.ctrl && e.shift && self.shortcut(e, in_game, env) {
             self.block_up = e.vk;
             return true;
         }
@@ -366,7 +391,8 @@ impl HookCore {
         let begins_word = vk::is_letter(e.vk) || matches!(e.vk, vk::OEM_4 | vk::OEM_6);
         let may_start = begins_word && !self.engine.in_word() && !late && !e.ctrl && !e.alt && !e.win;
         let service = env.ask_service(e, self.app.text_service && !self.app.is_game, may_start);
-        if service != Service::No {
+        self.old_edit = service == Service::OldEdit;
+        if matches!(service, Service::LetThrough | Service::SentAgain) {
             self.engine.reset();
             return service == Service::SentAgain;
         }
@@ -428,9 +454,9 @@ impl HookCore {
         }
         let mut backs = out.backs;
         let mut filler = 0;
-        if backs > 0 && self.app.fix_autocomplete && !self.app.is_game {
-            // The address bar of the browsers selects its suggestion, and the first Backspace
-            // would only delete that
+        if backs > 0 && (self.app.fix_autocomplete || self.old_edit) && !self.app.is_game {
+            // The address bar of the browsers selects its suggestion, like "File name" and "Run",
+            // and the first Backspace would only delete that
             filler = 0x202F;
             backs += 1;
         }

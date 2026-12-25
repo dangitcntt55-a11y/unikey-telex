@@ -20,6 +20,8 @@ pub enum Item {
     Key { kind: &'static str, waited: i32, late: bool },
     /// The text service has the key. `ready`: it has already received the marker
     Service { ready: bool },
+    /// The control has no TSF: the hook types
+    OldEdit,
     /// It works badly in this program: it did not answer, or what it did since the last key
     Silent,
     Trouble { ended: i32, failed: i32 },
@@ -69,6 +71,7 @@ impl Trace {
                     write!(s, "phím {kind}, chờ {waited} ms{}", yes(late, ", QUÁ TRỄ"))
                 }
                 Item::Service { ready } => write!(s, "  TSF gõ{}", yes(!ready, ", chưa trả lời")),
+                Item::OldEdit => write!(s, "  ô nhập kiểu cũ, không có TSF"),
                 Item::Silent => write!(s, "  TSF KHÔNG TRẢ LỜI"),
                 Item::Trouble { ended, failed } => write!(s, "  TSF: chương trình ngắt {ended} từ, {failed} lần lỗi"),
                 Item::Convert { back, ok } => {

@@ -89,6 +89,27 @@ fn english_with_double_letters_and_plurals() {
     assert_eq!(typed("loops roots isn won "), "lốp rốt ín ươn ");
 }
 
+/// There is no "ic" with a tone, but it is the way to "ich" and "êch".
+#[test]
+fn a_tone_before_the_last_h() {
+    for (keys, want) in [
+        ("thicsh licjh leecjh ", "thích lịch lệch "), ("thichs lichj leechj ", "thích lịch lệch "),
+        ("DDICSH ", "ĐÍCH "), ("thicssh ", "thicsh "),
+        // Without the h it was no Vietnamese word
+        ("pics ", "pics "), ("khics ", "khics "), ("topics comics ", "topics comics "), ("csharp ", "csharp "),
+    ] {
+        assert_eq!(typed(keys), want, "{keys}");
+    }
+}
+
+/// The i belongs to the consonant: one w is enough, like in "thuwa".
+#[test]
+fn one_w_after_gi() {
+    for (keys, want) in [("giwax ", "giữa "), ("giwowngf ", "giường "), ("giwa ", "giưa "), ("Giwax ", "Giữa ")] {
+        assert_eq!(typed(keys), want, "{keys}");
+    }
+}
+
 #[test]
 fn abbreviations_and_names() {
     for (keys, want) in [

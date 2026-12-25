@@ -1114,7 +1114,7 @@ fn show_in_front(window: HWND) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::status::{explain, Facts};
+    use crate::status::{explain, Facts, Typist};
 
     /// With the font of this computer: nothing is cut, whatever the size of the letters.
     #[test]
@@ -1174,10 +1174,11 @@ mod tests {
                 Facts { game: true, ..base.clone() },
                 Facts { installed: false, ..base.clone() },
                 Facts { foreign_keyboard: true, ..base.clone() },
-                Facts { typed: Some(true), ..base.clone() },
-                Facts { typed: Some(false), ..base.clone() },
-                Facts { typed: Some(false), game_running: true, ..base.clone() },
-                Facts { typed: Some(false), allowed: false, ..base.clone() },
+                Facts { typed: Some(Typist::Service), ..base.clone() },
+                Facts { typed: Some(Typist::HookInOldEdit), ..base.clone() },
+                Facts { typed: Some(Typist::Hook), ..base.clone() },
+                Facts { typed: Some(Typist::Hook), game_running: true, ..base.clone() },
+                Facts { typed: Some(Typist::Hook), allowed: false, ..base.clone() },
                 base,
             ];
             for text in all.map(|f| explain(&f).text) {

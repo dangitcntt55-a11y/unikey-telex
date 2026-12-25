@@ -1,6 +1,6 @@
 [package]
 name = "uktsf"
-version = "4.9.1"
+version = "4.9.2"
 edition = "2021"
 license = "GPL-2.0-or-later"
 description = "UniKey as a text service (TSF) of Windows"
@@ -36,6 +36,7 @@ version = "0.62.2"
 features = [
     "Win32_Graphics_Gdi",
     "Win32_Security",
+    "Win32_System_ApplicationInstallationAndServicing",
     "Win32_System_StationsAndDesktops",
     "Win32_UI_Controls",
     "Win32_UI_Controls_RichEdit",
@@ -43,4 +44,8 @@ features = [
 
 [[test]]
 name = "richedit"
+harness = false
+
+[[test]]
+name = "controls"
 harness = false

@@ -6,6 +6,7 @@
 //!
 //! Changed since then: a finished word that is no Vietnamese one is shown as typed (4.2.0). After
 //! 4.8.0: "passcode", what Backspace leaves behind, and the character before a word (100w).
+//! After 4.9.1: "khics" shows "khíc" on the way to "khích", and is "khics" again when it is finished.
 
 use std::fmt::Write;
 use std::path::PathBuf;

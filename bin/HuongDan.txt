@@ -108,9 +108,10 @@ sang tiếng Việt để gõ tiếp. Bấm lần nữa để đổi lại như 
   thì phần trước đó không được đổi nữa.
 - Nghe tiếng báo lỗi: không có gì để đổi, hoặc chương trình đó không cho đổi.
 
-Hai việc trên cần TSF, nên không dùng được ở chương trình gõ kiểu cũ và trong game. Có chương
-trình gõ được bằng TSF nhưng không cho đọc chữ quanh con trỏ (như cửa sổ dòng lệnh); ở đó phím
-dấu vẫn gõ ra chữ như trước.
+Hai việc trên cần TSF, nên không dùng được ở chương trình gõ kiểu cũ, trong game, và trong ô
+nhập kiểu cũ của Windows (ô đổi tên file, hộp Run, ô "File name"). Có chương trình gõ được bằng
+TSF nhưng không cho đọc chữ quanh con trỏ (như cửa sổ dòng lệnh); ở đó phím dấu vẫn gõ ra chữ
+như trước.
 
 Gõ lẫn tiếng Anh, khi "Kiểm tra chính tả" đang bật:
 - Khi bạn gõ xong một từ (dấu cách, Enter, dấu chấm...), từ nào không phải tiếng Việt sẽ trở

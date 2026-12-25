@@ -32,7 +32,7 @@ body:
     attributes:
       label: Phiên bản UniKey Telex
       description: Xem ở Settings, Apps, Installed apps.
-      placeholder: 4.9.1
+      placeholder: 4.9.2
     validations:
       required: true
   - type: dropdown

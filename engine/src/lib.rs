@@ -347,6 +347,9 @@ impl Engine {
         // Not Vietnamese: the key is a letter. Without this test the second r of "server"
         // would be taken for a request to remove the tone
         if spell && !is_plausible(w, false) {
+            if self.apply_tone_before_h(c, w) {
+                return true;
+            }
             // ...but "bàc" and j is "bạc". Not with s: "parts", "texts"
             let mut other = *w;
             set_tone(&mut other, 5);
@@ -409,6 +412,28 @@ impl Engine {
         let mut t = *w;
         set_tone(&mut t, tone);
         accept(&mut t, spell) && self.accepted(w, t)
+    }
+
+    /// "thicsh": there is no "ic", but "ich" has it on the way. Without the h, "pics" comes back
+    /// when the word is finished.
+    fn apply_tone_before_h(&mut self, c: u8, w: &mut Word) -> bool {
+        let tone = match c.to_ascii_lowercase() {
+            b's' => 1,
+            b'j' => 5,
+            _ => return false,
+        };
+        let mut t = *w;
+        t.push(Sym::typed(b'h'));
+        set_tone(&mut t, tone);
+        if w.last().is_none_or(|s| s.base != b'c') || !is_plausible(&t, false) {
+            return false;
+        }
+        if tone_of(w) == tone {
+            set_tone(w, 0);
+            return self.undo_with(c, w);
+        }
+        t.truncate(w.len());
+        self.accepted(w, t)
     }
 
     fn apply_circumflex(&mut self, base: u8, c: u8, w: &mut Word, spell: bool) -> bool {
@@ -555,7 +580,9 @@ impl Engine {
             w.truncate(w.len() - 1);
             return self.undo_with(c, w);
         }
-        if c.eq_ignore_ascii_case(&b'w') && split(w).has_vowel() {
+        // The i of "giwa" is a part of the consonant
+        let after_gi = matches!(&w[..], [g, i] if g.base == b'g' && i.base == b'i');
+        if c.eq_ignore_ascii_case(&b'w') && split(w).has_vowel() && !after_gi {
             return false;
         }
         let mut t = *w;

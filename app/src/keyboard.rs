@@ -13,6 +13,7 @@ use std::sync::mpsc::{channel, Receiver, Sender};
 use std::sync::Mutex;
 use std::thread::JoinHandle;
 use std::time::{Duration, Instant};
+use ukcore::focus::in_old_edit;
 use ukcore::hook::*;
 use ukcore::learned::Words;
 use ukcore::link::{self, Answer, LinkView};
@@ -53,6 +54,8 @@ pub const MODE_APPLIED: usize = 10;
 pub const NOT_CONVERTED: usize = 11;
 /// The text service was asked to do it, see `Keyboard::converted`
 pub const CONVERTING: usize = 12;
+/// Like HOOK_TYPES, but only because of the edit control, see `focus::in_old_edit`
+pub const EDIT_TYPES: usize = 13;
 
 /// Written by the thread of the hook only.
 static VIETNAMESE: AtomicBool = AtomicBool::new(false);
@@ -288,7 +291,9 @@ impl Env for WinEnv {
             self.note(Item::Trouble { ended: troubles.0.wrapping_sub(old.0), failed: troubles.1.wrapping_sub(old.1) });
         }
         let program = process_of(window);
-        match link.give_key(wanted && self.service, program, may_start, unsafe { GetTickCount() }) {
+        let wanted = wanted && self.service;
+        let old_edit = wanted && in_old_edit(window);
+        match link.give_key(wanted && !old_edit, program, may_start, unsafe { GetTickCount() }) {
             Answer::Service => {
                 self.note(Item::Service { ready: link.answered.load(SeqCst) == link.turn.load(SeqCst) });
                 return Service::LetThrough;
@@ -309,16 +314,22 @@ impl Env for WinEnv {
             Answer::Hook => {}
         }
         if may_start {
-            self.typed_by(window, HOOK_TYPES);
+            if old_edit {
+                self.note(Item::OldEdit);
+            }
+            self.typed_by(window, if old_edit { EDIT_TYPES } else { HOOK_TYPES });
         }
-        Service::No
+        if old_edit { Service::OldEdit } else { Service::No }
     }
 
     fn convert(&mut self, typed: Option<usize>) -> bool {
         let Some(link) = self.link.filter(|_| self.service) else { return false };
-        let program = process_of(foreground());
+        let window = foreground();
+        let program = process_of(window);
         let marker = |flags| input(link::MARKER, link::COMMAND, flags);
-        let done = link.give_command(program, typed.map_or(link::REVERT, |n| n as i32))
+        // An old edit control does not let the service read its text
+        let done = !in_old_edit(window)
+            && link.give_command(program, typed.map_or(link::REVERT, |n| n as i32))
             && send(&[marker(Default::default()), marker(KEYEVENTF_KEYUP)]);
         self.note(Item::Convert { back: typed.is_none(), ok: done });
         if done {

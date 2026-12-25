@@ -2,6 +2,16 @@
 
 Các bản có file cài đặt nằm ở [trang phát hành](https://github.com/dangitcntt55-a11y/unikey-telex/releases).
 
+## 4.9.2 (25/12/2026)
+
+- Đổi tên file, thư mục trong Explorer: chữ gõ vào thay đúng phần đang bôi xanh, bấm Enter là đổi tên. Trước đây chữ hiện bên cạnh tên cũ và chỉ được ghi khi bấm phím cách.
+- Hộp Run, ô "File name" khi lưu file và các ô nhập kiểu cũ khác của Windows, như trong chương trình kế toán, bán hàng, cũng được sửa như vậy.
+- Bỏ dấu trước chữ h cuối từ: `thicsh`, `licjh`, `leecjh` ra "thích", "lịch", "lệch".
+- `giwax` ra "giữa".
+- Giữ Ctrl+Shift+F5 đến F9 lâu không còn lặp lại lệnh. Trước đây giữ F8 làm bật tắt chế độ game liên tục.
+- Phím tắt không còn bị kẹt sau khi hộp thoại xin quyền Administrator hiện ra.
+- Thêm bộ kiểm thử mới, chạy cả trên các ô nhập thật của Windows.
+
 ## 4.9.1 (25/12/2026)
 
 - Hướng dẫn sử dụng có thêm mục "Liên hệ".

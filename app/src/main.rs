@@ -29,7 +29,7 @@ use keyboard::{Command, Keyboard, WM_NOTICE};
 use mark::Mark;
 use prefs::Prefs;
 use programs::{Program, Programs};
-use status::{explain, Facts, Status};
+use status::{explain, Facts, Status, Typist};
 use std::cell::{Cell, OnceCell, RefCell};
 use std::collections::HashMap;
 use std::panic::{catch_unwind, AssertUnwindSafe};
@@ -106,8 +106,8 @@ struct Gui {
     icons: Cell<(u32, [HICON; 2])>,
     mark: Mark,
     click: Cell<Click>,
-    /// Programs where a word was typed: with the text service?
-    typed: RefCell<HashMap<String, bool>>,
+    /// Programs where a word was typed
+    typed: RefCell<HashMap<String, Typist>>,
     taskbar_created: Cell<u32>,
     caret_hook: Cell<HWINEVENTHOOK>,
     caret_window: Cell<HWND>,
@@ -220,11 +220,12 @@ impl Gui {
         }
         match self.typed.borrow().get(&p.exe) {
             None => None,
-            Some(true) => Some("gõ bằng TSF"),
-            Some(false) if p.app.text_service && self.prefs.get().service => {
+            Some(Typist::Service) => Some("gõ bằng TSF"),
+            Some(Typist::HookInOldEdit) => Some("gõ kiểu cũ, vì ô này không có TSF"),
+            Some(Typist::Hook) if p.app.text_service && self.prefs.get().service => {
                 Some(if self.installed.get() { "gõ kiểu cũ, chưa nhận TSF" } else { "gõ kiểu cũ, chưa cài TSF" })
             }
-            Some(false) => Some("gõ kiểu cũ"),
+            Some(Typist::Hook) => Some("gõ kiểu cũ"),
         }
     }
 
@@ -702,10 +703,15 @@ impl Gui {
 
     fn notice(&self, what: usize, window: isize) {
         match what {
-            keyboard::SERVICE_TYPES | keyboard::HOOK_TYPES => {
+            keyboard::SERVICE_TYPES | keyboard::HOOK_TYPES | keyboard::EDIT_TYPES => {
                 let p = self.active.borrow().clone();
                 if p.app.hwnd == window && !p.exe.is_empty() {
-                    self.typed.borrow_mut().insert(p.exe, what == keyboard::SERVICE_TYPES);
+                    let who = match what {
+                        keyboard::SERVICE_TYPES => Typist::Service,
+                        keyboard::EDIT_TYPES => Typist::HookInOldEdit,
+                        _ => Typist::Hook,
+                    };
+                    self.typed.borrow_mut().insert(p.exe, who);
                     self.update_icon();
                 }
             }
@@ -971,11 +977,11 @@ mod tests {
         let app = App { text_service: true, ..App::default() };
         let mut p = Program { app, exe: "a.exe".into(), service_possible: true, elevated: false };
         assert_eq!(g.how(&p), None);
-        g.typed.borrow_mut().insert("a.exe".into(), false);
+        g.typed.borrow_mut().insert("a.exe".into(), Typist::Hook);
         assert_eq!(g.how(&p), Some("gõ kiểu cũ, chưa cài TSF"));
         g.installed.set(true);
         assert_eq!(g.how(&p), Some("gõ kiểu cũ, chưa nhận TSF"));
-        g.typed.borrow_mut().insert("a.exe".into(), true);
+        g.typed.borrow_mut().insert("a.exe".into(), Typist::Service);
         assert_eq!(g.how(&p), Some("gõ bằng TSF"));
         p.app.is_game = true;
         assert_eq!(g.how(&p), Some("chế độ game"));
