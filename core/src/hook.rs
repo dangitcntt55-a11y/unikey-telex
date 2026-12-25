@@ -127,7 +127,8 @@ impl ChatTracker {
         }
         self.last = e.time;
         if repeated {
-            if vk::is_letter(e.vk) {
+            // Only movement keys (WASD) indicate walking in a game; holding h/k/o/... is laughing in chat
+            if matches!(e.vk, b'W' | b'A' | b'S' | b'D') {
                 self.repeats += 1;
                 if self.repeats >= HELD_REPEATS {
                     self.reset();
@@ -259,6 +260,7 @@ impl HookCore {
     pub fn reset_word(&mut self) {
         self.engine.reset();
         self.forget_plain();
+        self.pending_switch = false;
     }
 
     /// The mode of this program.
@@ -402,10 +404,6 @@ impl HookCore {
             self.engine.reset();
             return false;
         }
-        if (vk::NUMPAD0..=vk::NUMPAD9).contains(&e.vk) {
-            self.engine.put_char(c);
-            return false;
-        }
         if c.is_ascii_alphabetic() {
             self.learner.letter(words);
         }
@@ -458,10 +456,13 @@ impl HookCore {
             return;
         }
         if e.down {
-            // the event of a key arrives before its state changes
-            let key1 = is_key1 || if ctrl_shift { e.ctrl } else { e.alt };
-            let key2 = is_key2 || if ctrl_shift { e.shift } else { self.down[b'Z' as usize] };
-            self.pending_switch = key1 && key2 && !other;
+            // the event of a key arrives before its state changes.
+            // For Alt+Z, Alt must already be held before Z is pressed (Z then Alt+Tab must not switch)
+            self.pending_switch = if ctrl_shift {
+                (is_key1 || e.ctrl) && (is_key2 || e.shift) && !other
+            } else {
+                is_key2 && e.alt && !other
+            };
         } else if self.pending_switch {
             self.pending_switch = false;
             self.settings.vietnamese = !self.settings.vietnamese;

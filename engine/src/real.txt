@@ -20,10 +20,10 @@ at _ b c ch d g gi h kh l m n ng nh p ph qu r s t th tr v x đ đr
 ăp _ b c ch g kh l n nh ph qu r s t th x đ
 ăt _ b c ch d g gi h kh l m ng nh ph qu r s t th tr v x đ
 â _
-âu _ b c ch d g gi h kh l m n ng nh p ph r s t th tr v x đ
+âu _ b br c ch d g gi h kh l m n ng nh p ph r s t th tr v x đ
 ây _ b c ch d dz g gi h kh l m n ng nh ph qu r s t th tr v x z đ
 âc _ b c ch g gi kh l n ng nh p qu t x
-âm _ b c ch d g gi h kh l m n ng nh ph r s t th tr v x đ
+âm _ b c ch d g gi h kh l m n ng nh ph qu r s t th tr v x đ
 ân _ b c ch d g gi h kh l m n ng nh ph qu r s t th tr v x đ
 âng _ b c ch d dz h kh l m n ng nh qu s t tr v z đ
 âp _ b c ch d g gi h kh l m n ng nh ph r s t th tr v x đ
@@ -36,7 +36,7 @@ en _ b ch d gh h k kh l m n ngh nh ph qu r s t th tr v x đ
 eng _ b ch k kh l m ph r t x đ
 ep _ b ch d gh gi h k kh l m n nh ph s t th x đ
 et _ b ch d gh h k kh l m n ng ngh nh p ph qu r s t th tr v x đ
-ê _ b ch d dz gh gi h k kh l m n ngh nh p ph qu r s t th tr v x z đ đr
+ê _ b ch d dz gh gi h hr k kh l m n ngh nh p ph qu r s t th tr v x z đ đr
 êu _ b ch d gi h k kh l m n ngh nh ph qu r s t th tr v x đ
 êc gi
 êch _ b ch d gh h k kh l m ngh nh p ph qu r s t th tr v x đ
@@ -66,9 +66,9 @@ o _ b c ch d dz g gi h kh l m n ng nh ph qu r s t th tr v x z đ
 oa _ c ch d g h kh l m ng nh r s t th x đ
 oai _ ch d h kh l ng nh r s t th x đ
 oao kh l ng
-oay h kh l ng nh t x
+oay ch h kh l ng nh t x
 oac _ ch h kh l ng t x đ
-oach _ h l ng x
+oach _ ch h l ng t x
 oam _ ch ng nh s x
 oan _ ch d h kh l n ng s t th x đ
 oang _ ch d gi h kh l ng nh qu r s t th x đ
@@ -76,10 +76,10 @@ oanh _ d h kh ng x đ
 oap _ ch ng s
 oat _ h kh l r s t th x đ
 oăc h ng
-oăm _ h kh
+oăm _ h kh ng
 oăn _ ch h kh l ng th x
 oăng _ gi h kh l ng nh th
-oăt _ ch h kh l ng qu th
+oăt _ ch h kh l ng nh qu t th x
 oe _ ch h kh l ng nh t x
 oeo _ kh l ng
 oec _
@@ -101,7 +101,7 @@ ot _ b c ch d dz g gi h k kh l m n ng nh ph r s t th tr v x z đ
 ôc _ b c ch d g gi h k kh l m n ng nh ph qu r s t th tr v x đ
 ôm _ b c ch d g h kr l m n ng nh ph r t th tr x đ
 ôn _ b c ch d g gi h k kh l m n ng nh ph r s t th tr v x z đ
-ông _ b c ch d g gi h k kh kr l m n ng nh p ph r s t th tr v x đ đr
+ông _ b c ch d g gi h k kh kr l m mn n ng nh p ph r s t th tr v x đ đr
 ôp _ b c ch d g gi h l n ng nh ph r s t th x đ
 ôt _ b c ch d g gi h l m n ng nh p ph r s t th tr x z đ
 ơ _ b c ch d dz g gi h kh l m n ng nh p ph qu r s t th tr v x z đ
@@ -110,15 +110,15 @@ ot _ b c ch d dz g gi h k kh l m n ng nh ph r s t th tr v x z đ
 ơn _ b c ch d g gi h l m ng nh ph qu r s t th tr v x đ
 ơng h l p
 ơp b c ch d h kh l m n ng nh r t tr x đ
-ơt _ b c ch g h l n ng nh ph r s t th tr v x đ
-u _ b c ch d dz g gi h kh l m n ng nh ph r s t th tr v x z đ
+ơt _ b c ch g h l n ng nh ph qu r s t th tr v x đ
+u _ b c ch d dz g gi h kh l m n ng nh p ph r s t th tr v x z đ
 ua _ b c ch d g gi h kh l m n ng nh p ph r s t th tr v x đ
 uây _ h kh ng x
 uân _ ch h kh l nh t th tr x
 uâng kh
 uât _ d kh l s t th tr x
 uê _ ch d h kh nh r s t th x
-uêu kh
+uêu kh ng
 uêch ch h kh ng t x
 uênh ch d h k t x đ
 ui _ b c ch d dz g gi h l m n ng nh ph r s t th tr v x z đ
@@ -136,7 +136,7 @@ uyêc t
 uyên _ ch d h kh l ng nh s t th tr x
 uyêt d h kh ng qu t th x
 uyu kh ng
-uych _ h l ng
+uych _ h l ng ph t
 uynh _ h kh l
 uyp b k kh r t
 uyt _ b h l ng s t x

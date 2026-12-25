@@ -75,6 +75,8 @@ pub struct Engine {
     /// The user undid a mark: leave the rest of the word alone
     off: bool,
     undo: Undo,
+    /// Letters of the word when that happened, with the one of the key
+    undo_len: usize,
     /// The last character is a ư typed with a single w (or a bracket)
     short_w: bool,
     /// The last o was turned into ơ because it follows ư
@@ -89,6 +91,7 @@ impl Default for Engine {
             raw_valid: true,
             off: false,
             undo: Undo::No,
+            undo_len: 0,
             short_w: false,
             auto_horn: false,
         }
@@ -115,6 +118,11 @@ impl Engine {
             e.raw.push(c as u8);
         }
         Some(e)
+    }
+
+    /// The rest of the word gets no marks: it is a part of a longer one that cannot have them.
+    pub fn leave_alone(&mut self) {
+        self.off = true;
     }
 
     /// The last mark was typed twice, and taken away.
@@ -150,6 +158,7 @@ impl Engine {
         // An ordinary character
         let s = Sym::typed(c);
         self.short_w = false;
+        let prev_auto_horn = self.auto_horn;
         self.auto_horn = false;
         self.syms.push(s);
         if s.is_letter() {
@@ -159,7 +168,7 @@ impl Engine {
                 let auto_horn = normalize(&mut w);
                 if is_plausible(&w, false) {
                     self.replace_word(&w);
-                    self.auto_horn = auto_horn;
+                    self.auto_horn = auto_horn || prev_auto_horn;
                 }
             }
         }
@@ -188,27 +197,37 @@ impl Engine {
         self.auto_horn = false;
         let Some(&last) = self.syms.last() else { return };
 
-        // As long as the word is exactly what was typed, `raw` can follow
-        let w = self.word();
-        let untouched = last.is_letter()
-            && self.raw_valid
-            && w.len() == self.raw.len()
-            && w.iter().zip(self.raw.iter()).all(|(s, &c)| *s == Sym::typed(c));
-
         self.syms.truncate(self.syms.len() - 1);
-        if untouched {
+        let w = self.word();
+        // The letter of the key that was typed twice is gone too: marks are welcome again
+        let undone = self.undo != Undo::No && w.len() >= self.undo_len;
+        // "windo": the last key was this letter
+        if last.is_letter()
+            && (undone || self.undo == Undo::No)
+            && self.raw_valid
+            && self.raw.last().is_some_and(|&c| last == Sym::typed(c))
+        {
             self.raw.truncate(self.raw.len() - 1);
-        } else {
-            self.raw_valid = false;
-            if !last.is_letter() {
-                // back into the previous word
-                self.off = false;
-                self.undo = Undo::No;
-            }
+            // "nguwo" and a wrong letter: the w that comes now is still the one of ơ
+            let o = self.raw.iter().rposition(|c| c.eq_ignore_ascii_case(&b'o'));
+            let by_itself = o.is_some_and(|o| !self.raw[o..].iter().any(|c| c.eq_ignore_ascii_case(&b'w')));
+            self.auto_horn = by_itself && w.windows(2).any(|p| p[0].is_horn(b'u') && p[1].is_horn(b'o'));
+            return;
+        }
+        // "tẽ" -> "t": what is left can only have been typed like this
+        self.raw_valid = !w.is_empty() && is_plain(&w);
+        if self.raw_valid {
+            self.raw.clear();
+            self.raw_valid = w.iter().all(|s| self.raw.push(s.key()));
+        }
+        // ...or back into the previous word
+        if self.raw_valid || !last.is_letter() || !undone {
+            self.off = false;
+            self.undo = Undo::No;
         }
     }
 
-    /// Remembers a character without processing it (numeric keypad).
+    /// The character before the first word, if it is known.
     pub fn put_char(&mut self, c: u8) {
         self.begin();
         self.syms.push(Sym::typed(c));
@@ -269,6 +288,18 @@ impl Engine {
         if !spell || w.is_empty() {
             return false;
         }
+        // "thuwor", "huwo": no word ends with ươ, it is thuở, huơ. But "wo" has no u
+        if self.undo == Undo::No && self.raw_valid && self.raw.iter().any(|c| c.eq_ignore_ascii_case(&b'u')) {
+            if matches!(&w[..], [.., u, o] if u.is_horn(b'u') && o.is_horn(b'o')) {
+                let mut fixed = w;
+                fixed[w.len() - 2].mark = Mark::None;
+                if is_plausible(&fixed, true) && is_real(&fixed) {
+                    self.replace_word(&fixed);
+                    return true;
+                }
+            }
+        }
+
         let mut typed = Word::new();
         for &c in self.raw.iter() {
             typed.push(Sym::typed(c));
@@ -277,8 +308,17 @@ impl Engine {
         let restore = match self.undo {
             _ if same => false,
             _ if self.raw_valid && english::is_word(&self.raw) => true,
+            _ if self.raw_valid && end == b'\'' && english::is_contracted(&self.raw) => true,
             // "tômrow", "ươry"
             Undo::Wanted if self.raw_valid && !is_plain(&w) && !is_plausible(&w, true) => true,
+            // "tariff" lost two letters, and to write "pascode" nobody needs to type s twice
+            Undo::Wanted
+                if self.raw_valid
+                    && !is_plausible(&w, true)
+                    && (self.raw.len() > w.len() + 1 && !english::is_telex(&self.raw) || !would_change(&w, end)) =>
+            {
+                true
+            }
             Undo::Wanted => {
                 // Passwords usually end with Enter or Tab: nothing is learned from them
                 // "xoong" is Vietnamese too
@@ -306,7 +346,12 @@ impl Engine {
         // Not Vietnamese: the key is a letter. Without this test the second r of "server"
         // would be taken for a request to remove the tone
         if spell && !is_plausible(w, false) {
-            return false;
+            // ...but "bàc" and j is "bạc". Not with s: "parts", "texts"
+            let mut other = *w;
+            set_tone(&mut other, 5);
+            if !c.eq_ignore_ascii_case(&b'j') || tone_of(w) == 0 || !is_plausible(&other, false) {
+                return false;
+            }
         }
         match c.to_ascii_lowercase() {
             b's' => self.apply_tone(1, c, w, spell),
@@ -341,6 +386,7 @@ impl Engine {
         self.off = true;
         let twice = !self.raw_valid || self.raw.last().is_some_and(|k| k.eq_ignore_ascii_case(&c));
         self.undo = if twice { Undo::Wanted } else { Undo::Accident };
+        self.undo_len = w.len();
         self.short_w = false;
         self.auto_horn = false;
         true
@@ -426,6 +472,9 @@ impl Engine {
         // From right to left, the first one that makes a real syllable
         let mut fallback = None;
         for i in (p.v0..p.v1).rev() {
+            if w[i].base == b'u' && i + 1 < p.v1 && w[i + 1].base == b'o' && w[i + 1].mark == Mark::Horn {
+                continue; // uoww is uow, and not ươ
+            }
             let mark = match w[i].base {
                 b'a' => Mark::Breve,
                 b'o' | b'u' => Mark::Horn,
@@ -446,8 +495,15 @@ impl Engine {
         }
 
         if marked {
-            for s in w[p.v0..p.v1].iter_mut().filter(|s| is_marked(s)) {
-                s.mark = Mark::None;
+            for (idx, s) in w[p.v0..p.v1].iter_mut().enumerate() {
+                if is_marked(s) {
+                    s.mark = Mark::None;
+                    // "window" without spelling check: its ư was never an u
+                    let typed = self.raw.first().filter(|c| self.raw_valid && c.eq_ignore_ascii_case(&b'w'));
+                    if let (Some(&c), 0, b'u', 0) = (typed, p.v0 + idx, s.base, s.tone) {
+                        *s = Sym::typed(c);
+                    }
+                }
             }
             return self.undo_with(c, w);
         }
@@ -512,6 +568,15 @@ impl Engine {
         self.auto_horn = false;
         true
     }
+}
+
+/// Is another word shown if `w` is typed without undoing anything? `end`: the key after it.
+fn would_change(w: &[Sym], end: u8) -> bool {
+    let mut e = Engine::default();
+    for c in w.iter().map(Sym::key).chain([end]) {
+        e.key(c, true, &mut ());
+    }
+    e.syms.len() != w.len() + 1 || e.syms[..w.len()] != *w
 }
 
 /// The user undid a mark to write `w`. This is only of interest if typing it plainly would give

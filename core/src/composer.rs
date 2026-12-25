@@ -7,6 +7,9 @@ use ukengine::{Engine, Output, Vocabulary};
 pub struct Composer {
     engine: Engine,
     text: Vec<u16>,
+    /// The character before the word, 0 if it is not known: in "100w" and "a[1]" the keys are
+    /// no letters
+    before: u8,
     /// It remembers the word before this one
     pub learner: Learner,
     /// Spelling check, see `Engine::key`. Not to be changed during a word.
@@ -31,6 +34,26 @@ impl Composer {
         self.text.clear();
     }
 
+    /// What is before the next word, 0 if it is not known.
+    pub fn comes_after(&mut self, c: u8) {
+        self.before = c;
+    }
+
+    /// Would `c` begin a word in one place, and be itself in another one?
+    pub fn must_know_before(&self, c: u8) -> bool {
+        !self.active() && self.before == 0 && b"wW[]{}".contains(&c)
+    }
+
+    /// See `Engine::leave_alone`.
+    pub fn leave_alone(&mut self) {
+        self.engine.leave_alone();
+    }
+
+    /// No marks yet.
+    pub fn is_plain(&self) -> bool {
+        self.text.iter().all(|&c| c < 0x80)
+    }
+
     pub fn active(&self) -> bool {
         !self.text.is_empty()
     }
@@ -51,8 +74,15 @@ impl Composer {
 
     pub fn key_with(&mut self, c: u8, words: &mut dyn Vocabulary) -> bool {
         let letter = c.is_ascii_alphabetic();
-        if !self.active() && !letter && !b"[]{}".contains(&c) {
-            return false;
+        if !self.active() {
+            if !letter && !b"[]{}".contains(&c) {
+                self.before = c;
+                return false;
+            }
+            self.engine.reset();
+            if self.before != 0 {
+                self.engine.put_char(self.before);
+            }
         }
         let out = self.engine.key(c, self.spell, words);
         let mut literal = !out.handled || out.resend;
@@ -64,13 +94,18 @@ impl Composer {
         if literal && letter {
             self.text.push(c as u16);
         }
-        !literal || letter
+        let taken = !literal || letter;
+        if !taken {
+            self.before = c;
+        }
+        taken
     }
 
     /// Returns false if there is no word.
     pub fn backspace(&mut self) -> bool {
         self.learner.backspace(false);
         if !self.active() {
+            self.before = 0;
             return false;
         }
         self.engine.backspace();
@@ -89,6 +124,7 @@ impl Composer {
     }
 
     pub fn end_with(&mut self, words: &mut dyn Vocabulary) {
+        self.before = 0;
         if self.active() {
             let out = self.engine.end_word(self.spell, words);
             self.apply(&out);

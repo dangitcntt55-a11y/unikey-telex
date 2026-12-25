@@ -32,6 +32,16 @@ impl Sym {
         Sym { base: c.to_ascii_lowercase(), upper: c.is_ascii_uppercase(), ..Sym::default() }
     }
 
+    /// ư or ơ.
+    pub fn is_horn(&self, base: u8) -> bool {
+        self.base == base && self.mark == Mark::Horn
+    }
+
+    /// The key of the letter, without its marks.
+    pub fn key(&self) -> u8 {
+        if self.upper { self.base.to_ascii_uppercase() } else { self.base }
+    }
+
     /// The opposite of `to_utf16`. None: not a letter of Vietnamese or English.
     pub fn read(c: u16) -> Option<Sym> {
         if let Some(s) = u8::try_from(c).ok().filter(u8::is_ascii_alphabetic) {
@@ -196,6 +206,7 @@ const INITIALS: &[&[u8]] = &[
     b"ng", b"ngh", b"nh", b"p", b"ph", b"qu", b"r", b"s", b"t", b"th", b"tr", b"v", b"x",
     b"z", b"dz", // commonly used in chats: zậy, dzô
     b"kr", b"Dr", // place names: Krông, Đray
+    b"br", b"hr", b"mn", // ethnic groups: Brâu, Hrê, Mnông
 ];
 
 /// A vowel typed without its mark may still receive it later.
@@ -220,7 +231,7 @@ pub fn is_plausible(w: &[Sym], complete: bool) -> bool {
         return false;
     }
     if vowel_syms.is_empty() {
-        return true; // abbreviations: đc, đt, NĐ...
+        return true; // abbreviations: đc, bđs, NĐ
     }
 
     // The longest ones have 3 letters
@@ -248,6 +259,10 @@ pub fn is_plausible(w: &[Sym], complete: bool) -> bool {
     match initial {
         b"c" if front => return false,
         b"gh" | b"ngh" if !front => return false,
+        // Only these names. "browser" and "brown" must not get any mark on the way
+        b"br" if !matches!(vowels[0], b'a' | b'A') || tone_of(w) != 0 && vowels[0] == b'a' => return false,
+        b"hr" if !matches!(vowels, b"e" | b"E") => return false,
+        b"mn" if !matches!(vowels, b"o" | b"O") => return false,
         _ => {}
     }
 
@@ -293,7 +308,7 @@ pub const REAL: &str = include_str!("real.txt");
 /// `is_plausible` accepts "mỏe" and "dêp", but there is no such word.
 pub fn is_real(w: &[Sym]) -> bool {
     let (initial, rime) = w.split_at(split(w).v0);
-    if is_plain(w) || rime.is_empty() || matches!(initial, [k, r] if r.base == b'r' && k.base != b't') {
+    if is_plain(w) || rime.is_empty() || matches!(initial, [k, r] if r.base == b'r' && (k.base == b'k' || k.mark == Mark::Dbar)) {
         return true; // abbreviations, and place names: Krông, Đray
     }
     let is = |text: &str, part: &[Sym]| {

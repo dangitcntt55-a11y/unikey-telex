@@ -76,6 +76,29 @@ fn a_mark_undone_on_purpose() {
     }
 }
 
+/// Twice the same letter in a word that nobody would write with a mark, and tones before c, p, t.
+#[test]
+fn english_with_double_letters_and_plurals() {
+    for word in [
+        "passcode ", "offload ", "tariff ", "errorCode ", "parts ", "charts ", "texts ", "lifts ", "quartz ", "hertz ",
+        "ddns ", "isn't ", "won't ", "arr[0] ", "browser ",
+    ] {
+        assert_eq!(typed(word), word);
+    }
+    assert_eq!(typed("brow"), "brow", "no mark on the way either");
+    assert_eq!(typed("loops roots isn won "), "lốp rốt ín ươn ");
+}
+
+#[test]
+fn abbreviations_and_names() {
+    for (keys, want) in [
+        ("ddkm bdds vddv hddqt HDDND ", "đkm bđs vđv hđqt HĐND "), ("Braau Hree Mnoong ", "Brâu Hrê Mnông "),
+        ("bafcj dduwocwj thuwor huwo ", "bạc được thuở huơ "), ("uoww thuoww ", "uow thuow "),
+    ] {
+        assert_eq!(typed(keys), want);
+    }
+}
+
 /// Mistakes, chats and names are not turned into raw keys.
 #[test]
 fn vietnamese_that_is_in_no_dictionary() {
@@ -167,7 +190,10 @@ fn backspace_forgets_one_character() {
     assert_eq!(typed("toans\x08\x08i"), "toi");
     assert_eq!(typed("ee\x08e"), "e");
     assert_eq!(typed("ab cd\x08\x08\x08c"), "abc");
-    assert_eq!(typed("offer\x08 toans\x08 tex\x08ext "), "ofe toá tẽt ");
+    // The key of the mark twice by accident, or a wrong letter inside ươ
+    assert_eq!(typed("tieengss\x08s tooiss\x08f diss\x08play "), "tiếng tồi diplay ");
+    assert_eq!(typed("nguwop\x08wif thuowm\x08 dduwowcj, \x08\x08 "), "người thuơ được ");
+    assert_eq!(typed("offer\x08 toans\x08 tex\x08ext windo\x08ow "), "ofe toá text window ");
 }
 
 const VOWEL_LETTERS: &str = "áàảãạâấầẩẫậăắằẳẵặéèẻẽẹêếềểễệíìỉĩịóòỏõọôốồổỗộơớờởỡợúùủũụưứừửữựýỳỷỹỵ";

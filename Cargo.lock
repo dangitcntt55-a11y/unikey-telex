@@ -33,7 +33,7 @@ dependencies = [
 
 [[package]]
 name = "ukcore"
-version = "4.8.0"
+version = "4.9.0"
 dependencies = [
  "ukengine",
  "windows",
@@ -41,11 +41,11 @@ dependencies = [
 
 [[package]]
 name = "ukengine"
-version = "4.8.0"
+version = "4.9.0"
 
 [[package]]
 name = "ukinstall"
-version = "4.8.0"
+version = "4.9.0"
 dependencies = [
  "ukcore",
  "windows",
@@ -53,7 +53,7 @@ dependencies = [
 
 [[package]]
 name = "uksetup"
-version = "4.8.0"
+version = "4.9.0"
 dependencies = [
  "ukinstall",
  "windows",
@@ -61,7 +61,7 @@ dependencies = [
 
 [[package]]
 name = "uktsf"
-version = "4.8.0"
+version = "4.9.0"
 dependencies = [
  "ukcore",
  "windows",
@@ -76,7 +76,7 @@ checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
 
 [[package]]
 name = "unikey"
-version = "4.8.0"
+version = "4.9.0"
 dependencies = [
  "ukcore",
  "ukinstall",

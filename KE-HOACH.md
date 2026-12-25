@@ -180,6 +180,16 @@ Bản 4.7.0: mỗi màn hình một cỡ chữ (Per-Monitor V2, cần Windows 10
 
 Bản 4.8.0: biểu tượng mới ở mọi chỗ, không còn dùng biểu tượng của UniKey gốc. Mẫu tạo bằng gflow, người dùng chọn mẫu A1, rồi vẽ lại bằng nét vector (`Canvas::mode` trong `app/src/draw.rs`): V đỏ có dấu sắc vàng, E xanh. Các tập tin `.ico` cũng do hàm đó vẽ ra, và có test so hai bên. Sửa hình thì chạy `cargo test -p unikey` với `UNIKEY_ICONS=1` để ghi lại `.ico`.
 
+Bản 4.9.0: sửa lỗi gõ, tìm bằng một bộ mô phỏng bàn phím (đã xoá theo yêu cầu, các ca lỗi chính nằm trong test của `engine`, `core`, `dll`).
+
+- Sửa chữ bằng Backspace rồi gõ tiếp: `nguwo`, lỡ một phím, xoá, `wif` ra "người". Nhấn đúp phím dấu, xoá, bỏ dấu lại thì có dấu.
+- TSF biết ký tự trước từ: `100w`, `a[1]`, và `[0]` sau khi bấm chuột vào cuối `arr`. Nhiều chương trình chỉ gọi `OnTestKeyDown` với phím không được nhận, nên phải ghi nhớ ở cả hai bước.
+- Gõ nối vào từ có sẵn: `q|` + `uaf` ra "quà". Phím số bên phải giống nhau ở cả hai kiểu gõ.
+- Thêm từ tiếng Anh có chữ đôi (passcode, offload, errorCode), isn't, won't; thêm âm tiết thật (huơ, Brâu, Hrê, Mnông).
+- Ctrl+Shift+bấm chuột không đổi chế độ. Trong khung chat game chỉ giữ W, A, S, D mới là di chuyển.
+
+Còn lệch giữa hai kiểu gõ: xoá dấu câu rồi gõ tiếp vào từ có chữ số ở đầu.
+
 Chưa làm: màu tối cho menu chuột phải (Windows không có cách chính thức).
 
 ## Không nên làm

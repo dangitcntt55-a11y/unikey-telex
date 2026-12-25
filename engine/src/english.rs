@@ -36,9 +36,17 @@ pub fn is_word(keys: &[u8]) -> bool {
     WORDS.split_ascii_whitespace().any(|w| w.as_bytes().eq_ignore_ascii_case(keys))
 }
 
+/// Before an apostrophe: "won't", "isn't". Alone they are Vietnamese: ươn, ín, hán, đin.
+pub fn is_contracted(keys: &[u8]) -> bool {
+    ["won", "isn", "hasn", "didn", "wasn", "weren", "aren", "doesn"].iter().any(|s| s.as_bytes().eq_ignore_ascii_case(keys))
+}
+
 /// Keys that are found in Telex, and not in English.
 pub fn is_telex(keys: &[u8]) -> bool {
-    let has = |part: &[u8]| keys.windows(part.len()).any(|w| w.eq_ignore_ascii_case(part));
+    let has = |slice: &[u8], part: &[u8]| slice.windows(part.len()).any(|w| w.eq_ignore_ascii_case(part));
+    // The u of "qu" is no vowel
+    let after_qu = if keys.len() > 1 && keys[..2].eq_ignore_ascii_case(b"qu") { &keys[2..] } else { keys };
     keys.len() > 1 && keys[..2].eq_ignore_ascii_case(b"dd")
-        || [&b"aa"[..], b"uw", b"iee", b"yee", b"uoo"].into_iter().any(has)
+        || has(after_qu, b"uw")
+        || [&b"aa"[..], b"iee", b"yee", b"uoo"].into_iter().any(|p| has(keys, p))
 }

@@ -4,7 +4,8 @@
 //! If a behaviour is changed on purpose, the lines that differ must be edited or removed there.
 //! With UK_DIFF=folder they are written there, as they were and as they are.
 //!
-//! Changed since then: a finished word that is no Vietnamese one is shown as typed (4.2.0).
+//! Changed since then: a finished word that is no Vietnamese one is shown as typed (4.2.0). After
+//! 4.8.0: "passcode", what Backspace leaves behind, and the character before a word (100w).
 
 use std::fmt::Write;
 use std::path::PathBuf;

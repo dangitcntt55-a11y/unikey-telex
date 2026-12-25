@@ -76,6 +76,8 @@ pub struct Tip {
     clicks: Cell<i32>,
     /// The text that can be read is not the one on the screen
     strange: Cell<bool>,
+    /// The word that is typed goes on with letters of the program
+    attached: Cell<bool>,
     /// The last conversion, to take it back
     changed: RefCell<Option<Change>>,
     _alive: Alive,
@@ -112,6 +114,9 @@ fn char_of(key: u8, lp: LPARAM) -> u8 {
     let n = unsafe {
         if GetKeyState(vk::CAPITAL as i32) & 1 != 0 {
             state[vk::CAPITAL as usize] = 1;
+        }
+        if GetKeyState(vk::NUMLOCK as i32) & 1 != 0 {
+            state[vk::NUMLOCK as usize] = 1;
         }
         // 4: do not disturb the dead keys
         ToUnicodeEx(key as u32, (lp.0 >> 16) as u32 & 0xFF, &state, &mut buf, 4, Some(GetKeyboardLayout(0)))
@@ -202,6 +207,7 @@ impl Tip {
             last: RefCell::default(),
             clicks: Cell::new(0),
             strange: Cell::new(false),
+            attached: Cell::new(false),
             changed: RefCell::default(),
             _alive: Alive::new(),
         }
@@ -408,6 +414,7 @@ impl Tip_Impl {
         let clicks = self.link.get().map_or(0, |l| l.clicks.load(SeqCst));
         if self.clicks.replace(clicks) != clicks {
             *self.last.borrow_mut() = Last::Moved;
+            self.word.borrow_mut().comes_after(0);
         }
         let taken = self.treat_key(ctx, key, lp, test);
         let key = key.0 as u8;
@@ -457,6 +464,7 @@ impl Tip_Impl {
             vk::PACKET => {
                 // text sent by a program, maybe by the hook just before the hand-over
                 self.finish(false);
+                self.word.borrow_mut().comes_after(0);
                 return false;
             }
             _ => {}
@@ -466,13 +474,16 @@ impl Tip_Impl {
         }
         let Some(ctx) = ctx.filter(|c| self.usable(c)) else {
             self.finish(false); // switched off during a word
+            self.word.borrow_mut().comes_after(0);
             return false;
         };
         if self.shown().is_some_and(|s| s.ctx != *ctx) {
             self.finish(false);
+            self.word.borrow_mut().comes_after(0);
         }
         if [vk::CONTROL, vk::MENU, vk::LWIN, vk::RWIN].into_iter().any(down) {
             self.finish(false);
+            self.word.borrow_mut().comes_after(0);
             if key == vk::BACK && down(vk::CONTROL) {
                 self.deleted(true, test);
             }
@@ -482,6 +493,7 @@ impl Tip_Impl {
             vk::BACK => {
                 if !self.word_active() {
                     self.deleted(false, test);
+                    self.word.borrow_mut().comes_after(0);
                     return false;
                 }
                 if !test {
@@ -492,16 +504,23 @@ impl Tip_Impl {
             }
             vk::RETURN | vk::TAB => {
                 self.finish(true);
+                self.word.borrow_mut().comes_after(0);
                 return false;
             }
             _ => {}
         }
-        let c = if (vk::NUMPAD0..=vk::DIVIDE).contains(&key) { 0 } else { char_of(key, lp) };
+        let c = char_of(key, lp);
         if c == 0 {
             self.finish(false);
+            self.word.borrow_mut().comes_after(0);
             return false;
         }
         let first = !self.word_active();
+        if self.word.borrow().must_know_before(c) {
+            if let Some(text) = self.look(ctx, around::READ).filter(|t| !self.strange.get() && self.last.borrow().allows(&t.before)) {
+                self.word.borrow_mut().comes_after(around::context(&text.before, c, self.state(link::SPELL_CHECK)));
+            }
+        }
         let mut next = self.word.borrow().clone();
         if next.key(c, self.words()) {
             // Passwords: decided before taking the key, it could not be given back safely
@@ -509,8 +528,17 @@ impl Tip_Impl {
                 return false;
             }
             if !test {
-                if first && self.go_on(ctx, c) {
-                    return true;
+                if first {
+                    if self.go_on(ctx, c) {
+                        return true;
+                    }
+                } else if self.attached.get() && self.word.borrow().is_plain() && around::is_mark(c) {
+                    if self.go_on_with_both(ctx, c) {
+                        return true;
+                    }
+                    // It is finished, or its marks have been switched off
+                    next = self.word.borrow().clone();
+                    next.key(c, self.words());
                 }
                 next.learner.letter(self.words());
                 *self.word.borrow_mut() = next;
@@ -524,12 +552,15 @@ impl Tip_Impl {
         if !first {
             *self.word.borrow_mut() = next; // maybe restored: "text " and not "tẽt "
             self.commit();
+        } else {
+            *self.word.borrow_mut() = next; // often the program only asks about such a key
         }
         false
     }
 
     /// The caret is after a word of the program, and `c` puts a mark on it.
     fn go_on(&self, ctx: &ITfContext, c: u8) -> bool {
+        self.attached.set(false);
         let Some(text) = self.look(ctx, around::READ) else { return false };
         let last = self.last.borrow().clone();
         if last.denies(&text.before) {
@@ -540,9 +571,37 @@ impl Tip_Impl {
         if self.strange.get() || !last.allows(&text.before) {
             return false;
         }
-        let Some((n, word)) = around::resume(&text.before, text.after, c, self.state(link::SPELL_CHECK)) else {
-            return false;
-        };
+        match around::resume(&text.before, text.after, c, self.state(link::SPELL_CHECK)) {
+            Some((n, word)) => self.replace(ctx, n, word),
+            None => {
+                self.attached.set(text.before.last().is_some_and(|&b| around::in_word(b)));
+                false
+            }
+        }
+    }
+
+    /// The same for "q" of the program and "ua" that was typed after it, when f comes.
+    fn go_on_with_both(&self, ctx: &ITfContext, c: u8) -> bool {
+        let typed = self.word.borrow().text().to_vec();
+        let Some(text) = self.look(ctx, around::READ).filter(|t| t.before.ends_with(&typed)) else { return false };
+        let spell = self.state(link::SPELL_CHECK);
+        match around::resume(&text.before, text.after, c, spell) {
+            Some((n, word)) if n > typed.len() => {
+                self.attached.set(false);
+                self.commit();
+                self.replace(ctx, n, word)
+            }
+            _ => {
+                if text.after.is_none_or(|a| !around::in_word(a)) && around::is_letter_of(&text.before, c, spell) {
+                    self.word.borrow_mut().leave_alone(); // "win" and "do", then w
+                }
+                false
+            }
+        }
+    }
+
+    /// The last `n` characters before the caret become `word`, that goes on.
+    fn replace(&self, ctx: &ITfContext, n: usize, word: Composer) -> bool {
         let new = word.text().to_vec();
         if !self.take_over(ctx, n) {
             return false;
@@ -743,6 +802,7 @@ impl ITfThreadMgrEventSink_Impl for Tip_Impl {
     fn OnSetFocus(&self, doc: Ref<ITfDocumentMgr>, _: Ref<ITfDocumentMgr>) -> Result<()> {
         guard(|| {
             self.finish(false);
+            self.word.borrow_mut().comes_after(0);
             self.watch(doc.as_ref());
             *self.last.borrow_mut() = Last::Moved;
             self.strange.set(false);
@@ -794,6 +854,7 @@ impl ITfTextEditSink_Impl for Tip_Impl {
             };
             if outside {
                 self.finish(false);
+                self.word.borrow_mut().comes_after(0);
             }
             Ok(())
         })
@@ -807,6 +868,7 @@ impl ITfCompositionSink_Impl for Tip_Impl {
             if self.shown().is_some_and(|s| Some(&s.comp) == comp.as_ref()) {
                 self.count(|l| &l.ended_by_program);
                 self.forget();
+                self.word.borrow_mut().comes_after(0);
             }
             Ok(())
         })

@@ -819,6 +819,33 @@ fn alone(b: &mut Bench, owner: i64) {
     b.press(0x27);
     eq(b.text(), "tiếng một", "arrows, to the end of a word");
 
+    println!("what is before the word");
+    for (keys, want) in [
+        ("100w ", "100w "), ("a[1] arr[23] ", "a[1] arr[23] "), ("covid19 wowng ", "covid19 ương "), ("nha, [r ", "nha, ở "),
+        ("3x\x08w ", "3w "), ("3 \x08w ", "3w "), ("let x={}; ", "let x={}; "), ("(w) ", "(ư) "), ("ab\n[ ", "ab\nơ "),
+    ] {
+        eq(b.typed(keys), want, keys);
+    }
+    eq(b.clicked(link, "arr|", "[0]"), "arr[0]", "a bracket after a click");
+    eq(b.clicked(link, "window|", "w"), "windoww", "w after a click behind an English word");
+    eq(b.clicked(link, "t|", "[i"), "tơi", "a bracket for a word that needs it");
+    eq(b.clicked(link, "win|", "do[1] [r"), "windo[1] ở", "a bracket is never lost");
+    eq(b.clicked(link, "100|", "w"), "100w", "w after a click behind a number");
+    eq(b.clicked(link, "xin |", "w"), "xin ư", "w after a click behind a space");
+    for (word, keys, want) in [
+        ("q|", "uaf ", "quà "), ("thu|", "owng ", "thương "), ("tiê|", "ngs ", "tiếng "), ("an ng|, ha", "uowif", "an người, ha"),
+        ("win|", "dows ", "windows "), ("th|", "es\x08oo ", "thô "), ("a1|", "tieengs ", "a1tiếng "), ("t|", "hw ", "thư "),
+    ] {
+        eq(b.clicked(link, word, keys), want, &format!("{word} goes on with {keys}"));
+    }
+    b.clear();
+    for c in "1+2w".chars() {
+        let key = match c { '+' => 0x6B, 'w' => b'W', d => vk::NUMPAD0 + d as u8 - b'0' };
+        b.press(key);
+    }
+    b.press(0x27);
+    eq(b.text(), "1+2w", "the numeric keypad");
+
     // The program did nothing with the key: maybe it only shows an old text
     b.click_in(link, "tiêng|");
     b.press(0x23); // End
@@ -858,7 +885,8 @@ fn alone(b: &mut Bench, owner: i64) {
                 want.extend_from_slice(word.text());
                 changed += 1;
             }
-            None => want.extend(if key == b'w' { "ư".encode_utf16().next() } else { Some(key as u16) }),
+            None if key == b'w' && ukcore::around::context(before, key, true) == 0 => want.extend("ư".encode_utf16()),
+            None => want.push(key as u16),
         }
         want.extend_from_slice(after);
         let string = |t: &[u16]| String::from_utf16_lossy(t);

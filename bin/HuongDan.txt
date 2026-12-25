@@ -1,4 +1,4 @@
-﻿UNIKEY TELEX 4.8 - HƯỚNG DẪN SỬ DỤNG
+﻿UNIKEY TELEX 4.9 - HƯỚNG DẪN SỬ DỤNG
 
 Bộ gõ tiếng Việt chỉ dùng kiểu gõ Telex và bảng mã Unicode.
 Đây là bản viết lại (năm 2026) từ mã nguồn mở UniKey 3.62 của tác giả Phạm Kim Long,
@@ -71,7 +71,7 @@ Phím chat đã cài sẵn cho một số game:
 
 Gõ dấu tự tắt khi:
   - 30 giây không bấm phím nào
-  - giữ một phím chữ (đang di chuyển, không phải đang gõ)
+  - giữ phím W, A, S hoặc D (đang di chuyển, không phải đang gõ)
 
 Sửa danh sách game: bảng cài đặt -> "Danh sách game…". Mỗi dòng một chương trình:
   tengame.exe = enter        phím Enter mở khung chat

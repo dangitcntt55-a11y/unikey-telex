@@ -21,7 +21,8 @@ fn word_length(before: &[u16]) -> usize {
     before.iter().rev().take_while(|&&c| in_word(c)).count()
 }
 
-/// Can this key be a mark for letters that are already there?
+/// Can this key be a mark for letters that are already there? Only letters: they can always be
+/// taken, and shown as they are if they are no marks after all.
 pub fn is_mark(c: u8) -> bool {
     b"sfrxjzaeodw".contains(&c.to_ascii_lowercase())
 }
@@ -36,6 +37,28 @@ pub fn resume(before: &[u16], after: Option<u16>, c: u8, spell: bool) -> Option<
     let word = &before[before.len() - n..];
     let composer = Composer::resume(Engine::resume(word)?, word, c, spell)?;
     Some((n, composer))
+}
+
+/// The letters before the caret are one word, and `c` is only another letter of it.
+pub fn is_letter_of(before: &[u16], c: u8, spell: bool) -> bool {
+    let word = Engine::resume(&before[before.len() - word_length(before)..]);
+    word.is_some_and(|mut e| !e.key(c, spell, &mut ()).handled || e.undone())
+}
+
+/// What is before `c`, see `Composer::comes_after`. After letters it must go with them: "t[" is
+/// "tơ", but "arr[" and "windoww" stay as they are, like after a digit.
+pub fn context(before: &[u16], c: u8, spell: bool) -> u8 {
+    match before.last() {
+        Some(&NBSP) => b' ',
+        Some(&l) if in_word(l) => {
+            let word = Engine::resume(&before[before.len() - word_length(before)..]);
+            let goes = word.is_some_and(|mut e| e.key(c, spell, &mut ()).handled && !e.undone());
+            if goes { 0 } else { b'0' }
+        }
+        Some(&c @ 0x20..=0x7E) => c as u8,
+        Some(0x80..) => b'_',
+        _ => 0,
+    }
 }
 
 /// What the program has received before the key that is typed now. The text that a program shows
@@ -93,7 +116,8 @@ pub fn convert(before: &[u16], typed: usize, spell: bool, words: Option<&Words>)
     let mut c = Composer::new(spell);
     let mut new = Vec::new();
     for &k in old {
-        if !c.key_with(k as u8, &mut Known(words)) {
+        let key = if k == NBSP { b' ' } else { k as u8 };
+        if !c.key_with(key, &mut Known(words)) {
             new.extend_from_slice(c.text());
             new.push(k);
             c.reset();
@@ -144,6 +168,21 @@ mod tests {
             ("chao", "", b'n'), ("hóa", "", b'n'), ("tr", "", b'w'), ("nghiêngnghiêng", "", b's'), ("khongcodau", "", b's'),
         ] {
             assert_eq!(go(before, after, c), None, "{before}|{after}");
+        }
+    }
+
+    #[test]
+    fn what_is_before_a_word() {
+        for (before, c, want) in [
+            ("", b'w', 0), ("a\r", b'w', 0), ("a ", b'w', b' '), ("a\u{A0}", b'w', b' '), ("a1", b'w', b'0'), ("a[", b']', b'['),
+            ("“", b'[', b'_'), ("t", b'[', 0), ("đ", b'w', 0), ("arr", b'[', b'0'), ("windo", b'w', b'0'), ("ư", b'w', b'0'),
+        ] {
+            assert_eq!(context(&u(before), c, true), want, "{before}");
+        }
+        for (before, c, want) in [
+            ("windo", b'w', true), ("tiếng", b's', true), ("tiên", b'g', true), ("thuo", b'w', false), ("th", b'w', false), ("a1o", b'w', false),
+        ] {
+            assert_eq!(is_letter_of(&u(before), c, true), want, "{before}");
         }
     }
 
