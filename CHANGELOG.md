@@ -2,6 +2,12 @@
 
 Các bản có file cài đặt nằm ở [trang phát hành](https://github.com/dangitcntt55-a11y/unikey-telex/releases).
 
+## 4.9.1 (25/12/2026)
+
+- Hướng dẫn sử dụng có thêm mục "Liên hệ".
+- Ghi rõ bản quyền của bản viết lại trong giấy phép kèm theo và trong mã nguồn.
+- Cách gõ không thay đổi so với 4.9.0.
+
 ## 4.9.0 (25/12/2026)
 
 - Gõ nhầm, xoá lùi rồi gõ tiếp vẫn ra đúng dấu.

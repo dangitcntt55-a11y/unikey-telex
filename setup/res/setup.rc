@@ -3,8 +3,8 @@ LANGUAGE 9, 1
 1 ICON "unikey.ico"
 
 1 VERSIONINFO
-FILEVERSION 4,9,0,0
-PRODUCTVERSION 4,9,0,0
+FILEVERSION 4,9,1,0
+PRODUCTVERSION 4,9,1,0
 FILEOS 0x4
 FILETYPE 1
 {
@@ -13,9 +13,9 @@ FILETYPE 1
     BLOCK "040904B0"
     {
       VALUE "FileDescription", "Cài đặt UniKey Telex"
-      VALUE "FileVersion", "4.9.0"
+      VALUE "FileVersion", "4.9.1"
       VALUE "ProductName", "UniKey"
-      VALUE "ProductVersion", "4.9.0"
+      VALUE "ProductVersion", "4.9.1"
       VALUE "OriginalFilename", "UniKeyTelex-Setup.exe"
       VALUE "LegalCopyright", "Copyright (C) 1998-2002 Pham Kim Long. GNU GPL v2"
     }
